@@ -1,0 +1,478 @@
+﻿city,country,condition_raw,temp_raw,wind_raw,wind_dir_raw,local_time_raw,timezone_raw,city_url
+Abidjan,Cote d'Ivoire (Ivory Coast),Passing clouds. WarmPassing clouds. Warm,81 °F,5 mph,From West,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/cote-divoire/abidjan
+Abu Dhabi,United Arab Emirates,Sunny. MildSunny. Mild,75 °F,8 mph,From Southeast,Wed 8:42 am,GST,https://www.timeanddate.com/weather/united-arab-emirates/abu-dhabi
+Abuja,Nigeria,Weather data unavailable,,,,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/nigeria/abuja
+Acapulco,Mexico,Clear. WarmClear. Warm,79 °F,3 mph,From Northwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/mexico/acapulco
+Accra,Ghana,Clear. WarmClear. Warm,79 °F,8 mph,From West,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/ghana/accra
+Adak,USA,Passing clouds. ChillyPassing clouds. Chilly,36 °F,38 mph,From West-southwest,Tue 6:42 pm,HST,https://www.timeanddate.com/weather/usa/adak
+Adamstown,Pitcairn Islands,MildMild,68 °F,13 mph,From South,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/pitcairn/adamstown
+Addis Ababa,Ethiopia,Scattered clouds. CoolScattered clouds. Cool,59 °F,6 mph,From East,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/ethiopia/addis-ababa
+Adelaide,Australia,Pleasantly warmPleasantly warm,88 °F,4 mph,From West,Wed 3:12 pm,ACDT,https://www.timeanddate.com/weather/australia/adelaide
+Aden,Yemen,Scattered clouds. WarmScattered clouds. Warm,82 °F,16 mph,From East-northeast,Wed 7:42 am,AST,https://www.timeanddate.com/weather/yemen/aden
+Agra,India,Fog. CoolFog. Cool,54 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/agra
+Aguascalientes,Mexico,Clear. CoolClear. Cool,52 °F,6 mph,From Northeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/mexico/aguascalientes
+Ahmedgarh,India,Fog. CoolFog. Cool,52 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/ahmedgarh
+Albuquerque,USA,Clear. CoolClear. Cool,47 °F,7 mph,From East,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/albuquerque
+Alert,Canada,Extremely coldExtremely cold,-14 °F,"?
+Not available",,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/alert
+Algiers,Algeria,Passing clouds. CoolPassing clouds. Cool,61 °F,0 mph,,Wed 5:42 am,CET,https://www.timeanddate.com/weather/algeria/algiers
+Alice Springs,Australia,Sunny. Extremely hotSunny. Extremely hot,97 °F,10 mph,From Southwest,Wed 2:12 pm,ACST,https://www.timeanddate.com/weather/australia/alice-springs
+Almaty,Kazakhstan,Fog. CoolFog. Cool,46 °F,6 mph,From North-northwest,Wed 9:42 am,UTC+5,https://www.timeanddate.com/weather/kazakstan/almaty
+Alofi,Niue,Rain. Mostly cloudyRain. Mostly cloudy,73 °F,7 mph,From East-northeast,Tue 5:42 pm,NUT,https://www.timeanddate.com/weather/niue/alofi
+Amman,Jordan,Partly cloudy. CoolPartly cloudy. Cool,54 °F,5 mph,From Southwest,Wed 7:42 am,EEST,https://www.timeanddate.com/weather/jordan/amman
+Amsterdam,Netherlands,Passing clouds. Quite coolPassing clouds. Quite cool,45 °F,16 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/netherlands/amsterdam
+Amsterdam Island,French Southern Territories,Quite coolQuite cool,41 °F,16 mph,From South-southwest,Wed 9:42 am,TFT,https://www.timeanddate.com/weather/french-southern-territories/amsterdam-island
+Anadyr,Russia,Light snow. OvercastLight snow. Overcast,19 °F,34 mph,From North,Wed 4:42 pm,ANAT,https://www.timeanddate.com/weather/russia/anadyr
+Anchorage,USA,Light snow. Ice fogLight snow. Ice fog,26 °F,7 mph,From North-northeast,Tue 7:42 pm,AKST,https://www.timeanddate.com/weather/usa/anchorage
+Andorra La Vella,Andorra,Passing clouds. Quite coolPassing clouds. Quite cool,45 °F,6 mph,From East,Wed 5:42 am,CET,https://www.timeanddate.com/weather/andorra/andorra-la-vella
+Ankara,Turkey,Light snow. Ice fogLight snow. Ice fog,30 °F,6 mph,From North-northeast,Wed 7:42 am,TRT,https://www.timeanddate.com/weather/turkey/ankara
+Antananarivo,Madagascar,Partly sunny. MildPartly sunny. Mild,70 °F,8 mph,From East-southeast,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/madagascar/antananarivo
+Apia,Samoa,Scattered clouds. WarmScattered clouds. Warm,84 °F,27 mph,From East,Wed 5:42 pm,WST,https://www.timeanddate.com/weather/samoa/apia
+Aqtobe,Kazakhstan,Overcast. ColdOvercast. Cold,16 °F,6 mph,From West,Wed 9:42 am,AQTT,https://www.timeanddate.com/weather/kazakstan/aqtobe
+Ashgabat,Turkmenistan,Overcast. CoolOvercast. Cool,46 °F,7 mph,From Northwest,Wed 9:42 am,TMT,https://www.timeanddate.com/weather/turkmenistan/ashgabat
+Asmara,Eritrea,Clear. WarmClear. Warm,82 °F,3 mph,From South,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/eritrea/asmara
+Astana,Kazakhstan,Light snow. Ice fogLight snow. Ice fog,12 °F,1 mph,From North,Wed 9:42 am,UTC+5,https://www.timeanddate.com/weather/kazakstan/astana
+Asuncion,Paraguay,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,73 °F,6 mph,From North-northeast,Wed 1:42 am,PYT,https://www.timeanddate.com/weather/paraguay/asuncion
+Athens,Greece,Quite coolQuite cool,41 °F,"?
+Not available",,Wed 6:42 am,EET,https://www.timeanddate.com/weather/greece/athens
+Atlanta,USA,Clear. ChillyClear. Chilly,40 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/atlanta
+Auckland,New Zealand,Partly sunny. MildPartly sunny. Mild,64 °F,22 mph,From Southwest,Wed 5:42 pm,NZDT,https://www.timeanddate.com/weather/new-zealand/auckland
+Augusta,USA,Clear. ChillyClear. Chilly,28 °F,5 mph,From North-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/augusta
+Austin,USA,Clear. MildClear. Mild,63 °F,6 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/austin
+Baghdad,Iraq,Weather data unavailable,,,,Wed 7:42 am,AST,https://www.timeanddate.com/weather/iraq/baghdad
+Baker Island,US Minor Outlying Islands,Sprinkles. OvercastSprinkles. Overcast,78 °F,11 mph,From West-northwest,Tue 4:42 pm,AoE,https://www.timeanddate.com/weather/us-minor/baker-island
+Baker Lake,Canada,Overcast. FrigidOvercast. Frigid,-1 °F,7 mph,From Northwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/baker-lake
+Baku,Azerbaijan,Sprinkles. More clouds than sunSprinkles. More clouds than sun,41 °F,18 mph,From North,Wed 8:42 am,AZT,https://www.timeanddate.com/weather/azerbaijan/baku
+Balikpapan,Indonesia,Partly sunny. HotPartly sunny. Hot,90 °F,7 mph,From South,Wed 12:42 pm,WITA,https://www.timeanddate.com/weather/indonesia/balikpapan
+Baltimore,USA,Passing clouds. ChillyPassing clouds. Chilly,36 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/baltimore
+Bamako,Mali,Clear. MildClear. Mild,75 °F,20 mph,From North-northeast,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/mali/bamako
+Bandar Seri Begawan,Brunei,Broken clouds. HotBroken clouds. Hot,91 °F,6 mph,From West,Wed 12:42 pm,BNT,https://www.timeanddate.com/weather/brunei/bandar-seri-begawan
+Bandung,Indonesia,Scattered clouds. HotScattered clouds. Hot,90 °F,9 mph,From West-northwest,Wed 11:42 am,WIB,https://www.timeanddate.com/weather/indonesia/bandung
+Bangkok,Thailand,Passing clouds. HotPassing clouds. Hot,90 °F,5 mph,From East-northeast,Wed 11:42 am,ICT,https://www.timeanddate.com/weather/thailand/bangkok
+Bangui,Central African Republic,Clear. MildClear. Mild,73 °F,3 mph,From South,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/central-african-republic/bangui
+Banjul,Gambia,Passing clouds. MildPassing clouds. Mild,73 °F,6 mph,From East-southeast,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/gambia/banjul
+Barcelona,Spain,Partly cloudy. CoolPartly cloudy. Cool,50 °F,9 mph,From Northwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/spain/barcelona
+Basse-Terre (Guadeloupe),Guadeloupe,Passing clouds. WarmPassing clouds. Warm,79 °F,5 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/guadeloupe/basse-terre
+Basseterre (St. Kitts),Saint Kitts and Nevis,Passing clouds. WarmPassing clouds. Warm,81 °F,14 mph,From East-northeast,Wed 12:42 am,AST,https://www.timeanddate.com/weather/saint-kitts-and-nevis/basseterre
+Beijing,China,Passing clouds. CoolPassing clouds. Cool,48 °F,6 mph,From Northwest,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/beijing
+Beirut,Lebanon,Passing clouds. CoolPassing clouds. Cool,55 °F,0 mph,,Wed 6:42 am,EET,https://www.timeanddate.com/weather/lebanon/beirut
+Belém,Brazil,Clear. WarmClear. Warm,79 °F,2 mph,From North,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/belem
+Belfast,United Kingdom,Clear. Quite coolClear. Quite cool,43 °F,5 mph,From West-southwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/belfast
+Belgrade,Serbia,Clear. ColdClear. Cold,16 °F,2 mph,From West,Wed 5:42 am,CET,https://www.timeanddate.com/weather/serbia/belgrade
+Belmopan,Belize,Clear. MildClear. Mild,76 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/belize/belmopan
+Belushya Guba,Russia,Passing clouds. ColdPassing clouds. Cold,24 °F,20 mph,From Southeast,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/belushya-guba
+Bengaluru,India,Scattered clouds. MildScattered clouds. Mild,73 °F,12 mph,From East,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/bengaluru
+Berlin,Germany,Low clouds. ChillyLow clouds. Chilly,32 °F,9 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/germany/berlin
+Bern,Switzerland,Clear. ChillyClear. Chilly,28 °F,5 mph,From East-southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/switzerland/bern
+Bhubaneshwar,India,Sunny. MildSunny. Mild,74 °F,7 mph,From North-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/bhubaneshwar
+Billings,USA,Passing clouds. Quite coolPassing clouds. Quite cool,41 °F,9 mph,From Southwest,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/billings
+Bishkek,Kyrgyzstan,Overcast. Quite coolOvercast. Quite cool,44 °F,2 mph,From South,Wed 10:42 am,KGT,https://www.timeanddate.com/weather/kyrgyzstan/bishkek
+Bismarck,USA,Clear. ChillyClear. Chilly,34 °F,3 mph,From Southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/bismarck
+Bissau,Guinea-Bissau,Clear. MildClear. Mild,75 °F,12 mph,From East,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/guinea-bissau/bissau
+Blanc-Sablon,Canada,Overcast. ChillyOvercast. Chilly,31 °F,49 mph,From West-northwest,Wed 12:42 am,AST,https://www.timeanddate.com/weather/canada/blanc-sablon
+Bogota,Colombia,Passing clouds. CoolPassing clouds. Cool,52 °F,5 mph,From Northeast,Tue 11:42 pm,COT,https://www.timeanddate.com/weather/colombia/bogota
+Boise,USA,Overcast. CoolOvercast. Cool,45 °F,5 mph,From West-northwest,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/boise
+Boston,USA,Passing clouds. ChillyPassing clouds. Chilly,37 °F,10 mph,From West-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/boston
+Brasilia,Brazil,Clear. MildClear. Mild,70 °F,2 mph,From North,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/brasilia
+Bratislava,Slovakia,Passing clouds. ColdPassing clouds. Cold,18 °F,6 mph,From East-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/slovakia/bratislava
+Brazzaville,Congo,Light rain. OvercastLight rain. Overcast,76 °F,4 mph,From East,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/congo/brazzaville
+Bridgetown,Barbados,Scattered showers. Passing cloudsScattered showers. Passing clouds,79 °F,10 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/barbados/bridgetown
+Brisbane,Australia,WarmWarm,81 °F,1 mph,From West-northwest,Wed 2:42 pm,AEST,https://www.timeanddate.com/weather/australia/brisbane
+Brussels,Belgium,Light rain. ClearLight rain. Clear,43 °F,14 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/belgium/brussels
+Bucharest,Romania,Clear. ColdClear. Cold,16 °F,0 mph,,Wed 6:42 am,EET,https://www.timeanddate.com/weather/romania/bucharest
+Budapest,Hungary,Passing clouds. ColdPassing clouds. Cold,12 °F,1 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/hungary/budapest
+Buenos Aires,Argentina,Clear. MildClear. Mild,70 °F,5 mph,From North,Wed 1:42 am,ART,https://www.timeanddate.com/weather/argentina/buenos-aires
+Bujumbura,Burundi,Passing clouds. MildPassing clouds. Mild,68 °F,2 mph,From North,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/burundi/bujumbura
+Cairns,Australia,Broken clouds. WarmBroken clouds. Warm,82 °F,6 mph,From South-southwest,Wed 2:42 pm,AEST,https://www.timeanddate.com/weather/australia/cairns
+Cairo,Egypt,Passing clouds. CoolPassing clouds. Cool,61 °F,5 mph,From Northwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/egypt/cairo
+Calgary,Canada,Passing clouds. ChillyPassing clouds. Chilly,28 °F,9 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/calgary
+Canberra,Australia,Scattered clouds. Pleasantly warmScattered clouds. Pleasantly warm,86 °F,18 mph,From West-northwest,Wed 3:42 pm,AEDT,https://www.timeanddate.com/weather/australia/canberra
+Cancún,Mexico,Clear. WarmClear. Warm,77 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/mexico/cancun
+Cape Town,South Africa,Passing clouds. MildPassing clouds. Mild,63 °F,13 mph,From South,Wed 6:42 am,SAST,https://www.timeanddate.com/weather/south-africa/cape-town
+Caracas,Venezuela,Clear. WarmClear. Warm,77 °F,0 mph,,Wed 12:42 am,VET,https://www.timeanddate.com/weather/venezuela/caracas
+Cardiff,United Kingdom,Mostly cloudy. CoolMostly cloudy. Cool,55 °F,8 mph,From Southwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/cardiff
+Casablanca,Morocco,CoolCool,54 °F,3 mph,From South-southwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/morocco/casablanca
+Castries,Saint Lucia,Scattered showers. Passing cloudsScattered showers. Passing clouds,81 °F,18 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/saint-lucia/castries
+Cayenne,French Guiana,Passing clouds. WarmPassing clouds. Warm,81 °F,2 mph,From East,Wed 1:42 am,GFT,https://www.timeanddate.com/weather/french-guiana/cayenne
+Chagos Archipelago,British Indian Ocean Territory,Sprinkles. FogSprinkles. Fog,83 °F,7 mph,From West-northwest,Wed 10:42 am,IOT,https://www.timeanddate.com/weather/biot/chagos-archipelago
+Charleston,USA,Clear. ChillyClear. Chilly,33 °F,6 mph,From South-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/charleston-wv
+Chatham Islands,New Zealand,MildMild,66 °F,43 mph,From Northwest,Wed 6:27 pm,CHADT,https://www.timeanddate.com/weather/new-zealand/chatham-islands
+Chelyabinsk,Russia,Clear. FrigidClear. Frigid,-4 °F,6 mph,From Northwest,Wed 9:42 am,YEKT,https://www.timeanddate.com/weather/russia/chelyabinsk
+Chennai,India,Fog. WarmFog. Warm,84 °F,12 mph,From East-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/chennai
+Cheyenne,USA,Clear. ChillyClear. Chilly,31 °F,6 mph,From West-northwest,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/cheyenne
+Chibougamau,Canada,Light snow. OvercastLight snow. Overcast,18 °F,5 mph,From South-southwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/chibougamau
+Chicago,USA,Clear. ChillyClear. Chilly,39 °F,5 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/chicago
+Chișinău,Moldova,Clear. ColdClear. Cold,14 °F,2 mph,From North,Wed 6:42 am,EET,https://www.timeanddate.com/weather/moldova/chisinau
+Chita,Russia,Sunny. ColdSunny. Cold,14 °F,13 mph,From Southwest,Wed 1:42 pm,YAKT,https://www.timeanddate.com/weather/russia/chita
+Chongqing,China,Haze. MildHaze. Mild,66 °F,1 mph,From North,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/chongqing
+Ciudad de la Paz (Equatorial Guinea),Equatorial Guinea,Weather data unavailable,,,,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/equatorial-guinea/ciudad-de-la-paz
+Colombo,Sri Lanka,Passing clouds. WarmPassing clouds. Warm,80 °F,2 mph,From East-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/sri-lanka/colombo
+Columbia,USA,Clear. CoolClear. Cool,45 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/columbia
+Columbus,USA,Clear. ChillyClear. Chilly,37 °F,3 mph,From East-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/columbus
+Conakry,Guinea,Passing clouds. WarmPassing clouds. Warm,79 °F,2 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/guinea/conakry
+Concord,USA,Clear. ChillyClear. Chilly,26 °F,11 mph,From Northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/concord
+Copenhagen,Denmark,Passing clouds. ChillyPassing clouds. Chilly,39 °F,15 mph,From South-southwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/denmark/copenhagen
+Coral Harbour,Canada,Clear. FrigidClear. Frigid,-9 °F,20 mph,From North-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/coral-harbour
+Córdoba,Argentina,Thundershowers. OvercastThundershowers. Overcast,61 °F,22 mph,From Southwest,Wed 1:42 am,ART,https://www.timeanddate.com/weather/argentina/cordoba
+Dakar,Senegal,Clear. WarmClear. Warm,77 °F,7 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/senegal/dakar
+Dallas,USA,Passing clouds. MildPassing clouds. Mild,65 °F,8 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/dallas
+Damascus,Syria,Fog. Quite coolFog. Quite cool,45 °F,5 mph,From North-northeast,Wed 7:42 am,EEST,https://www.timeanddate.com/weather/syria/damascus
+Danmarkshavn,Greenland,Light snow. OvercastLight snow. Overcast,33 °F,54 mph,From North-northeast,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/greenland/danmarkshavn
+Dar es Salaam,Tanzania,Scattered clouds. WarmScattered clouds. Warm,84 °F,7 mph,From East,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/tanzania/dar-es-salaam
+Darwin,Australia,Passing clouds. Extremely hotPassing clouds. Extremely hot,95 °F,13 mph,From Northwest,Wed 2:12 pm,ACST,https://www.timeanddate.com/weather/australia/darwin
+Delhi,India,Fog. CoolFog. Cool,54 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/delhi
+Denpasar,Indonesia,Scattered clouds. WarmScattered clouds. Warm,87 °F,18 mph,From West,Wed 12:42 pm,WITA,https://www.timeanddate.com/weather/indonesia/denpasar
+Denver,USA,Passing clouds. Quite coolPassing clouds. Quite cool,42 °F,8 mph,From South-southwest,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/denver
+Des Moines,USA,Clear. ChillyClear. Chilly,40 °F,8 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/des-moines
+Detroit,USA,Passing clouds. ChillyPassing clouds. Chilly,36 °F,3 mph,From South-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/detroit
+Dhaka,Bangladesh,Sunny. MildSunny. Mild,75 °F,0 mph,,Wed 10:42 am,BST,https://www.timeanddate.com/weather/bangladesh/dhaka
+Dili,Timor-Leste,Scattered clouds. HotScattered clouds. Hot,89 °F,9 mph,From North-northwest,Wed 1:42 pm,TLT,https://www.timeanddate.com/weather/timor-leste/dili
+Djibouti,Djibouti,Scattered clouds. WarmScattered clouds. Warm,82 °F,16 mph,From East-northeast,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/djibouti/djibouti
+Dnipro,Ukraine,Passing clouds. ColdPassing clouds. Cold,13 °F,0 mph,,Wed 6:42 am,EET,https://www.timeanddate.com/weather/ukraine/dnipro
+Dodoma,Tanzania,Passing clouds. MildPassing clouds. Mild,72 °F,6 mph,From East,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/tanzania/dodoma
+Doha,Qatar,Sunny. WarmSunny. Warm,77 °F,7 mph,From South-southeast,Wed 7:42 am,AST,https://www.timeanddate.com/weather/qatar/doha
+Douglas,Isle of Man,Passing clouds. CoolPassing clouds. Cool,46 °F,6 mph,From Northwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/isle-of-man/douglas
+Dover,USA,Clear. ChillyClear. Chilly,37 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/dover
+Dubai,United Arab Emirates,Clear. MildClear. Mild,75 °F,6 mph,From South-southeast,Wed 8:42 am,GST,https://www.timeanddate.com/weather/united-arab-emirates/dubai
+Dublin,Ireland,Passing clouds. Quite coolPassing clouds. Quite cool,43 °F,9 mph,From West-northwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/ireland/dublin
+Dushanbe,Tajikistan,Fog. CoolFog. Cool,52 °F,3 mph,From Southwest,Wed 9:42 am,TJT,https://www.timeanddate.com/weather/tajikistan/dushanbe
+Easter Island,Chile,Passing clouds. MildPassing clouds. Mild,72 °F,7 mph,From North,Tue 11:42 pm,EASST,https://www.timeanddate.com/weather/chile/easter-island
+Edinburgh,United Kingdom,Clear. Quite coolClear. Quite cool,41 °F,2 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/edinburgh
+Edmonton,Canada,Passing clouds. ColdPassing clouds. Cold,18 °F,6 mph,From South-southwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/edmonton
+El Aaiún,Western Sahara,Clear. CoolClear. Cool,57 °F,5 mph,From East,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/western-sahara/el-aaiun
+Eucla,Australia,MildMild,68 °F,22 mph,From South-southeast,Wed 1:27 pm,ACWST,https://www.timeanddate.com/weather/australia/eucla
+Eureka,Canada,Light snow. OvercastLight snow. Overcast,0 °F,10 mph,From North,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/eureka
+Fairbanks,USA,Haze. FrigidHaze. Frigid,-9 °F,0 mph,,Tue 7:42 pm,AKST,https://www.timeanddate.com/weather/usa/fairbanks
+Fakaofo,Tokelau,Scattered clouds. WarmScattered clouds. Warm,84 °F,27 mph,From East,Wed 5:42 pm,TKT,https://www.timeanddate.com/weather/tokelau/fakaofo
+Fort-de-France,Martinique,Passing clouds. WarmPassing clouds. Warm,79 °F,8 mph,From East-northeast,Wed 12:42 am,AST,https://www.timeanddate.com/weather/martinique/fort-de-france
+Fortaleza,Brazil,Passing clouds. WarmPassing clouds. Warm,82 °F,13 mph,From East,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/fortaleza
+Frankfurt,Germany,Overcast. ChillyOvercast. Chilly,37 °F,2 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/germany/frankfurt
+Freetown,Sierra Leone,Passing clouds. WarmPassing clouds. Warm,79 °F,2 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/sierra-leone/freetown
+Funafuti,Tuvalu,Partly sunny. HotPartly sunny. Hot,90 °F,6 mph,From South-southeast,Wed 4:42 pm,TVT,https://www.timeanddate.com/weather/tuvalu/funafuti
+Gaborone,Botswana,Sunny. MildSunny. Mild,75 °F,3 mph,From East,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/botswana/gaborone
+Galapagos Islands,Ecuador,Passing clouds. WarmPassing clouds. Warm,81 °F,2 mph,From South-southwest,Tue 10:42 pm,GALT,https://www.timeanddate.com/weather/ecuador/galapagos-islands
+Geneva,Switzerland,Clear. ChillyClear. Chilly,28 °F,1 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/switzerland/geneva
+George Town (Cayman Islands),Cayman Islands,Passing clouds. WarmPassing clouds. Warm,82 °F,10 mph,From Northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/cayman-islands/george-town
+Georgetown (Guyana),Guyana,Passing clouds. WarmPassing clouds. Warm,79 °F,5 mph,From Northeast,Wed 12:42 am,GYT,https://www.timeanddate.com/weather/guyana/georgetown
+Gibraltar,Gibraltar,Passing clouds. CoolPassing clouds. Cool,61 °F,13 mph,From East-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/gibraltar/gibraltar
+Gitega,Burundi,Partly sunny. MildPartly sunny. Mild,66 °F,3 mph,From North,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/burundi/gitega
+Glasgow,United Kingdom,Clear. Quite coolClear. Quite cool,41 °F,3 mph,From West,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/glasgow
+Grise Fiord,Canada,ColdCold,14 °F,20 mph,From West-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/grise-fiord
+Guadalajara,Mexico,Clear. CoolClear. Cool,57 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/mexico/guadalajara
+Guatemala City,Guatemala,Passing clouds. MildPassing clouds. Mild,63 °F,12 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/guatemala/guatemala-city
+Guayaquil,Ecuador,Passing clouds. WarmPassing clouds. Warm,81 °F,3 mph,From South-southwest,Tue 11:42 pm,ECT,https://www.timeanddate.com/weather/ecuador/guayaquil
+Hagåtña,Guam,Scattered clouds. WarmScattered clouds. Warm,87 °F,36 mph,From East,Wed 2:42 pm,ChST,https://www.timeanddate.com/weather/guam/hagatna
+Halifax,Canada,Passing clouds. ChillyPassing clouds. Chilly,27 °F,16 mph,From Northwest,Wed 12:42 am,AST,https://www.timeanddate.com/weather/canada/halifax
+Hamilton,Bermuda,Overcast. MildOvercast. Mild,72 °F,8 mph,From North,Wed 12:42 am,AST,https://www.timeanddate.com/weather/bermuda/hamilton
+Hanoi,Vietnam,Fog. MildFog. Mild,75 °F,6 mph,From South,Wed 11:42 am,ICT,https://www.timeanddate.com/weather/vietnam/hanoi
+Happy Valley-Goose Bay,Canada,Light snow. OvercastLight snow. Overcast,19 °F,24 mph,From West-northwest,Wed 12:42 am,AST,https://www.timeanddate.com/weather/canada/happy-valley-goose-bay
+Harare,Zimbabwe,Passing clouds. MildPassing clouds. Mild,62 °F,9 mph,From East-northeast,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/zimbabwe/harare
+Hartford,USA,Clear. ChillyClear. Chilly,39 °F,6 mph,From North-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/hartford
+Havana,Cuba,Passing clouds. MildPassing clouds. Mild,75 °F,1 mph,From North,Wed 12:42 am,CDT,https://www.timeanddate.com/weather/cuba/havana
+Helsinki,Finland,Passing clouds. Quite coolPassing clouds. Quite cool,43 °F,8 mph,From South-southwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/finland/helsinki
+Hermosillo,Mexico,Passing clouds. MildPassing clouds. Mild,75 °F,8 mph,From Southeast,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/mexico/hermosillo
+Ho Chi Minh,Vietnam,Scattered clouds. HotScattered clouds. Hot,91 °F,16 mph,From East,Wed 11:42 am,ICT,https://www.timeanddate.com/weather/vietnam/ho-chi-minh
+Hobart,Australia,Mostly cloudy. MildMostly cloudy. Mild,73 °F,12 mph,From West-northwest,Wed 3:42 pm,AEDT,https://www.timeanddate.com/weather/australia/hobart
+Hong Kong,Hong Kong,Passing clouds. WarmPassing clouds. Warm,79 °F,8 mph,From North-northwest,Wed 12:42 pm,HKT,https://www.timeanddate.com/weather/hong-kong/hong-kong
+Honiara,Solomon Islands,Passing clouds. HotPassing clouds. Hot,91 °F,4 mph,From Northeast,Wed 3:42 pm,SBT,https://www.timeanddate.com/weather/solomon-islands/honiara
+Honolulu,USA,Partly cloudy. WarmPartly cloudy. Warm,77 °F,12 mph,From East,Tue 6:42 pm,HST,https://www.timeanddate.com/weather/usa/honolulu
+Houston,USA,Passing clouds. CoolPassing clouds. Cool,61 °F,9 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/houston
+Hovd,Mongolia,Overcast. FrigidOvercast. Frigid,-2 °F,0 mph,,Wed 11:42 am,HOVT,https://www.timeanddate.com/weather/mongolia/hovd
+Indianapolis,USA,Clear. ChillyClear. Chilly,39 °F,13 mph,From South-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/indianapolis
+Indore,India,Sunny. Refreshingly coolSunny. Refreshingly cool,62 °F,11 mph,From East-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/indore
+Inuvik,Canada,Light snow. Ice fogLight snow. Ice fog,-8 °F,2 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/inuvik
+Irkutsk,Russia,Overcast. FrigidOvercast. Frigid,2 °F,2 mph,From East-northeast,Wed 12:42 pm,IRKT,https://www.timeanddate.com/weather/russia/irkutsk
+Islamabad,Pakistan,Passing clouds. Quite coolPassing clouds. Quite cool,42 °F,0 mph,,Wed 9:42 am,PKT,https://www.timeanddate.com/weather/pakistan/islamabad
+Istanbul,Turkey,Light rain. Partly cloudyLight rain. Partly cloudy,39 °F,20 mph,From North-northeast,Wed 7:42 am,TRT,https://www.timeanddate.com/weather/turkey/istanbul
+Ittoqqortoormiit,Greenland,Light snow. ClearLight snow. Clear,34 °F,45 mph,From North-northwest,Wed 2:42 am,WGT,https://www.timeanddate.com/weather/greenland/ittoqqortoormiit
+Izhevsk,Russia,Light snow. OvercastLight snow. Overcast,24 °F,0 mph,,Wed 8:42 am,SAMT,https://www.timeanddate.com/weather/russia/izhevsk
+Jackson,USA,Clear. CoolClear. Cool,45 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/jackson
+Jakarta,Indonesia,Partly sunny. HotPartly sunny. Hot,91 °F,16 mph,From West-northwest,Wed 11:42 am,WIB,https://www.timeanddate.com/weather/indonesia/jakarta
+Jamestown,Saint Helena,Extremely hotExtremely hot,103 °F,7 mph,From Southeast,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/jamestown
+Jayapura,Indonesia,Partly sunny. WarmPartly sunny. Warm,84 °F,9 mph,From South-southwest,Wed 1:42 pm,WIT,https://www.timeanddate.com/weather/indonesia/jayapura
+Jerusalem,Israel,CoolCool,56 °F,"?
+Not available",,Wed 6:42 am,IST,https://www.timeanddate.com/weather/israel/jerusalem
+Johannesburg,South Africa,Haze. MildHaze. Mild,69 °F,20 mph,From North,Wed 6:42 am,SAST,https://www.timeanddate.com/weather/south-africa/johannesburg
+Juba,South Sudan,Passing clouds. Extremely hotPassing clouds. Extremely hot,93 °F,13 mph,From North-northeast,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/south-sudan/juba
+Juneau,USA,Light snow. FogLight snow. Fog,33 °F,6 mph,From East-northeast,Tue 7:42 pm,AKST,https://www.timeanddate.com/weather/usa/juneau
+Kabul,Afghanistan,Passing clouds. CoolPassing clouds. Cool,45 °F,0 mph,,Wed 9:12 am,AFT,https://www.timeanddate.com/weather/afghanistan/kabul
+Kaliningrad,Russia,Passing clouds. ChillyPassing clouds. Chilly,32 °F,10 mph,From South-southwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/russia/kaliningrad
+Kampala,Uganda,Passing clouds. MildPassing clouds. Mild,73 °F,3 mph,From North,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/uganda/kampala
+Kangerlussuaq,Greenland,Passing clouds. Extremely coldPassing clouds. Extremely cold,-18 °F,14 mph,From Northeast,Wed 2:42 am,WGT,https://www.timeanddate.com/weather/greenland/kangerlussuaq
+Kansas City,USA,Clear. CoolClear. Cool,46 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/kansas-city
+Karachi,Pakistan,Haze. MildHaze. Mild,68 °F,5 mph,From North-northeast,Wed 9:42 am,PKT,https://www.timeanddate.com/weather/pakistan/karachi
+Kathmandu,Nepal,Passing clouds. CoolPassing clouds. Cool,57 °F,0 mph,,Wed 10:27 am,NPT,https://www.timeanddate.com/weather/nepal/kathmandu
+Kazan,Russia,Passing clouds. ColdPassing clouds. Cold,21 °F,3 mph,From West-northwest,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/kazan
+Kemi,Finland,Sprinkles. Low cloudsSprinkles. Low clouds,34 °F,9 mph,From South-southeast,Wed 6:42 am,EET,https://www.timeanddate.com/weather/finland/kemi
+Khartoum,Sudan,Clear. Refreshingly coolClear. Refreshingly cool,59 °F,5 mph,From West,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/sudan/khartoum
+Khatanga,Russia,Snow flurries. OvercastSnow flurries. Overcast,6 °F,9 mph,From North,Wed 11:42 am,KRAT,https://www.timeanddate.com/weather/russia/khatanga
+Kigali,Rwanda,Partly sunny. MildPartly sunny. Mild,66 °F,3 mph,From North,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/rwanda/kigali
+King Edward Point,South Georgia/Sandwich Is.,Overcast. ChillyOvercast. Chilly,29 °F,29 mph,From South,Wed 2:42 am,GST,https://www.timeanddate.com/weather/south-georgia-sandwich/king-edward-point
+Kingston,Jamaica,WarmWarm,82 °F,11 mph,From North-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/jamaica/kingston
+Kingstown,Saint Vincent and Grenadines,Scattered showers. Passing cloudsScattered showers. Passing clouds,81 °F,18 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/saint-vincent-and-grenadines/kingstown
+Kinshasa,Congo Dem. Rep.,Light rain. OvercastLight rain. Overcast,76 °F,4 mph,From East,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/congo-demrep/kinshasa
+Kiritimati,Kiribati,Passing clouds. WarmPassing clouds. Warm,84 °F,0 mph,,Wed 6:42 pm,LINT,https://www.timeanddate.com/weather/kiribati/kiritimati
+Knoxville,USA,Passing clouds. ChillyPassing clouds. Chilly,40 °F,3 mph,From Northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/knoxville
+Kobe,Japan,Passing clouds. MildPassing clouds. Mild,68 °F,3 mph,From North,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/kobe
+Kolkata,India,Haze. WarmHaze. Warm,79 °F,8 mph,From North-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/kolkata
+Komsomolsk-on-Amur,Russia,Partly sunny. ColdPartly sunny. Cold,18 °F,4 mph,From East,Wed 2:42 pm,VLAT,https://www.timeanddate.com/weather/russia/komsomolsk-on-amur
+Krasnoyarsk,Russia,Snow flurries. OvercastSnow flurries. Overcast,14 °F,7 mph,From South-southwest,Wed 11:42 am,KRAT,https://www.timeanddate.com/weather/russia/krasnoyarsk
+Kuala Lumpur,Malaysia,Passing clouds. HotPassing clouds. Hot,90 °F,2 mph,From North,Wed 12:42 pm,MYT,https://www.timeanddate.com/weather/malaysia/kuala-lumpur
+Kuujjuaq,Canada,Light snow. OvercastLight snow. Overcast,18 °F,6 mph,From West-southwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/kuujjuaq
+Kuwait City,Kuwait,Passing clouds. MildPassing clouds. Mild,71 °F,18 mph,From East-southeast,Wed 7:42 am,AST,https://www.timeanddate.com/weather/kuwait/kuwait-city
+Kyiv,Ukraine,Passing clouds. ColdPassing clouds. Cold,19 °F,4 mph,From West,Wed 6:42 am,EET,https://www.timeanddate.com/weather/ukraine/kyiv
+Kyoto,Japan,Passing clouds. MildPassing clouds. Mild,68 °F,3 mph,From North,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/kyoto
+La Paz (Bolivia),Bolivia,Passing clouds. CoolPassing clouds. Cool,47 °F,"?
+Not available",,Wed 12:42 am,BOT,https://www.timeanddate.com/weather/bolivia/la-paz
+Lagos,Nigeria,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,81 °F,2 mph,From North,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/nigeria/lagos
+Lahore,Pakistan,Fog. CoolFog. Cool,59 °F,0 mph,,Wed 9:42 am,PKT,https://www.timeanddate.com/weather/pakistan/lahore
+Las Vegas,USA,Light rain. OvercastLight rain. Overcast,54 °F,27 mph,From North-northwest,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/las-vegas
+Lhasa,China,Passing clouds. CoolPassing clouds. Cool,57 °F,0 mph,,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/lhasa
+Libreville,Gabon,Passing clouds. WarmPassing clouds. Warm,81 °F,5 mph,From East-southeast,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/gabon/libreville
+Lilongwe,Malawi,Passing clouds. MildPassing clouds. Mild,70 °F,3 mph,From East,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/malawi/lilongwe
+Lima,Peru,Passing clouds. WarmPassing clouds. Warm,79 °F,27 mph,From South-southeast,Tue 11:42 pm,PET,https://www.timeanddate.com/weather/peru/lima
+Lincoln,USA,Clear. ChillyClear. Chilly,36 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/lincoln
+Lisbon,Portugal,Passing clouds. CoolPassing clouds. Cool,50 °F,7 mph,From Northeast,Wed 4:42 am,WET,https://www.timeanddate.com/weather/portugal/lisbon
+Little Rock,USA,Passing clouds. CoolPassing clouds. Cool,49 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/little-rock
+Ljubljana,Slovenia,Low clouds. ColdLow clouds. Cold,25 °F,5 mph,From East-southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/slovenia/ljubljana
+Lomé,Togo,Passing clouds. WarmPassing clouds. Warm,82 °F,7 mph,From West,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/togo/lome
+London,United Kingdom,Overcast. CoolOvercast. Cool,55 °F,12 mph,From South-southwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/uk/london
+Longyearbyen,Norway,Passing clouds. ChillyPassing clouds. Chilly,36 °F,23 mph,From East-southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/norway/longyearbyen
+Los Angeles,USA,Rain. FogRain. Fog,56 °F,0 mph,,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/los-angeles
+Louisville,USA,Passing clouds. Quite coolPassing clouds. Quite cool,42 °F,3 mph,From South-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/louisville
+Luanda,Angola,Passing clouds. WarmPassing clouds. Warm,79 °F,2 mph,From North,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/angola/luanda
+Lubumbashi,Congo Dem. Rep.,Thunderstorms. Partly sunnyThunderstorms. Partly sunny,79 °F,2 mph,From North,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/congo-demrep/lubumbashi
+Ludhiana,India,Fog. CoolFog. Cool,52 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/ludhiana
+Lusaka,Zambia,Passing clouds. MildPassing clouds. Mild,67 °F,2 mph,From East,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/zambia/lusaka
+Luxembourg,Luxembourg,Fog. ChillyFog. Chilly,36 °F,5 mph,From South-southwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/luxembourg/luxembourg
+Madison,USA,Clear. ChillyClear. Chilly,35 °F,6 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/madison
+Madrid,Spain,Fog. ChillyFog. Chilly,39 °F,2 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/spain/madrid
+Madurai,India,Fog. WarmFog. Warm,81 °F,9 mph,From North-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/madurai
+Magadan,Russia,Overcast. ColdOvercast. Cold,16 °F,9 mph,From East,Wed 3:42 pm,MAGT,https://www.timeanddate.com/weather/russia/magadan
+Majuro,Marshall Islands,Partly sunny. WarmPartly sunny. Warm,84 °F,0 mph,,Wed 4:42 pm,+12,https://www.timeanddate.com/weather/marshall-islands/majuro
+Makassar,Indonesia,Scattered clouds. HotScattered clouds. Hot,90 °F,8 mph,From West-northwest,Wed 12:42 pm,WITA,https://www.timeanddate.com/weather/indonesia/makassar
+Makkah,Saudi Arabia,Partly sunny. WarmPartly sunny. Warm,79 °F,10 mph,From North,Wed 7:42 am,AST,https://www.timeanddate.com/weather/saudi-arabia/makkah
+Malabo,Equatorial Guinea,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,77 °F,5 mph,From West-southwest,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/equatorial-guinea/malabo
+Male,Maldives,Scattered clouds. HotScattered clouds. Hot,90 °F,13 mph,From East,Wed 9:42 am,MVT,https://www.timeanddate.com/weather/maldives/male
+Manado,Indonesia,Scattered clouds. WarmScattered clouds. Warm,86 °F,5 mph,From North,Wed 12:42 pm,WITA,https://www.timeanddate.com/weather/indonesia/manado
+Managua,Nicaragua,Passing clouds. WarmPassing clouds. Warm,81 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/nicaragua/managua
+Manama,Bahrain,Sunny. WarmSunny. Warm,77 °F,7 mph,From East-southeast,Wed 7:42 am,AST,https://www.timeanddate.com/weather/bahrain/manama
+Manaus,Brazil,Clear. WarmClear. Warm,84 °F,2 mph,From South,Wed 12:42 am,AMT,https://www.timeanddate.com/weather/brazil/manaus
+Manila,Philippines,Partly sunny. HotPartly sunny. Hot,89 °F,7 mph,From East,Wed 12:42 pm,PHST,https://www.timeanddate.com/weather/philippines/manila
+Manokwari,Indonesia,Partly sunny. HotPartly sunny. Hot,93 °F,18 mph,From East,Wed 1:42 pm,WIT,https://www.timeanddate.com/weather/indonesia/manokwari
+Maputo,Mozambique,Passing clouds. WarmPassing clouds. Warm,77 °F,3 mph,From East,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/mozambique/maputo
+Marion Island (Prince Edward Islands),South Africa,Scattered clouds. CoolScattered clouds. Cool,46 °F,13 mph,From West,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/south-africa/marion-island-prince-edward-islands
+Mary's Harbour,Canada,Light snow. OvercastLight snow. Overcast,34 °F,18 mph,From Northwest,Wed 1:12 am,NST,https://www.timeanddate.com/weather/canada/mary-s-harbour
+Maseru,Lesotho,Clear. CoolClear. Cool,54 °F,0 mph,,Wed 6:42 am,SAST,https://www.timeanddate.com/weather/lesotho/maseru
+Mazatlan,Mexico,Clear. MildClear. Mild,72 °F,0 mph,,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/mexico/mazatlan
+Mbabane,Eswatini,Passing clouds. WarmPassing clouds. Warm,77 °F,3 mph,From East,Wed 6:42 am,SAST,https://www.timeanddate.com/weather/swaziland/mbabane
+Medina,Saudi Arabia,Fog. MildFog. Mild,63 °F,5 mph,From South-southwest,Wed 7:42 am,AST,https://www.timeanddate.com/weather/saudi-arabia/medina
+Melbourne,Australia,Sunny. HotSunny. Hot,90 °F,17 mph,From North-northwest,Wed 3:42 pm,AEDT,https://www.timeanddate.com/weather/australia/melbourne
+Mexicali,Mexico,Light rain. Mostly cloudyLight rain. Mostly cloudy,59 °F,3 mph,From West,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/mexico/mexicali
+Mexico City,Mexico,Clear. Refreshingly coolClear. Refreshingly cool,61 °F,7 mph,From West-northwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/mexico/mexico-city
+Miami,USA,Partly cloudy. WarmPartly cloudy. Warm,80 °F,10 mph,From East-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/miami
+Midland,USA,Clear. Refreshingly coolClear. Refreshingly cool,55 °F,7 mph,From South,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/midland
+Midway Atoll,US Minor Outlying Islands,Partly sunny. MildPartly sunny. Mild,74 °F,10 mph,From East-northeast,Tue 5:42 pm,SST,https://www.timeanddate.com/weather/us-minor/midway
+Milan,Italy,Ice fog. ChillyIce fog. Chilly,27 °F,1 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/italy/milan
+Milwaukee,USA,Passing clouds. ChillyPassing clouds. Chilly,32 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/milwaukee
+Minneapolis,USA,Clear. ChillyClear. Chilly,40 °F,16 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/minneapolis
+Minsk,Belarus,Passing clouds. ColdPassing clouds. Cold,21 °F,3 mph,From Southwest,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/belarus/minsk
+Mogadishu,Somalia,Passing clouds. WarmPassing clouds. Warm,81 °F,8 mph,From East,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/somalia/mogadishu
+Monaco,Monaco,Clear. Quite coolClear. Quite cool,45 °F,13 mph,From North-northwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/monaco/monaco
+Monrovia,Liberia,Passing clouds. WarmPassing clouds. Warm,79 °F,2 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/liberia/monrovia
+Montevideo,Uruguay,Partly cloudy. MildPartly cloudy. Mild,70 °F,16 mph,From Southwest,Wed 1:42 am,UYT,https://www.timeanddate.com/weather/uruguay/montevideo
+Montgomery,USA,Fog. Quite coolFog. Quite cool,45 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/montgomery
+Montpelier,USA,Clear. ColdClear. Cold,21 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/montpelier
+Montréal,Canada,Clear. ChillyClear. Chilly,27 °F,3 mph,From West,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/montreal
+Moroni,Comoros,Sunny. WarmSunny. Warm,84 °F,5 mph,From South-southeast,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/comoros/moroni
+Moscow,Russia,Light snow. OvercastLight snow. Overcast,25 °F,0 mph,,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/moscow
+Mumbai,India,Haze. MildHaze. Mild,76 °F,4 mph,From North-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/mumbai
+Murmansk,Russia,Sunny. ChillySunny. Chilly,30 °F,8 mph,From South-southeast,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/murmansk
+Muscat,Oman,WarmWarm,77 °F,4 mph,From West,Wed 8:42 am,GST,https://www.timeanddate.com/weather/oman/muscat
+N'Djamena,Chad,Clear. MildClear. Mild,68 °F,7 mph,From North-northeast,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/chad/ndjamena
+Nagoya,Japan,Sunny. MildSunny. Mild,63 °F,3 mph,From West,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/nagoya
+Nairobi,Kenya,Broken clouds. MildBroken clouds. Mild,66 °F,7 mph,From East-northeast,Wed 7:42 am,EAT,https://www.timeanddate.com/weather/kenya/nairobi
+Nashville,USA,Clear. CoolClear. Cool,47 °F,5 mph,From Southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/nashville
+Nassau,Bahamas,Passing clouds. WarmPassing clouds. Warm,81 °F,9 mph,From East-northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/bahamas/nassau
+Naypyidaw,Myanmar,Passing clouds. WarmPassing clouds. Warm,77 °F,0 mph,,Wed 11:12 am,MMT,https://www.timeanddate.com/weather/myanmar/naypyidaw
+New Delhi,India,Fog. CoolFog. Cool,54 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/new-delhi
+New Orleans,USA,Clear. CoolClear. Cool,50 °F,7 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/new-orleans
+New York,USA,Clear. Quite coolClear. Quite cool,42 °F,6 mph,From East-northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/new-york
+Newark,USA,Passing clouds. ChillyPassing clouds. Chilly,38 °F,7 mph,From North-northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/newark
+Ngerulmud,Palau,Light rain. OvercastLight rain. Overcast,84 °F,29 mph,From East-northeast,Wed 1:42 pm,+09,https://www.timeanddate.com/weather/palau/ngerulmud
+Niamey,Niger,Clear. MildClear. Mild,73 °F,5 mph,From North,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/niger/niamey
+Nicosia,Cyprus,Partly cloudy. CoolPartly cloudy. Cool,59 °F,3 mph,From North-northeast,Wed 6:42 am,EET,https://www.timeanddate.com/weather/cyprus/nicosia
+Norilsk,Russia,Snow flurries. Passing cloudsSnow flurries. Passing clouds,-25 °F,4 mph,From North,Wed 11:42 am,KRAT,https://www.timeanddate.com/weather/russia/norilsk
+Nouakchott,Mauritania,Clear. MildClear. Mild,66 °F,2 mph,From Northeast,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/mauritania/nouakchott
+Noumea,New Caledonia,Partly sunny. WarmPartly sunny. Warm,77 °F,20 mph,From Southeast,Wed 3:42 pm,NCT,https://www.timeanddate.com/weather/new-caledonia/noumea
+Novgorod,Russia,Light snow. OvercastLight snow. Overcast,29 °F,7 mph,From South,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/novgorod
+Novosibirsk,Russia,Snow flurries. OvercastSnow flurries. Overcast,12 °F,9 mph,From Southwest,Wed 11:42 am,NOVT,https://www.timeanddate.com/weather/russia/novosibirsk
+Nuku'alofa,Tonga,Passing clouds. WarmPassing clouds. Warm,84 °F,9 mph,From East,Wed 5:42 pm,TOT,https://www.timeanddate.com/weather/tonga/nukualofa
+Nusantara,Indonesia,Scattered clouds. WarmScattered clouds. Warm,88 °F,3 mph,From West-southwest,Wed 12:42 pm,WITA,https://www.timeanddate.com/weather/indonesia/nusantara
+Nuuk,Greenland,Clear. ColdClear. Cold,19 °F,17 mph,From East-northeast,Wed 2:42 am,WGT,https://www.timeanddate.com/weather/greenland/nuuk
+Odesa,Ukraine,Weather data unavailable,,,,Wed 6:42 am,EET,https://www.timeanddate.com/weather/ukraine/odesa
+Oklahoma City,USA,Passing clouds. CoolPassing clouds. Cool,47 °F,9 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/oklahoma-city
+Omsk,Russia,Snow flurries. OvercastSnow flurries. Overcast,1 °F,4 mph,From North-northwest,Wed 10:42 am,OMST,https://www.timeanddate.com/weather/russia/omsk
+Oral,Kazakhstan,Overcast. ChillyOvercast. Chilly,27 °F,6 mph,From West-southwest,Wed 9:42 am,ORAT,https://www.timeanddate.com/weather/kazakhstan/oral
+Orlando,USA,Mostly cloudy. MildMostly cloudy. Mild,67 °F,6 mph,From North-northeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/orlando
+Osaka,Japan,Passing clouds. MildPassing clouds. Mild,68 °F,3 mph,From West-northwest,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/osaka
+Oslo,Norway,Light rain. Low cloudsLight rain. Low clouds,43 °F,20 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/norway/oslo
+Ottawa,Canada,Passing clouds. ColdPassing clouds. Cold,25 °F,2 mph,From South,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/ottawa
+Ouagadougou,Burkina Faso,Passing clouds. Pleasantly warmPassing clouds. Pleasantly warm,81 °F,13 mph,From North,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/burkina-faso/ouagadougou
+Palikir,Micronesia,Broken clouds. WarmBroken clouds. Warm,86 °F,12 mph,From East-northeast,Wed 3:42 pm,PONT,https://www.timeanddate.com/weather/micronesia/palikir
+Palma,Spain,Passing clouds. CoolPassing clouds. Cool,46 °F,5 mph,From North-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/spain/palma
+Panama,Panama,Mostly cloudy. WarmMostly cloudy. Warm,79 °F,8 mph,From West-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/panama/panama
+Papeete,French Polynesia,Passing clouds. WarmPassing clouds. Warm,81 °F,6 mph,From West-northwest,Tue 6:42 pm,TAHT,https://www.timeanddate.com/weather/french-polynesia/papeete
+Paramaribo,Suriname,Passing clouds. WarmPassing clouds. Warm,80 °F,0 mph,,Wed 1:42 am,SRT,https://www.timeanddate.com/weather/suriname/paramaribo
+Paris,France,Clear. Quite coolClear. Quite cool,43 °F,7 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/france/paris
+Patna,India,Haze. MildHaze. Mild,70 °F,5 mph,From North,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/patna
+Pensacola,USA,Clear. CoolClear. Cool,52 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/pensacola
+Perm,Russia,Snow. Passing cloudsSnow. Passing clouds,18 °F,8 mph,From East,Wed 9:42 am,YEKT,https://www.timeanddate.com/weather/russia/perm
+Perth,Australia,Sunny. Pleasantly warmSunny. Pleasantly warm,81 °F,13 mph,From South-southwest,Wed 12:42 pm,AWST,https://www.timeanddate.com/weather/australia/perth
+Petropavlovsk-Kamchatsky,Russia,Passing clouds. ChillyPassing clouds. Chilly,27 °F,17 mph,From West-northwest,Wed 4:42 pm,PETT,https://www.timeanddate.com/weather/russia/petropavlovsk-kamchatsky
+Pevek,Russia,Partly sunny. FrigidPartly sunny. Frigid,1 °F,9 mph,From Northeast,Wed 4:42 pm,ANAT,https://www.timeanddate.com/weather/russia/pevek
+Philadelphia,USA,Mostly cloudy. Quite coolMostly cloudy. Quite cool,42 °F,3 mph,From North-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/philadelphia
+Phnom Penh,Cambodia,Sunny. WarmSunny. Warm,88 °F,3 mph,From North,Wed 11:42 am,ICT,https://www.timeanddate.com/weather/cambodia/phnom-penh
+Phoenix,USA,Partly cloudy. MildPartly cloudy. Mild,74 °F,22 mph,From South-southeast,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/phoenix
+Pituffik,Greenland,Clear. FrigidClear. Frigid,-4 °F,9 mph,From Southeast,Wed 12:42 am,AST,https://www.timeanddate.com/weather/greenland/pituffik
+Podgorica,Montenegro,Clear. ChillyClear. Chilly,27 °F,6 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/montenegro/podgorica
+Pond Inlet,Canada,Overcast. FrigidOvercast. Frigid,-6 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/pond-inlet
+Ponta Delgada,Portugal,Passing clouds. CoolPassing clouds. Cool,57 °F,8 mph,From North,Wed 3:42 am,AZOT,https://www.timeanddate.com/weather/portugal/ponta-delgada-azores
+Pontianak,Indonesia,Partly sunny. WarmPartly sunny. Warm,88 °F,7 mph,From West,Wed 11:42 am,WIB,https://www.timeanddate.com/weather/indonesia/pontianak
+Port Louis,Mauritius,Overcast. MildOvercast. Mild,76 °F,0 mph,,Wed 8:42 am,MUT,https://www.timeanddate.com/weather/mauritius/port-louis
+Port Moresby,Papua New Guinea,Scattered clouds. Extremely hotScattered clouds. Extremely hot,93 °F,16 mph,From South,Wed 2:42 pm,PGT,https://www.timeanddate.com/weather/papua-new-guinea/port-moresby
+Port of Spain,Trinidad and Tobago,Scattered showers. Passing cloudsScattered showers. Passing clouds,79 °F,0 mph,,Wed 12:42 am,AST,https://www.timeanddate.com/weather/trinidad-and-tobago/port-of-spain
+Port Vila,Vanuatu,Scattered showers. Partly sunnyScattered showers. Partly sunny,84 °F,12 mph,From East,Wed 3:42 pm,VUT,https://www.timeanddate.com/weather/vanuatu/port-vila
+Port-au-Prince,Haiti,Passing clouds. WarmPassing clouds. Warm,83 °F,7 mph,From East-southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/haiti/port-au-prince
+Port-aux-Francais,French Southern Territories,Quite coolQuite cool,41 °F,16 mph,From South-southwest,Wed 9:42 am,TFT,https://www.timeanddate.com/weather/french-southern-territories/port-aux-francais
+Portland,USA,Partly cloudy. CoolPartly cloudy. Cool,46 °F,0 mph,,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/portland-or
+Porto Novo,Benin,Passing clouds. WarmPassing clouds. Warm,82 °F,3 mph,From West-northwest,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/benin/porto-novo
+Prague,Czechia,Low clouds. ColdLow clouds. Cold,23 °F,6 mph,From South-southwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/czech-republic/prague
+Praia,Cabo Verde,Passing clouds. WarmPassing clouds. Warm,77 °F,22 mph,From Northeast,Wed 3:42 am,CVT,https://www.timeanddate.com/weather/cape-verde/praia
+Pretoria,South Africa,MildMild,72 °F,3 mph,From North,Wed 6:42 am,SAST,https://www.timeanddate.com/weather/south-africa/pretoria
+Pristina,Kosovo,ColdCold,18 °F,7 mph,From East-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/kosovo/pristina
+Providence,USA,Partly cloudy. ChillyPartly cloudy. Chilly,33 °F,6 mph,From West-northwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/providence
+Pune,India,Scattered clouds. CoolScattered clouds. Cool,59 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/pune
+Punta Arenas,Chile,Passing clouds. Quite coolPassing clouds. Quite cool,43 °F,3 mph,From West,Wed 1:42 am,CLST,https://www.timeanddate.com/weather/chile/punta-arenas
+Pyongyang,North Korea,Overcast. ChillyOvercast. Chilly,39 °F,2 mph,From East,Wed 1:42 pm,KST,https://www.timeanddate.com/weather/north-korea/pyongyang
+Qaanaaq,Greenland,Clear. FrigidClear. Frigid,-4 °F,9 mph,From Southeast,Wed 2:42 am,WGT,https://www.timeanddate.com/weather/greenland/qaanaaq
+Québec,Canada,Clear. ColdClear. Cold,19 °F,6 mph,From South-southwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/quebec
+Quito,Ecuador,Partly cloudy. CoolPartly cloudy. Cool,52 °F,2 mph,From North,Tue 11:42 pm,ECT,https://www.timeanddate.com/weather/ecuador/quito
+Rabat,Morocco,Passing clouds. Quite coolPassing clouds. Quite cool,43 °F,0 mph,,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/morocco/rabat
+Raleigh,USA,Clear. ChillyClear. Chilly,38 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/raleigh
+Rapid City,USA,Passing clouds. CoolPassing clouds. Cool,46 °F,7 mph,From East-southeast,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/rapid-city
+Rarotonga,Cook Islands,Clear. MildClear. Mild,75 °F,15 mph,From East,Tue 6:42 pm,CKT,https://www.timeanddate.com/weather/cook-islands/rarotonga
+Recife,Brazil,Passing clouds. WarmPassing clouds. Warm,82 °F,12 mph,From East-southeast,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/recife
+Regina,Canada,Clear. ChillyClear. Chilly,36 °F,12 mph,From Southwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/regina
+Resolute Bay,Canada,Snow flurries. OvercastSnow flurries. Overcast,3 °F,2 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/resolute
+Reykjavik,Iceland,Snow flurries. Partly cloudySnow flurries. Partly cloudy,30 °F,6 mph,From East,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/iceland/reykjavik
+Richmond,USA,Clear. ChillyClear. Chilly,35 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/richmond
+Riga,Latvia,Fog. ChillyFog. Chilly,32 °F,9 mph,From South,Wed 6:42 am,EET,https://www.timeanddate.com/weather/latvia/riga
+Rio Branco,Brazil,Passing clouds. WarmPassing clouds. Warm,77 °F,3 mph,From North,Tue 11:42 pm,ACT,https://www.timeanddate.com/weather/brazil/rio-branco
+Rio de Janeiro,Brazil,Partly cloudy. MildPartly cloudy. Mild,75 °F,3 mph,From Northwest,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/rio-de-janeiro
+Riyadh,Saudi Arabia,Passing clouds. MildPassing clouds. Mild,66 °F,2 mph,From East-southeast,Wed 7:42 am,AST,https://www.timeanddate.com/weather/saudi-arabia/riyadh
+Rome,Italy,Clear. ChillyClear. Chilly,36 °F,8 mph,From Northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/italy/rome
+Roseau,Dominica,Partly sunny. WarmPartly sunny. Warm,81 °F,9 mph,From Southeast,Wed 12:42 am,AST,https://www.timeanddate.com/weather/dominica/roseau
+Rovaniemi,Finland,Dense fog. ChillyDense fog. Chilly,32 °F,8 mph,From South-southeast,Wed 6:42 am,EET,https://www.timeanddate.com/weather/finland/rovaniemi
+Sacramento,USA,Clear. CoolClear. Cool,54 °F,6 mph,From West-northwest,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/sacramento
+Saint George's,Grenada,Passing clouds. WarmPassing clouds. Warm,82 °F,14 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/grenada/saint-georges
+Saint John (New Brunswick),Canada,Clear. ChillyClear. Chilly,27 °F,15 mph,From Northwest,Wed 12:42 am,AST,https://www.timeanddate.com/weather/canada/saint-john
+Saint John's (Antigua),Antigua and Barbuda,Passing clouds. WarmPassing clouds. Warm,81 °F,14 mph,From East,Wed 12:42 am,AST,https://www.timeanddate.com/weather/antigua-and-barbuda/saint-johns
+Saint Paul,USA,Clear. ChillyClear. Chilly,37 °F,8 mph,From South-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/st-paul
+Saint Petersburg,Russia,Sprinkles. Mostly cloudySprinkles. Mostly cloudy,34 °F,8 mph,From Southwest,Wed 7:42 am,MSK,https://www.timeanddate.com/weather/russia/saint-peterburg
+Saint-Denis,Réunion (French),More clouds than sun. WarmMore clouds than sun. Warm,86 °F,5 mph,From North,Wed 8:42 am,RET,https://www.timeanddate.com/weather/reunion/saint-denis
+Salem,USA,Overcast. CoolOvercast. Cool,45 °F,0 mph,,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/salem
+Salt Lake City,USA,Partly cloudy. CoolPartly cloudy. Cool,46 °F,6 mph,From Southwest,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/usa/salt-lake-city
+Salvador,Brazil,Passing clouds. WarmPassing clouds. Warm,81 °F,8 mph,From East,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/salvador
+Samara,Russia,Passing clouds. ChillyPassing clouds. Chilly,27 °F,3 mph,From South-southwest,Wed 8:42 am,SAMT,https://www.timeanddate.com/weather/russia/samara
+San Diego,USA,Light rain. Mostly cloudyLight rain. Mostly cloudy,57 °F,18 mph,From East-southeast,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/san-diego
+San Francisco,USA,Passing clouds. CoolPassing clouds. Cool,57 °F,9 mph,From West-northwest,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/san-francisco
+San Jose (Costa Rica),Costa Rica,Passing clouds. MildPassing clouds. Mild,73 °F,13 mph,From East-southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/costa-rica/san-jose
+San Jose (US-CA),USA,Clear. CoolClear. Cool,56 °F,7 mph,From Northwest,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/san-jose
+San Juan,Puerto Rico,Light rain. Partly cloudyLight rain. Partly cloudy,80 °F,5 mph,From East-southeast,Wed 12:42 am,AST,https://www.timeanddate.com/weather/puerto-rico/san-juan
+San Marino,San Marino,Overcast. ChillyOvercast. Chilly,39 °F,7 mph,From West,Wed 5:42 am,CET,https://www.timeanddate.com/weather/san-marino/san-marino
+San Salvador,El Salvador,Passing clouds. WarmPassing clouds. Warm,82 °F,5 mph,From North,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/el-salvador/san-salvador
+Sana,Yemen,Weather data unavailable,,,,Wed 7:42 am,AST,https://www.timeanddate.com/weather/yemen/sana
+Santiago,Chile,Clear. MildClear. Mild,63 °F,6 mph,From Southeast,Wed 1:42 am,CLST,https://www.timeanddate.com/weather/chile/santiago
+Santo Domingo,Dominican Republic,Passing clouds. WarmPassing clouds. Warm,81 °F,4 mph,From North-northwest,Wed 12:42 am,AST,https://www.timeanddate.com/weather/dominican-republic/santo-domingo
+São Paulo,Brazil,Clear. MildClear. Mild,72 °F,3 mph,From Northwest,Wed 1:42 am,BRT,https://www.timeanddate.com/weather/brazil/sao-paulo
+São Tomé,Sao Tome and Principe,Passing clouds. WarmPassing clouds. Warm,82 °F,9 mph,From South-southwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/sao-tome-and-principe/sao-tome
+Sapporo,Japan,Quite coolQuite cool,41 °F,18 mph,From West-northwest,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/sapporo
+Sarajevo,Bosnia-Herzegovina,Passing clouds. ColdPassing clouds. Cold,21 °F,6 mph,From Southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/bosnia-herzegovina/sarajevo
+Seattle,USA,Mostly cloudy. CoolMostly cloudy. Cool,48 °F,6 mph,From South,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/usa/seattle
+Seoul,South Korea,Passing clouds. Refreshingly coolPassing clouds. Refreshingly cool,59 °F,5 mph,From East-southeast,Wed 1:42 pm,KST,https://www.timeanddate.com/weather/south-korea/seoul
+Shanghai,China,Passing clouds. MildPassing clouds. Mild,73 °F,13 mph,From South-southwest,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/shanghai
+Shenzhen,China,Sunny. WarmSunny. Warm,79 °F,8 mph,From West-northwest,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/shenzhen
+Singapore,Singapore,Broken clouds. Extremely hotBroken clouds. Extremely hot,93 °F,7 mph,From Northeast,Wed 12:42 pm,SGT,https://www.timeanddate.com/weather/singapore/singapore
+Sioux Falls,USA,Clear. ChillyClear. Chilly,30 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/sioux-falls
+Skopje,North Macedonia,Clear. ColdClear. Cold,19 °F,6 mph,From North-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/republic-of-macedonia/skopje
+Sofia,Bulgaria,Clear. FrigidClear. Frigid,9 °F,2 mph,From East-northeast,Wed 6:42 am,EET,https://www.timeanddate.com/weather/bulgaria/sofia
+Srednekolymsk,Russia,Scattered clouds. Extremely coldScattered clouds. Extremely cold,-11 °F,9 mph,From North,Wed 3:42 pm,SRET,https://www.timeanddate.com/weather/russia/srednekolymsk
+Sri Jayawardenepura Kotte,Sri Lanka,Passing clouds. WarmPassing clouds. Warm,80 °F,2 mph,From East-northeast,Wed 10:12 am,IST,https://www.timeanddate.com/weather/sri-lanka/sri-jayawardenapura-kotte
+St. John's (Newfoundland),Canada,Passing clouds. ChillyPassing clouds. Chilly,36 °F,35 mph,From West,Wed 1:12 am,NST,https://www.timeanddate.com/weather/canada/st-johns
+St. Louis,USA,Passing clouds. CoolPassing clouds. Cool,47 °F,7 mph,From South,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/st-louis
+Stanley,Falkland Islands,Passing clouds. ChillyPassing clouds. Chilly,39 °F,20 mph,From South,Wed 1:42 am,FKST,https://www.timeanddate.com/weather/falkland/stanley
+Stockholm,Sweden,Low clouds. Quite coolLow clouds. Quite cool,43 °F,7 mph,From South-southwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/sweden/stockholm
+Sucre,Bolivia,Weather data unavailable,,,,Wed 12:42 am,BOT,https://www.timeanddate.com/weather/bolivia/sucre
+Surabaya,Indonesia,Partly sunny. HotPartly sunny. Hot,91 °F,11 mph,From North-northwest,Wed 11:42 am,WIB,https://www.timeanddate.com/weather/indonesia/surabaya
+Surat,India,Clear. MildClear. Mild,72 °F,8 mph,From East,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/surat
+Suva,Fiji,Overcast. WarmOvercast. Warm,83 °F,18 mph,From East-northeast,Wed 4:42 pm,FJT,https://www.timeanddate.com/weather/fiji/suva
+Suzhou,China,Passing clouds. MildPassing clouds. Mild,73 °F,13 mph,From South-southwest,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/suzhou
+Sydney,Australia,Sunny. WarmSunny. Warm,84 °F,23 mph,From Northeast,Wed 3:42 pm,AEDT,https://www.timeanddate.com/weather/australia/sydney
+Taipei,Taiwan,Partly sunny. WarmPartly sunny. Warm,86 °F,3 mph,From West,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/taiwan/taipei
+Tallinn,Estonia,Low clouds. Quite coolLow clouds. Quite cool,43 °F,14 mph,From West-southwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/estonia/tallinn
+Tarawa,Kiribati,Overcast. WarmOvercast. Warm,87 °F,11 mph,From North,Wed 4:42 pm,GILT,https://www.timeanddate.com/weather/kiribati/tarawa
+Tashkent,Uzbekistan,Fog. CoolFog. Cool,49 °F,0 mph,,Wed 9:42 am,UZT,https://www.timeanddate.com/weather/uzbekistan/tashkent
+Tbilisi,Georgia,Overcast. ChillyOvercast. Chilly,38 °F,11 mph,From South-southeast,Wed 8:42 am,GET,https://www.timeanddate.com/weather/georgia/tbilisi
+Tegucigalpa,Honduras,Passing clouds. MildPassing clouds. Mild,72 °F,12 mph,From North-northwest,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/honduras/tegucigalpa
+Tehran,Iran,Weather data unavailable,,,,Wed 8:12 am,IRST,https://www.timeanddate.com/weather/iran/tehran
+Tel Aviv,Israel,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,61 °F,8 mph,From South,Wed 6:42 am,IST,https://www.timeanddate.com/weather/israel/tel-aviv
+Thimphu,Bhutan,Passing clouds. CoolPassing clouds. Cool,55 °F,0 mph,,Wed 10:42 am,BTT,https://www.timeanddate.com/weather/bhutan/thimphu
+Thiruvananthapuram,India,Scattered clouds. WarmScattered clouds. Warm,86 °F,2 mph,From North,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/thiruvananthapuram
+Tijuana,Mexico,Drizzle. OvercastDrizzle. Overcast,55 °F,12 mph,From East,Tue 8:42 pm,PST,https://www.timeanddate.com/weather/mexico/tijuana
+Tiksi,Russia,Overcast. FrigidOvercast. Frigid,-2 °F,2 mph,From East,Wed 1:42 pm,YAKT,https://www.timeanddate.com/weather/russia/tiksi
+Timbuktu,Mali,Overcast. Pleasantly warmOvercast. Pleasantly warm,81 °F,13 mph,From North-northwest,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/mali/timbuktu
+Tirana,Albania,Clear. ColdClear. Cold,25 °F,2 mph,From North,Wed 5:42 am,CET,https://www.timeanddate.com/weather/albania/tirana
+Tokyo,Japan,Partly sunny. MildPartly sunny. Mild,63 °F,8 mph,From Northeast,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/tokyo
+Topeka,USA,Clear. ChillyClear. Chilly,39 °F,0 mph,,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/usa/topeka
+Toronto,Canada,Passing clouds. ChillyPassing clouds. Chilly,39 °F,3 mph,From Southeast,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/toronto
+Tórshavn,Faroe Islands,Passing clouds. Quite coolPassing clouds. Quite cool,41 °F,16 mph,From West,Wed 4:42 am,WET,https://www.timeanddate.com/weather/faroe/torshavn
+Tripoli,Libya,OvercastOvercast,"?
+Not available",16 mph,From West-southwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/libya/tripoli
+Tromsø,Norway,Light rain. Passing cloudsLight rain. Passing clouds,41 °F,9 mph,From West,Wed 5:42 am,CET,https://www.timeanddate.com/weather/norway/tromso
+Tunis,Tunisia,Passing clouds. CoolPassing clouds. Cool,55 °F,8 mph,From West-northwest,Wed 5:42 am,CET,https://www.timeanddate.com/weather/tunisia/tunis
+Ufa,Russia,Light snow. OvercastLight snow. Overcast,21 °F,3 mph,From Southeast,Wed 9:42 am,YEKT,https://www.timeanddate.com/weather/russia/ufa
+Ulaanbaatar,Mongolia,Clear. FrigidClear. Frigid,-6 °F,0 mph,,Wed 12:42 pm,ULAT,https://www.timeanddate.com/weather/mongolia/ulaanbaatar
+Unalaska,USA,Partly cloudy. ChillyPartly cloudy. Chilly,40 °F,14 mph,From Southwest,Tue 7:42 pm,AKST,https://www.timeanddate.com/weather/usa/unalaska
+Ürümqi,China,Ice fog. ChillyIce fog. Chilly,28 °F,3 mph,From North-northwest,Wed 12:42 pm,CST,https://www.timeanddate.com/weather/china/urumqi
+Vaduz,Liechtenstein,Clear. ChillyClear. Chilly,28 °F,3 mph,From East,Wed 5:42 am,CET,https://www.timeanddate.com/weather/liechtenstein/vaduz
+Valletta,Malta,Passing clouds. CoolPassing clouds. Cool,55 °F,6 mph,From North-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/malta/valletta
+Vancouver,Canada,Passing clouds. Quite coolPassing clouds. Quite cool,45 °F,2 mph,From North,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/canada/vancouver
+Varanasi,India,Fog. CoolFog. Cool,61 °F,0 mph,,Wed 10:12 am,IST,https://www.timeanddate.com/weather/india/varanasi
+Vatican City,Vatican City State,Clear. ChillyClear. Chilly,36 °F,8 mph,From Northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/vatican-city-state/vatican-city
+Veracruz,Mexico,Clear. MildClear. Mild,70 °F,5 mph,From West,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/mexico/veracruz
+Verkhoyansk,Russia,Overcast. Extremely coldOvercast. Extremely cold,-28 °F,2 mph,From West-southwest,Wed 2:42 pm,VLAT,https://www.timeanddate.com/weather/russia/verkhoyansk
+Victoria,Seychelles,Passing clouds. WarmPassing clouds. Warm,86 °F,1 mph,From North,Wed 8:42 am,SCT,https://www.timeanddate.com/weather/seychelles/victoria
+Vienna,Austria,ColdCold,18 °F,3 mph,From South,Wed 5:42 am,CET,https://www.timeanddate.com/weather/austria/vienna
+Vientiane,Laos,Passing clouds. WarmPassing clouds. Warm,88 °F,5 mph,From South,Wed 11:42 am,ICT,https://www.timeanddate.com/weather/laos/vientiane
+Vilnius,Lithuania,Ice fog. ColdIce fog. Cold,25 °F,9 mph,From South-southwest,Wed 6:42 am,EET,https://www.timeanddate.com/weather/lithuania/vilnius
+Vladivostok,Russia,Partly sunny. ChillyPartly sunny. Chilly,31 °F,2 mph,From North,Wed 2:42 pm,VLAT,https://www.timeanddate.com/weather/russia/vladivostok
+Wake Island,US Minor Outlying Islands,Partly sunny. WarmPartly sunny. Warm,83 °F,22 mph,From Northeast,Wed 4:42 pm,WAKT,https://www.timeanddate.com/weather/us-minor/wake-island
+Warsaw,Poland,Clear. ColdClear. Cold,16 °F,5 mph,From South-southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/poland/warsaw
+Washington DC,USA,Passing clouds. Quite coolPassing clouds. Quite cool,41 °F,0 mph,,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/usa/washington-dc
+Wellington,New Zealand,Clear. MildClear. Mild,66 °F,24 mph,From North,Wed 5:42 pm,NZDT,https://www.timeanddate.com/weather/new-zealand/wellington
+Whitehorse,Canada,Passing clouds. ColdPassing clouds. Cold,21 °F,21 mph,From South,Tue 9:42 pm,MST,https://www.timeanddate.com/weather/canada/whitehorse
+Windhoek,Namibia,MildMild,67 °F,7 mph,From North-northwest,Wed 6:42 am,CAT,https://www.timeanddate.com/weather/namibia/windhoek
+Winnipeg,Canada,ChillyChilly,31 °F,2 mph,From South-southwest,Tue 11:42 pm,EST,https://www.timeanddate.com/weather/canada/winnipeg
+Yakutsk,Russia,Sunny. Extremely coldSunny. Extremely cold,-20 °F,6 mph,From Northwest,Wed 1:42 pm,YAKT,https://www.timeanddate.com/weather/russia/yakutsk
+Yamoussoukro,Cote d'Ivoire (Ivory Coast),Passing clouds. WarmPassing clouds. Warm,81 °F,5 mph,From West,Wed 4:42 am,GMT,https://www.timeanddate.com/weather/cote-divoire/yamoussoukro
+Yangon,Myanmar,Scattered clouds. WarmScattered clouds. Warm,82 °F,6 mph,From North-northwest,Wed 11:12 am,MMT,https://www.timeanddate.com/weather/myanmar/yangon
+Yaoundé,Cameroon,Passing clouds. MildPassing clouds. Mild,72 °F,2 mph,From North,Wed 5:42 am,WAT,https://www.timeanddate.com/weather/cameroon/yaounde
+Yaren,Nauru,Overcast. WarmOvercast. Warm,87 °F,11 mph,From North,Wed 4:42 pm,NRT,https://www.timeanddate.com/weather/nauru/yaren
+Yekaterinburg,Russia,Passing clouds. Extremely coldPassing clouds. Extremely cold,-13 °F,1 mph,From South,Wed 9:42 am,YEKT,https://www.timeanddate.com/weather/russia/yekaterinburg
+Yellowknife,Canada,Light snow. Low cloudsLight snow. Low clouds,12 °F,15 mph,From Southeast,Tue 10:42 pm,CST,https://www.timeanddate.com/weather/canada/yellowknife
+Yerevan,Armenia,ChillyChilly,27 °F,4 mph,From South,Wed 8:42 am,AMT,https://www.timeanddate.com/weather/armenia/yerevan
+Yokohama,Japan,Partly sunny. CoolPartly sunny. Cool,61 °F,9 mph,From Northeast,Wed 1:42 pm,JST,https://www.timeanddate.com/weather/japan/yokohama
+Yuzhno-Sakhalinsk,Russia,Scattered clouds. ChillyScattered clouds. Chilly,32 °F,24 mph,From West,Wed 3:42 pm,SAKT,https://www.timeanddate.com/weather/russia/yuzhno-sakhalinsk
+Zagreb,Croatia,Passing clouds. ColdPassing clouds. Cold,21 °F,3 mph,From East-northeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/croatia/zagreb
+Zürich,Switzerland,Passing clouds. ChillyPassing clouds. Chilly,34 °F,6 mph,From South-southeast,Wed 5:42 am,CET,https://www.timeanddate.com/weather/switzerland/zurich
