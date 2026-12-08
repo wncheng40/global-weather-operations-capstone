@@ -1,0 +1,465 @@
+﻿city,country,region,condition,temp_f,temp_c,wind_mph,wind_status,wind_direction,local_time,timezone,ops_alert,city_url,utc_offset_hours
+Abidjan,Cote d'Ivoire (Ivory Coast),Africa,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,5.0,Available,West,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/cote-divoire/abidjan,0.0
+Abu Dhabi,United Arab Emirates,Asia,Sunny. MildSunny. Mild,75.0,23.9,8.0,Available,Southeast,Wed 8:42 am,GST,Normal,https://www.timeanddate.com/weather/united-arab-emirates/abu-dhabi,4.0
+Acapulco,Mexico,North America,Clear. WarmClear. Warm,79.0,26.1,3.0,Available,Northwest,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/mexico/acapulco,-6.0
+Accra,Ghana,Africa,Clear. WarmClear. Warm,79.0,26.1,8.0,Available,West,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/ghana/accra,0.0
+Adak,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,36.0,2.2,38.0,Available,West-southwest,Tue 6:42 pm,HST,High Wind Risk,https://www.timeanddate.com/weather/usa/adak,-10.0
+Adamstown,Pitcairn Islands,Other / Territories,MildMild,68.0,20.0,13.0,Available,South,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/pitcairn/adamstown,-8.0
+Addis Ababa,Ethiopia,Africa,Scattered clouds. CoolScattered clouds. Cool,59.0,15.0,6.0,Available,East,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/ethiopia/addis-ababa,3.0
+Adelaide,Australia,Oceania,Pleasantly warmPleasantly warm,88.0,31.1,4.0,Available,West,Wed 3:12 pm,ACDT,Normal,https://www.timeanddate.com/weather/australia/adelaide,10.5
+Aden,Yemen,Asia,Scattered clouds. WarmScattered clouds. Warm,82.0,27.8,16.0,Available,East-northeast,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/yemen/aden,3.0
+Agra,India,Asia,Fog. CoolFog. Cool,54.0,12.2,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/agra,5.5
+Aguascalientes,Mexico,North America,Clear. CoolClear. Cool,52.0,11.1,6.0,Available,Northeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/mexico/aguascalientes,-6.0
+Ahmedgarh,India,Asia,Fog. CoolFog. Cool,52.0,11.1,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/ahmedgarh,5.5
+Albuquerque,USA,North America,Clear. CoolClear. Cool,47.0,8.3,7.0,Available,East,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/albuquerque,-7.0
+Alert,Canada,North America,Extremely coldExtremely cold,-14.0,-25.6,,Missing,,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/alert,-5.0
+Algiers,Algeria,Africa,Passing clouds. CoolPassing clouds. Cool,61.0,16.1,0.0,Available,,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/algeria/algiers,1.0
+Alice Springs,Australia,Oceania,Sunny. Extremely hotSunny. Extremely hot,97.0,36.1,10.0,Available,Southwest,Wed 2:12 pm,ACST,Extreme Heat Risk,https://www.timeanddate.com/weather/australia/alice-springs,9.5
+Almaty,Kazakhstan,Asia,Fog. CoolFog. Cool,46.0,7.8,6.0,Available,North-northwest,Wed 9:42 am,UTC+05,Normal,https://www.timeanddate.com/weather/kazakstan/almaty,5.0
+Alofi,Niue,Other / Territories,Rain. Mostly cloudyRain. Mostly cloudy,73.0,22.8,7.0,Available,East-northeast,Tue 5:42 pm,NUT,Normal,https://www.timeanddate.com/weather/niue/alofi,-11.0
+Amman,Jordan,Asia,Partly cloudy. CoolPartly cloudy. Cool,54.0,12.2,5.0,Available,Southwest,Wed 7:42 am,EEST,Normal,https://www.timeanddate.com/weather/jordan/amman,3.0
+Amsterdam,Netherlands,Europe,Passing clouds. Quite coolPassing clouds. Quite cool,45.0,7.2,16.0,Available,South,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/netherlands/amsterdam,1.0
+Amsterdam Island,French Southern Territories,Other / Territories,Quite coolQuite cool,41.0,5.0,16.0,Available,South-southwest,Wed 9:42 am,TFT,Normal,https://www.timeanddate.com/weather/french-southern-territories/amsterdam-island,5.0
+Anadyr,Russia,Europe,Light snow. OvercastLight snow. Overcast,19.0,-7.2,34.0,Available,North,Wed 4:42 pm,ANAT,Freezing/Cold Risk; High Wind Risk,https://www.timeanddate.com/weather/russia/anadyr,12.0
+Anchorage,USA,North America,Light snow. Ice fogLight snow. Ice fog,26.0,-3.3,7.0,Available,North-northeast,Tue 7:42 pm,AKST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/anchorage,-9.0
+Andorra La Vella,Andorra,Europe,Passing clouds. Quite coolPassing clouds. Quite cool,45.0,7.2,6.0,Available,East,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/andorra/andorra-la-vella,1.0
+Ankara,Turkey,Asia,Light snow. Ice fogLight snow. Ice fog,30.0,-1.1,6.0,Available,North-northeast,Wed 7:42 am,TRT,Freezing/Cold Risk,https://www.timeanddate.com/weather/turkey/ankara,3.0
+Antananarivo,Madagascar,Africa,Partly sunny. MildPartly sunny. Mild,70.0,21.1,8.0,Available,East-southeast,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/madagascar/antananarivo,3.0
+Apia,Samoa,Oceania,Scattered clouds. WarmScattered clouds. Warm,84.0,28.9,27.0,Available,East,Wed 5:42 pm,WST,High Wind Risk,https://www.timeanddate.com/weather/samoa/apia,13.0
+Aqtobe,Kazakhstan,Asia,Overcast. ColdOvercast. Cold,16.0,-8.9,6.0,Available,West,Wed 9:42 am,AQTT,Freezing/Cold Risk,https://www.timeanddate.com/weather/kazakstan/aqtobe,5.0
+Ashgabat,Turkmenistan,Asia,Overcast. CoolOvercast. Cool,46.0,7.8,7.0,Available,Northwest,Wed 9:42 am,TMT,Normal,https://www.timeanddate.com/weather/turkmenistan/ashgabat,5.0
+Asmara,Eritrea,Africa,Clear. WarmClear. Warm,82.0,27.8,3.0,Available,South,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/eritrea/asmara,3.0
+Astana,Kazakhstan,Asia,Light snow. Ice fogLight snow. Ice fog,12.0,-11.1,1.0,Available,North,Wed 9:42 am,UTC+05,Freezing/Cold Risk,https://www.timeanddate.com/weather/kazakstan/astana,5.0
+Asuncion,Paraguay,South America,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,73.0,22.8,6.0,Available,North-northeast,Wed 1:42 am,PYT,Normal,https://www.timeanddate.com/weather/paraguay/asuncion,-4.0
+Athens,Greece,Europe,Quite coolQuite cool,41.0,5.0,,Missing,,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/greece/athens,2.0
+Atlanta,USA,North America,Clear. ChillyClear. Chilly,40.0,4.4,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/atlanta,-5.0
+Auckland,New Zealand,Oceania,Partly sunny. MildPartly sunny. Mild,64.0,17.8,22.0,Available,Southwest,Wed 5:42 pm,NZDT,Normal,https://www.timeanddate.com/weather/new-zealand/auckland,13.0
+Augusta,USA,North America,Clear. ChillyClear. Chilly,28.0,-2.2,5.0,Available,North-northwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/augusta,-5.0
+Austin,USA,North America,Clear. MildClear. Mild,63.0,17.2,6.0,Available,North,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/austin,-6.0
+Baker Island,US Minor Outlying Islands,Other / Territories,Sprinkles. OvercastSprinkles. Overcast,78.0,25.6,11.0,Available,West-northwest,Tue 4:42 pm,AoE,Normal,https://www.timeanddate.com/weather/us-minor/baker-island,-12.0
+Baker Lake,Canada,North America,Overcast. FrigidOvercast. Frigid,-1.0,-18.3,7.0,Available,Northwest,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/baker-lake,-6.0
+Baku,Azerbaijan,Asia,Sprinkles. More clouds than sunSprinkles. More clouds than sun,41.0,5.0,18.0,Available,North,Wed 8:42 am,AZT,Normal,https://www.timeanddate.com/weather/azerbaijan/baku,4.0
+Balikpapan,Indonesia,Asia,Partly sunny. HotPartly sunny. Hot,90.0,32.2,7.0,Available,South,Wed 12:42 pm,WITA,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/balikpapan,8.0
+Baltimore,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,36.0,2.2,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/baltimore,-5.0
+Bamako,Mali,Africa,Clear. MildClear. Mild,75.0,23.9,20.0,Available,North-northeast,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/mali/bamako,0.0
+Bandar Seri Begawan,Brunei,Asia,Broken clouds. HotBroken clouds. Hot,91.0,32.8,6.0,Available,West,Wed 12:42 pm,BNT,Extreme Heat Risk,https://www.timeanddate.com/weather/brunei/bandar-seri-begawan,8.0
+Bandung,Indonesia,Asia,Scattered clouds. HotScattered clouds. Hot,90.0,32.2,9.0,Available,West-northwest,Wed 11:42 am,WIB,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/bandung,7.0
+Bangkok,Thailand,Asia,Passing clouds. HotPassing clouds. Hot,90.0,32.2,5.0,Available,East-northeast,Wed 11:42 am,ICT,Extreme Heat Risk,https://www.timeanddate.com/weather/thailand/bangkok,7.0
+Bangui,Central African Republic,Africa,Clear. MildClear. Mild,73.0,22.8,3.0,Available,South,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/central-african-republic/bangui,1.0
+Banjul,Gambia,Africa,Passing clouds. MildPassing clouds. Mild,73.0,22.8,6.0,Available,East-southeast,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/gambia/banjul,0.0
+Barcelona,Spain,Europe,Partly cloudy. CoolPartly cloudy. Cool,50.0,10.0,9.0,Available,Northwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/spain/barcelona,1.0
+Basse-Terre (Guadeloupe),Guadeloupe,Other / Territories,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,5.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/guadeloupe/basse-terre,-4.0
+Basseterre (St. Kitts),Saint Kitts and Nevis,Other / Territories,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,14.0,Available,East-northeast,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/saint-kitts-and-nevis/basseterre,-4.0
+Beijing,China,Asia,Passing clouds. CoolPassing clouds. Cool,48.0,8.9,6.0,Available,Northwest,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/beijing,8.0
+Beirut,Lebanon,Asia,Passing clouds. CoolPassing clouds. Cool,55.0,12.8,0.0,Available,,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/lebanon/beirut,2.0
+Belém,Brazil,South America,Clear. WarmClear. Warm,79.0,26.1,2.0,Available,North,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/belem,-3.0
+Belfast,United Kingdom,Europe,Clear. Quite coolClear. Quite cool,43.0,6.1,5.0,Available,West-southwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/uk/belfast,0.0
+Belgrade,Serbia,Europe,Clear. ColdClear. Cold,16.0,-8.9,2.0,Available,West,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/serbia/belgrade,1.0
+Belmopan,Belize,North America,Clear. MildClear. Mild,76.0,24.4,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/belize/belmopan,-6.0
+Belushya Guba,Russia,Europe,Passing clouds. ColdPassing clouds. Cold,24.0,-4.4,20.0,Available,Southeast,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/belushya-guba,3.0
+Bengaluru,India,Asia,Scattered clouds. MildScattered clouds. Mild,73.0,22.8,12.0,Available,East,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/bengaluru,5.5
+Berlin,Germany,Europe,Low clouds. ChillyLow clouds. Chilly,32.0,0.0,9.0,Available,South,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/germany/berlin,1.0
+Bern,Switzerland,Europe,Clear. ChillyClear. Chilly,28.0,-2.2,5.0,Available,East-southeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/switzerland/bern,1.0
+Bhubaneshwar,India,Asia,Sunny. MildSunny. Mild,74.0,23.3,7.0,Available,North-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/bhubaneshwar,5.5
+Billings,USA,North America,Passing clouds. Quite coolPassing clouds. Quite cool,41.0,5.0,9.0,Available,Southwest,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/billings,-7.0
+Bishkek,Kyrgyzstan,Asia,Overcast. Quite coolOvercast. Quite cool,44.0,6.7,2.0,Available,South,Wed 10:42 am,KGT,Normal,https://www.timeanddate.com/weather/kyrgyzstan/bishkek,6.0
+Bismarck,USA,North America,Clear. ChillyClear. Chilly,34.0,1.1,3.0,Available,Southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/bismarck,-6.0
+Bissau,Guinea-Bissau,Africa,Clear. MildClear. Mild,75.0,23.9,12.0,Available,East,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/guinea-bissau/bissau,0.0
+Blanc-Sablon,Canada,North America,Overcast. ChillyOvercast. Chilly,31.0,-0.6,49.0,Available,West-northwest,Wed 12:42 am,AST,Freezing/Cold Risk; High Wind Risk,https://www.timeanddate.com/weather/canada/blanc-sablon,-4.0
+Bogota,Colombia,South America,Passing clouds. CoolPassing clouds. Cool,52.0,11.1,5.0,Available,Northeast,Tue 11:42 pm,COT,Normal,https://www.timeanddate.com/weather/colombia/bogota,-5.0
+Boise,USA,North America,Overcast. CoolOvercast. Cool,45.0,7.2,5.0,Available,West-northwest,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/boise,-7.0
+Boston,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,37.0,2.8,10.0,Available,West-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/boston,-5.0
+Brasilia,Brazil,South America,Clear. MildClear. Mild,70.0,21.1,2.0,Available,North,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/brasilia,-3.0
+Bratislava,Slovakia,Europe,Passing clouds. ColdPassing clouds. Cold,18.0,-7.8,6.0,Available,East-northeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/slovakia/bratislava,1.0
+Brazzaville,Congo,Africa,Light rain. OvercastLight rain. Overcast,76.0,24.4,4.0,Available,East,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/congo/brazzaville,1.0
+Bridgetown,Barbados,Other / Territories,Scattered showers. Passing cloudsScattered showers. Passing clouds,79.0,26.1,10.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/barbados/bridgetown,-4.0
+Brisbane,Australia,Oceania,WarmWarm,81.0,27.2,1.0,Available,West-northwest,Wed 2:42 pm,AEST,Normal,https://www.timeanddate.com/weather/australia/brisbane,10.0
+Brussels,Belgium,Europe,Light rain. ClearLight rain. Clear,43.0,6.1,14.0,Available,South,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/belgium/brussels,1.0
+Bucharest,Romania,Europe,Clear. ColdClear. Cold,16.0,-8.9,0.0,Available,,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/romania/bucharest,2.0
+Budapest,Hungary,Europe,Passing clouds. ColdPassing clouds. Cold,12.0,-11.1,1.0,Available,North,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/hungary/budapest,1.0
+Buenos Aires,Argentina,South America,Clear. MildClear. Mild,70.0,21.1,5.0,Available,North,Wed 1:42 am,ART,Normal,https://www.timeanddate.com/weather/argentina/buenos-aires,-3.0
+Bujumbura,Burundi,Africa,Passing clouds. MildPassing clouds. Mild,68.0,20.0,2.0,Available,North,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/burundi/bujumbura,2.0
+Cairns,Australia,Oceania,Broken clouds. WarmBroken clouds. Warm,82.0,27.8,6.0,Available,South-southwest,Wed 2:42 pm,AEST,Normal,https://www.timeanddate.com/weather/australia/cairns,10.0
+Cairo,Egypt,Africa,Passing clouds. CoolPassing clouds. Cool,61.0,16.1,5.0,Available,Northwest,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/egypt/cairo,2.0
+Calgary,Canada,North America,Passing clouds. ChillyPassing clouds. Chilly,28.0,-2.2,9.0,Available,North,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/calgary,-6.0
+Canberra,Australia,Oceania,Scattered clouds. Pleasantly warmScattered clouds. Pleasantly warm,86.0,30.0,18.0,Available,West-northwest,Wed 3:42 pm,AEDT,Normal,https://www.timeanddate.com/weather/australia/canberra,11.0
+Cancún,Mexico,North America,Clear. WarmClear. Warm,77.0,25.0,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/mexico/cancun,-5.0
+Cape Town,South Africa,Africa,Passing clouds. MildPassing clouds. Mild,63.0,17.2,13.0,Available,South,Wed 6:42 am,SAST,Normal,https://www.timeanddate.com/weather/south-africa/cape-town,2.0
+Caracas,Venezuela,South America,Clear. WarmClear. Warm,77.0,25.0,0.0,Available,,Wed 12:42 am,VET,Normal,https://www.timeanddate.com/weather/venezuela/caracas,-4.0
+Cardiff,United Kingdom,Europe,Mostly cloudy. CoolMostly cloudy. Cool,55.0,12.8,8.0,Available,Southwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/uk/cardiff,0.0
+Casablanca,Morocco,Africa,CoolCool,54.0,12.2,3.0,Available,South-southwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/morocco/casablanca,0.0
+Castries,Saint Lucia,Other / Territories,Scattered showers. Passing cloudsScattered showers. Passing clouds,81.0,27.2,18.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/saint-lucia/castries,-4.0
+Cayenne,French Guiana,South America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,2.0,Available,East,Wed 1:42 am,GFT,Normal,https://www.timeanddate.com/weather/french-guiana/cayenne,-3.0
+Chagos Archipelago,British Indian Ocean Territory,Other / Territories,Sprinkles. FogSprinkles. Fog,83.0,28.3,7.0,Available,West-northwest,Wed 10:42 am,IOT,Normal,https://www.timeanddate.com/weather/biot/chagos-archipelago,6.0
+Charleston,USA,North America,Clear. ChillyClear. Chilly,33.0,0.6,6.0,Available,South-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/charleston-wv,-5.0
+Chatham Islands,New Zealand,Oceania,MildMild,66.0,18.9,43.0,Available,Northwest,Wed 6:27 pm,CHADT,High Wind Risk,https://www.timeanddate.com/weather/new-zealand/chatham-islands,13.75
+Chelyabinsk,Russia,Europe,Clear. FrigidClear. Frigid,-4.0,-20.0,6.0,Available,Northwest,Wed 9:42 am,YEKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/chelyabinsk,5.0
+Chennai,India,Asia,Fog. WarmFog. Warm,84.0,28.9,12.0,Available,East-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/chennai,5.5
+Cheyenne,USA,North America,Clear. ChillyClear. Chilly,31.0,-0.6,6.0,Available,West-northwest,Tue 9:42 pm,MST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/cheyenne,-7.0
+Chibougamau,Canada,North America,Light snow. OvercastLight snow. Overcast,18.0,-7.8,5.0,Available,South-southwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/chibougamau,-5.0
+Chicago,USA,North America,Clear. ChillyClear. Chilly,39.0,3.9,5.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/chicago,-6.0
+Chișinău,Moldova,Europe,Clear. ColdClear. Cold,14.0,-10.0,2.0,Available,North,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/moldova/chisinau,2.0
+Chita,Russia,Europe,Sunny. ColdSunny. Cold,14.0,-10.0,13.0,Available,Southwest,Wed 1:42 pm,YAKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/chita,9.0
+Chongqing,China,Asia,Haze. MildHaze. Mild,66.0,18.9,1.0,Available,North,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/chongqing,8.0
+Colombo,Sri Lanka,Asia,Passing clouds. WarmPassing clouds. Warm,80.0,26.7,2.0,Available,East-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/sri-lanka/colombo,5.5
+Columbia,USA,North America,Clear. CoolClear. Cool,45.0,7.2,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/columbia,-5.0
+Columbus,USA,North America,Clear. ChillyClear. Chilly,37.0,2.8,3.0,Available,East-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/columbus,-5.0
+Conakry,Guinea,Africa,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,2.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/guinea/conakry,0.0
+Concord,USA,North America,Clear. ChillyClear. Chilly,26.0,-3.3,11.0,Available,Northwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/concord,-5.0
+Copenhagen,Denmark,Europe,Passing clouds. ChillyPassing clouds. Chilly,39.0,3.9,15.0,Available,South-southwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/denmark/copenhagen,1.0
+Coral Harbour,Canada,North America,Clear. FrigidClear. Frigid,-9.0,-22.8,20.0,Available,North-northwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/coral-harbour,-5.0
+Córdoba,Argentina,South America,Thundershowers. OvercastThundershowers. Overcast,61.0,16.1,22.0,Available,Southwest,Wed 1:42 am,ART,Normal,https://www.timeanddate.com/weather/argentina/cordoba,-3.0
+Dakar,Senegal,Africa,Clear. WarmClear. Warm,77.0,25.0,7.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/senegal/dakar,0.0
+Dallas,USA,North America,Passing clouds. MildPassing clouds. Mild,65.0,18.3,8.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/dallas,-6.0
+Damascus,Syria,Asia,Fog. Quite coolFog. Quite cool,45.0,7.2,5.0,Available,North-northeast,Wed 7:42 am,EEST,Normal,https://www.timeanddate.com/weather/syria/damascus,3.0
+Danmarkshavn,Greenland,North America,Light snow. OvercastLight snow. Overcast,33.0,0.6,54.0,Available,North-northeast,Wed 4:42 am,GMT,High Wind Risk,https://www.timeanddate.com/weather/greenland/danmarkshavn,0.0
+Dar es Salaam,Tanzania,Africa,Scattered clouds. WarmScattered clouds. Warm,84.0,28.9,7.0,Available,East,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/tanzania/dar-es-salaam,3.0
+Darwin,Australia,Oceania,Passing clouds. Extremely hotPassing clouds. Extremely hot,95.0,35.0,13.0,Available,Northwest,Wed 2:12 pm,ACST,Extreme Heat Risk,https://www.timeanddate.com/weather/australia/darwin,9.5
+Delhi,India,Asia,Fog. CoolFog. Cool,54.0,12.2,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/delhi,5.5
+Denpasar,Indonesia,Asia,Scattered clouds. WarmScattered clouds. Warm,87.0,30.6,18.0,Available,West,Wed 12:42 pm,WITA,Normal,https://www.timeanddate.com/weather/indonesia/denpasar,8.0
+Denver,USA,North America,Passing clouds. Quite coolPassing clouds. Quite cool,42.0,5.6,8.0,Available,South-southwest,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/denver,-7.0
+Des Moines,USA,North America,Clear. ChillyClear. Chilly,40.0,4.4,8.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/des-moines,-6.0
+Detroit,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,36.0,2.2,3.0,Available,South-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/detroit,-5.0
+Dhaka,Bangladesh,Asia,Sunny. MildSunny. Mild,75.0,23.9,0.0,Available,,Wed 10:42 am,BST,Normal,https://www.timeanddate.com/weather/bangladesh/dhaka,6.0
+Dili,Timor-Leste,Asia,Scattered clouds. HotScattered clouds. Hot,89.0,31.7,9.0,Available,North-northwest,Wed 1:42 pm,TLT,Normal,https://www.timeanddate.com/weather/timor-leste/dili,9.0
+Djibouti,Djibouti,Africa,Scattered clouds. WarmScattered clouds. Warm,82.0,27.8,16.0,Available,East-northeast,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/djibouti/djibouti,3.0
+Dnipro,Ukraine,Europe,Passing clouds. ColdPassing clouds. Cold,13.0,-10.6,0.0,Available,,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/ukraine/dnipro,2.0
+Dodoma,Tanzania,Africa,Passing clouds. MildPassing clouds. Mild,72.0,22.2,6.0,Available,East,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/tanzania/dodoma,3.0
+Doha,Qatar,Asia,Sunny. WarmSunny. Warm,77.0,25.0,7.0,Available,South-southeast,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/qatar/doha,3.0
+Douglas,Isle of Man,Other / Territories,Passing clouds. CoolPassing clouds. Cool,46.0,7.8,6.0,Available,Northwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/isle-of-man/douglas,0.0
+Dover,USA,North America,Clear. ChillyClear. Chilly,37.0,2.8,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/dover,-5.0
+Dubai,United Arab Emirates,Asia,Clear. MildClear. Mild,75.0,23.9,6.0,Available,South-southeast,Wed 8:42 am,GST,Normal,https://www.timeanddate.com/weather/united-arab-emirates/dubai,4.0
+Dublin,Ireland,Europe,Passing clouds. Quite coolPassing clouds. Quite cool,43.0,6.1,9.0,Available,West-northwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/ireland/dublin,0.0
+Dushanbe,Tajikistan,Asia,Fog. CoolFog. Cool,52.0,11.1,3.0,Available,Southwest,Wed 9:42 am,TJT,Normal,https://www.timeanddate.com/weather/tajikistan/dushanbe,5.0
+Easter Island,Chile,South America,Passing clouds. MildPassing clouds. Mild,72.0,22.2,7.0,Available,North,Tue 11:42 pm,EASST,Normal,https://www.timeanddate.com/weather/chile/easter-island,-5.0
+Edinburgh,United Kingdom,Europe,Clear. Quite coolClear. Quite cool,41.0,5.0,2.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/uk/edinburgh,0.0
+Edmonton,Canada,North America,Passing clouds. ColdPassing clouds. Cold,18.0,-7.8,6.0,Available,South-southwest,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/edmonton,-6.0
+El Aaiún,Western Sahara,Other / Territories,Clear. CoolClear. Cool,57.0,13.9,5.0,Available,East,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/western-sahara/el-aaiun,0.0
+Eucla,Australia,Oceania,MildMild,68.0,20.0,22.0,Available,South-southeast,Wed 1:27 pm,ACWST,Normal,https://www.timeanddate.com/weather/australia/eucla,8.75
+Eureka,Canada,North America,Light snow. OvercastLight snow. Overcast,0.0,-17.8,10.0,Available,North,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/eureka,-5.0
+Fairbanks,USA,North America,Haze. FrigidHaze. Frigid,-9.0,-22.8,0.0,Available,,Tue 7:42 pm,AKST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/fairbanks,-9.0
+Fakaofo,Tokelau,Other / Territories,Scattered clouds. WarmScattered clouds. Warm,84.0,28.9,27.0,Available,East,Wed 5:42 pm,TKT,High Wind Risk,https://www.timeanddate.com/weather/tokelau/fakaofo,13.0
+Fort-de-France,Martinique,Other / Territories,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,8.0,Available,East-northeast,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/martinique/fort-de-france,-4.0
+Fortaleza,Brazil,South America,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,13.0,Available,East,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/fortaleza,-3.0
+Frankfurt,Germany,Europe,Overcast. ChillyOvercast. Chilly,37.0,2.8,2.0,Available,South,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/germany/frankfurt,1.0
+Freetown,Sierra Leone,Africa,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,2.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/sierra-leone/freetown,0.0
+Funafuti,Tuvalu,Oceania,Partly sunny. HotPartly sunny. Hot,90.0,32.2,6.0,Available,South-southeast,Wed 4:42 pm,TVT,Extreme Heat Risk,https://www.timeanddate.com/weather/tuvalu/funafuti,12.0
+Gaborone,Botswana,Africa,Sunny. MildSunny. Mild,75.0,23.9,3.0,Available,East,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/botswana/gaborone,2.0
+Galapagos Islands,Ecuador,South America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,2.0,Available,South-southwest,Tue 10:42 pm,GALT,Normal,https://www.timeanddate.com/weather/ecuador/galapagos-islands,-6.0
+Geneva,Switzerland,Europe,Clear. ChillyClear. Chilly,28.0,-2.2,1.0,Available,North,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/switzerland/geneva,1.0
+George Town (Cayman Islands),Cayman Islands,Other / Territories,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,10.0,Available,Northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/cayman-islands/george-town,-5.0
+Georgetown (Guyana),Guyana,South America,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,5.0,Available,Northeast,Wed 12:42 am,GYT,Normal,https://www.timeanddate.com/weather/guyana/georgetown,-4.0
+Gibraltar,Gibraltar,Other / Territories,Passing clouds. CoolPassing clouds. Cool,61.0,16.1,13.0,Available,East-northeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/gibraltar/gibraltar,1.0
+Gitega,Burundi,Africa,Partly sunny. MildPartly sunny. Mild,66.0,18.9,3.0,Available,North,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/burundi/gitega,2.0
+Glasgow,United Kingdom,Europe,Clear. Quite coolClear. Quite cool,41.0,5.0,3.0,Available,West,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/uk/glasgow,0.0
+Grise Fiord,Canada,North America,ColdCold,14.0,-10.0,20.0,Available,West-northwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/grise-fiord,-5.0
+Guadalajara,Mexico,North America,Clear. CoolClear. Cool,57.0,13.9,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/mexico/guadalajara,-6.0
+Guatemala City,Guatemala,North America,Passing clouds. MildPassing clouds. Mild,63.0,17.2,12.0,Available,North,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/guatemala/guatemala-city,-6.0
+Guayaquil,Ecuador,South America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,3.0,Available,South-southwest,Tue 11:42 pm,ECT,Normal,https://www.timeanddate.com/weather/ecuador/guayaquil,-5.0
+Hagåtña,Guam,Other / Territories,Scattered clouds. WarmScattered clouds. Warm,87.0,30.6,36.0,Available,East,Wed 2:42 pm,ChST,High Wind Risk,https://www.timeanddate.com/weather/guam/hagatna,10.0
+Halifax,Canada,North America,Passing clouds. ChillyPassing clouds. Chilly,27.0,-2.8,16.0,Available,Northwest,Wed 12:42 am,AST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/halifax,-4.0
+Hamilton,Bermuda,Other / Territories,Overcast. MildOvercast. Mild,72.0,22.2,8.0,Available,North,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/bermuda/hamilton,-4.0
+Hanoi,Vietnam,Asia,Fog. MildFog. Mild,75.0,23.9,6.0,Available,South,Wed 11:42 am,ICT,Normal,https://www.timeanddate.com/weather/vietnam/hanoi,7.0
+Happy Valley-Goose Bay,Canada,North America,Light snow. OvercastLight snow. Overcast,19.0,-7.2,24.0,Available,West-northwest,Wed 12:42 am,AST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/happy-valley-goose-bay,-4.0
+Harare,Zimbabwe,Africa,Passing clouds. MildPassing clouds. Mild,62.0,16.7,9.0,Available,East-northeast,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/zimbabwe/harare,2.0
+Hartford,USA,North America,Clear. ChillyClear. Chilly,39.0,3.9,6.0,Available,North-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/hartford,-5.0
+Havana,Cuba,North America,Passing clouds. MildPassing clouds. Mild,75.0,23.9,1.0,Available,North,Wed 12:42 am,CDT,Normal,https://www.timeanddate.com/weather/cuba/havana,-4.0
+Helsinki,Finland,Europe,Passing clouds. Quite coolPassing clouds. Quite cool,43.0,6.1,8.0,Available,South-southwest,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/finland/helsinki,2.0
+Hermosillo,Mexico,North America,Passing clouds. MildPassing clouds. Mild,75.0,23.9,8.0,Available,Southeast,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/mexico/hermosillo,-7.0
+Ho Chi Minh,Vietnam,Asia,Scattered clouds. HotScattered clouds. Hot,91.0,32.8,16.0,Available,East,Wed 11:42 am,ICT,Extreme Heat Risk,https://www.timeanddate.com/weather/vietnam/ho-chi-minh,7.0
+Hobart,Australia,Oceania,Mostly cloudy. MildMostly cloudy. Mild,73.0,22.8,12.0,Available,West-northwest,Wed 3:42 pm,AEDT,Normal,https://www.timeanddate.com/weather/australia/hobart,11.0
+Hong Kong,Hong Kong,Asia,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,8.0,Available,North-northwest,Wed 12:42 pm,HKT,Normal,https://www.timeanddate.com/weather/hong-kong/hong-kong,8.0
+Honiara,Solomon Islands,Oceania,Passing clouds. HotPassing clouds. Hot,91.0,32.8,4.0,Available,Northeast,Wed 3:42 pm,SBT,Extreme Heat Risk,https://www.timeanddate.com/weather/solomon-islands/honiara,11.0
+Honolulu,USA,North America,Partly cloudy. WarmPartly cloudy. Warm,77.0,25.0,12.0,Available,East,Tue 6:42 pm,HST,Normal,https://www.timeanddate.com/weather/usa/honolulu,-10.0
+Houston,USA,North America,Passing clouds. CoolPassing clouds. Cool,61.0,16.1,9.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/houston,-6.0
+Hovd,Mongolia,Asia,Overcast. FrigidOvercast. Frigid,-2.0,-18.9,0.0,Available,,Wed 11:42 am,HOVT,Freezing/Cold Risk,https://www.timeanddate.com/weather/mongolia/hovd,7.0
+Indianapolis,USA,North America,Clear. ChillyClear. Chilly,39.0,3.9,13.0,Available,South-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/indianapolis,-5.0
+Indore,India,Asia,Sunny. Refreshingly coolSunny. Refreshingly cool,62.0,16.7,11.0,Available,East-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/indore,5.5
+Inuvik,Canada,North America,Light snow. Ice fogLight snow. Ice fog,-8.0,-22.2,2.0,Available,North,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/inuvik,-6.0
+Irkutsk,Russia,Europe,Overcast. FrigidOvercast. Frigid,2.0,-16.7,2.0,Available,East-northeast,Wed 12:42 pm,IRKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/irkutsk,8.0
+Islamabad,Pakistan,Asia,Passing clouds. Quite coolPassing clouds. Quite cool,42.0,5.6,0.0,Available,,Wed 9:42 am,PKT,Normal,https://www.timeanddate.com/weather/pakistan/islamabad,5.0
+Istanbul,Turkey,Asia,Light rain. Partly cloudyLight rain. Partly cloudy,39.0,3.9,20.0,Available,North-northeast,Wed 7:42 am,TRT,Normal,https://www.timeanddate.com/weather/turkey/istanbul,3.0
+Ittoqqortoormiit,Greenland,North America,Light snow. ClearLight snow. Clear,34.0,1.1,45.0,Available,North-northwest,Wed 2:42 am,WGT,High Wind Risk,https://www.timeanddate.com/weather/greenland/ittoqqortoormiit,-2.0
+Izhevsk,Russia,Europe,Light snow. OvercastLight snow. Overcast,24.0,-4.4,0.0,Available,,Wed 8:42 am,SAMT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/izhevsk,4.0
+Jackson,USA,North America,Clear. CoolClear. Cool,45.0,7.2,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/jackson,-6.0
+Jakarta,Indonesia,Asia,Partly sunny. HotPartly sunny. Hot,91.0,32.8,16.0,Available,West-northwest,Wed 11:42 am,WIB,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/jakarta,7.0
+Jamestown,Saint Helena,Other / Territories,Extremely hotExtremely hot,103.0,39.4,7.0,Available,Southeast,Wed 4:42 am,GMT,Extreme Heat Risk,https://www.timeanddate.com/weather/uk/jamestown,0.0
+Jayapura,Indonesia,Asia,Partly sunny. WarmPartly sunny. Warm,84.0,28.9,9.0,Available,South-southwest,Wed 1:42 pm,WIT,Normal,https://www.timeanddate.com/weather/indonesia/jayapura,9.0
+Jerusalem,Israel,Asia,CoolCool,56.0,13.3,,Missing,,Wed 6:42 am,IST,Normal,https://www.timeanddate.com/weather/israel/jerusalem,2.0
+Johannesburg,South Africa,Africa,Haze. MildHaze. Mild,69.0,20.6,20.0,Available,North,Wed 6:42 am,SAST,Normal,https://www.timeanddate.com/weather/south-africa/johannesburg,2.0
+Juba,South Sudan,Africa,Passing clouds. Extremely hotPassing clouds. Extremely hot,93.0,33.9,13.0,Available,North-northeast,Wed 6:42 am,CAT,Extreme Heat Risk,https://www.timeanddate.com/weather/south-sudan/juba,2.0
+Juneau,USA,North America,Light snow. FogLight snow. Fog,33.0,0.6,6.0,Available,East-northeast,Tue 7:42 pm,AKST,Normal,https://www.timeanddate.com/weather/usa/juneau,-9.0
+Kabul,Afghanistan,Asia,Passing clouds. CoolPassing clouds. Cool,45.0,7.2,0.0,Available,,Wed 9:12 am,AFT,Normal,https://www.timeanddate.com/weather/afghanistan/kabul,4.5
+Kaliningrad,Russia,Europe,Passing clouds. ChillyPassing clouds. Chilly,32.0,0.0,10.0,Available,South-southwest,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/kaliningrad,2.0
+Kampala,Uganda,Africa,Passing clouds. MildPassing clouds. Mild,73.0,22.8,3.0,Available,North,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/uganda/kampala,3.0
+Kangerlussuaq,Greenland,North America,Passing clouds. Extremely coldPassing clouds. Extremely cold,-18.0,-27.8,14.0,Available,Northeast,Wed 2:42 am,WGT,Freezing/Cold Risk,https://www.timeanddate.com/weather/greenland/kangerlussuaq,-2.0
+Kansas City,USA,North America,Clear. CoolClear. Cool,46.0,7.8,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/kansas-city,-6.0
+Karachi,Pakistan,Asia,Haze. MildHaze. Mild,68.0,20.0,5.0,Available,North-northeast,Wed 9:42 am,PKT,Normal,https://www.timeanddate.com/weather/pakistan/karachi,5.0
+Kathmandu,Nepal,Asia,Passing clouds. CoolPassing clouds. Cool,57.0,13.9,0.0,Available,,Wed 10:27 am,NPT,Normal,https://www.timeanddate.com/weather/nepal/kathmandu,5.75
+Kazan,Russia,Europe,Passing clouds. ColdPassing clouds. Cold,21.0,-6.1,3.0,Available,West-northwest,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/kazan,3.0
+Kemi,Finland,Europe,Sprinkles. Low cloudsSprinkles. Low clouds,34.0,1.1,9.0,Available,South-southeast,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/finland/kemi,2.0
+Khartoum,Sudan,Africa,Clear. Refreshingly coolClear. Refreshingly cool,59.0,15.0,5.0,Available,West,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/sudan/khartoum,2.0
+Khatanga,Russia,Europe,Snow flurries. OvercastSnow flurries. Overcast,6.0,-14.4,9.0,Available,North,Wed 11:42 am,KRAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/khatanga,7.0
+Kigali,Rwanda,Africa,Partly sunny. MildPartly sunny. Mild,66.0,18.9,3.0,Available,North,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/rwanda/kigali,2.0
+King Edward Point,South Georgia/Sandwich Is.,Other / Territories,Overcast. ChillyOvercast. Chilly,29.0,-1.7,29.0,Available,South,Wed 2:42 am,GST,Freezing/Cold Risk; High Wind Risk,https://www.timeanddate.com/weather/south-georgia-sandwich/king-edward-point,-2.0
+Kingston,Jamaica,North America,WarmWarm,82.0,27.8,11.0,Available,North-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/jamaica/kingston,-5.0
+Kingstown,Saint Vincent and Grenadines,Other / Territories,Scattered showers. Passing cloudsScattered showers. Passing clouds,81.0,27.2,18.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/saint-vincent-and-grenadines/kingstown,-4.0
+Kinshasa,Congo Dem. Rep.,Africa,Light rain. OvercastLight rain. Overcast,76.0,24.4,4.0,Available,East,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/congo-demrep/kinshasa,1.0
+Kiritimati,Kiribati,Oceania,Passing clouds. WarmPassing clouds. Warm,84.0,28.9,0.0,Available,,Wed 6:42 pm,LINT,Normal,https://www.timeanddate.com/weather/kiribati/kiritimati,14.0
+Knoxville,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,40.0,4.4,3.0,Available,Northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/knoxville,-5.0
+Kobe,Japan,Asia,Passing clouds. MildPassing clouds. Mild,68.0,20.0,3.0,Available,North,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/kobe,9.0
+Kolkata,India,Asia,Haze. WarmHaze. Warm,79.0,26.1,8.0,Available,North-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/kolkata,5.5
+Komsomolsk-on-Amur,Russia,Europe,Partly sunny. ColdPartly sunny. Cold,18.0,-7.8,4.0,Available,East,Wed 2:42 pm,VLAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/komsomolsk-on-amur,10.0
+Krasnoyarsk,Russia,Europe,Snow flurries. OvercastSnow flurries. Overcast,14.0,-10.0,7.0,Available,South-southwest,Wed 11:42 am,KRAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/krasnoyarsk,7.0
+Kuala Lumpur,Malaysia,Asia,Passing clouds. HotPassing clouds. Hot,90.0,32.2,2.0,Available,North,Wed 12:42 pm,MYT,Extreme Heat Risk,https://www.timeanddate.com/weather/malaysia/kuala-lumpur,8.0
+Kuujjuaq,Canada,North America,Light snow. OvercastLight snow. Overcast,18.0,-7.8,6.0,Available,West-southwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/kuujjuaq,-5.0
+Kuwait City,Kuwait,Asia,Passing clouds. MildPassing clouds. Mild,71.0,21.7,18.0,Available,East-southeast,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/kuwait/kuwait-city,3.0
+Kyiv,Ukraine,Europe,Passing clouds. ColdPassing clouds. Cold,19.0,-7.2,4.0,Available,West,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/ukraine/kyiv,2.0
+Kyoto,Japan,Asia,Passing clouds. MildPassing clouds. Mild,68.0,20.0,3.0,Available,North,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/kyoto,9.0
+La Paz (Bolivia),Bolivia,South America,Passing clouds. CoolPassing clouds. Cool,47.0,8.3,,Missing,,Wed 12:42 am,BOT,Normal,https://www.timeanddate.com/weather/bolivia/la-paz,-4.0
+Lagos,Nigeria,Africa,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,81.0,27.2,2.0,Available,North,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/nigeria/lagos,1.0
+Lahore,Pakistan,Asia,Fog. CoolFog. Cool,59.0,15.0,0.0,Available,,Wed 9:42 am,PKT,Normal,https://www.timeanddate.com/weather/pakistan/lahore,5.0
+Las Vegas,USA,North America,Light rain. OvercastLight rain. Overcast,54.0,12.2,27.0,Available,North-northwest,Tue 8:42 pm,PST,High Wind Risk,https://www.timeanddate.com/weather/usa/las-vegas,-8.0
+Lhasa,China,Asia,Passing clouds. CoolPassing clouds. Cool,57.0,13.9,0.0,Available,,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/lhasa,8.0
+Libreville,Gabon,Africa,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,5.0,Available,East-southeast,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/gabon/libreville,1.0
+Lilongwe,Malawi,Africa,Passing clouds. MildPassing clouds. Mild,70.0,21.1,3.0,Available,East,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/malawi/lilongwe,2.0
+Lima,Peru,South America,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,27.0,Available,South-southeast,Tue 11:42 pm,PET,High Wind Risk,https://www.timeanddate.com/weather/peru/lima,-5.0
+Lincoln,USA,North America,Clear. ChillyClear. Chilly,36.0,2.2,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/lincoln,-6.0
+Lisbon,Portugal,Europe,Passing clouds. CoolPassing clouds. Cool,50.0,10.0,7.0,Available,Northeast,Wed 4:42 am,WET,Normal,https://www.timeanddate.com/weather/portugal/lisbon,0.0
+Little Rock,USA,North America,Passing clouds. CoolPassing clouds. Cool,49.0,9.4,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/little-rock,-6.0
+Ljubljana,Slovenia,Europe,Low clouds. ColdLow clouds. Cold,25.0,-3.9,5.0,Available,East-southeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/slovenia/ljubljana,1.0
+Lomé,Togo,Africa,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,7.0,Available,West,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/togo/lome,0.0
+London,United Kingdom,Europe,Overcast. CoolOvercast. Cool,55.0,12.8,12.0,Available,South-southwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/uk/london,0.0
+Longyearbyen,Norway,Europe,Passing clouds. ChillyPassing clouds. Chilly,36.0,2.2,23.0,Available,East-southeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/norway/longyearbyen,1.0
+Los Angeles,USA,North America,Rain. FogRain. Fog,56.0,13.3,0.0,Available,,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/los-angeles,-8.0
+Louisville,USA,North America,Passing clouds. Quite coolPassing clouds. Quite cool,42.0,5.6,3.0,Available,South-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/louisville,-5.0
+Luanda,Angola,Africa,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,2.0,Available,North,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/angola/luanda,1.0
+Lubumbashi,Congo Dem. Rep.,Africa,Thunderstorms. Partly sunnyThunderstorms. Partly sunny,79.0,26.1,2.0,Available,North,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/congo-demrep/lubumbashi,2.0
+Ludhiana,India,Asia,Fog. CoolFog. Cool,52.0,11.1,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/ludhiana,5.5
+Lusaka,Zambia,Africa,Passing clouds. MildPassing clouds. Mild,67.0,19.4,2.0,Available,East,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/zambia/lusaka,2.0
+Luxembourg,Luxembourg,Europe,Fog. ChillyFog. Chilly,36.0,2.2,5.0,Available,South-southwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/luxembourg/luxembourg,1.0
+Madison,USA,North America,Clear. ChillyClear. Chilly,35.0,1.7,6.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/madison,-6.0
+Madrid,Spain,Europe,Fog. ChillyFog. Chilly,39.0,3.9,2.0,Available,North,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/spain/madrid,1.0
+Madurai,India,Asia,Fog. WarmFog. Warm,81.0,27.2,9.0,Available,North-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/madurai,5.5
+Magadan,Russia,Europe,Overcast. ColdOvercast. Cold,16.0,-8.9,9.0,Available,East,Wed 3:42 pm,MAGT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/magadan,12.0
+Majuro,Marshall Islands,Oceania,Partly sunny. WarmPartly sunny. Warm,84.0,28.9,0.0,Available,,Wed 4:42 pm,UTC+12,Normal,https://www.timeanddate.com/weather/marshall-islands/majuro,12.0
+Makassar,Indonesia,Asia,Scattered clouds. HotScattered clouds. Hot,90.0,32.2,8.0,Available,West-northwest,Wed 12:42 pm,WITA,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/makassar,8.0
+Makkah,Saudi Arabia,Asia,Partly sunny. WarmPartly sunny. Warm,79.0,26.1,10.0,Available,North,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/saudi-arabia/makkah,3.0
+Malabo,Equatorial Guinea,Africa,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,77.0,25.0,5.0,Available,West-southwest,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/equatorial-guinea/malabo,1.0
+Male,Maldives,Other / Territories,Scattered clouds. HotScattered clouds. Hot,90.0,32.2,13.0,Available,East,Wed 9:42 am,MVT,Extreme Heat Risk,https://www.timeanddate.com/weather/maldives/male,5.0
+Manado,Indonesia,Asia,Scattered clouds. WarmScattered clouds. Warm,86.0,30.0,5.0,Available,North,Wed 12:42 pm,WITA,Normal,https://www.timeanddate.com/weather/indonesia/manado,8.0
+Managua,Nicaragua,North America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/nicaragua/managua,-6.0
+Manama,Bahrain,Asia,Sunny. WarmSunny. Warm,77.0,25.0,7.0,Available,East-southeast,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/bahrain/manama,3.0
+Manaus,Brazil,South America,Clear. WarmClear. Warm,84.0,28.9,2.0,Available,South,Wed 12:42 am,AMT,Normal,https://www.timeanddate.com/weather/brazil/manaus,-4.0
+Manila,Philippines,Asia,Partly sunny. HotPartly sunny. Hot,89.0,31.7,7.0,Available,East,Wed 12:42 pm,PHST,Normal,https://www.timeanddate.com/weather/philippines/manila,8.0
+Manokwari,Indonesia,Asia,Partly sunny. HotPartly sunny. Hot,93.0,33.9,18.0,Available,East,Wed 1:42 pm,WIT,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/manokwari,9.0
+Maputo,Mozambique,Africa,Passing clouds. WarmPassing clouds. Warm,77.0,25.0,3.0,Available,East,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/mozambique/maputo,2.0
+Marion Island (Prince Edward Islands),South Africa,Africa,Scattered clouds. CoolScattered clouds. Cool,46.0,7.8,13.0,Available,West,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/south-africa/marion-island-prince-edward-islands,3.0
+Mary's Harbour,Canada,North America,Light snow. OvercastLight snow. Overcast,34.0,1.1,18.0,Available,Northwest,Wed 1:12 am,NST,Normal,https://www.timeanddate.com/weather/canada/mary-s-harbour,-3.5
+Maseru,Lesotho,Africa,Clear. CoolClear. Cool,54.0,12.2,0.0,Available,,Wed 6:42 am,SAST,Normal,https://www.timeanddate.com/weather/lesotho/maseru,2.0
+Mazatlan,Mexico,North America,Clear. MildClear. Mild,72.0,22.2,0.0,Available,,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/mexico/mazatlan,-7.0
+Mbabane,Eswatini,Africa,Passing clouds. WarmPassing clouds. Warm,77.0,25.0,3.0,Available,East,Wed 6:42 am,SAST,Normal,https://www.timeanddate.com/weather/swaziland/mbabane,2.0
+Medina,Saudi Arabia,Asia,Fog. MildFog. Mild,63.0,17.2,5.0,Available,South-southwest,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/saudi-arabia/medina,3.0
+Melbourne,Australia,Oceania,Sunny. HotSunny. Hot,90.0,32.2,17.0,Available,North-northwest,Wed 3:42 pm,AEDT,Extreme Heat Risk,https://www.timeanddate.com/weather/australia/melbourne,11.0
+Mexicali,Mexico,North America,Light rain. Mostly cloudyLight rain. Mostly cloudy,59.0,15.0,3.0,Available,West,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/mexico/mexicali,-8.0
+Mexico City,Mexico,North America,Clear. Refreshingly coolClear. Refreshingly cool,61.0,16.1,7.0,Available,West-northwest,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/mexico/mexico-city,-6.0
+Miami,USA,North America,Partly cloudy. WarmPartly cloudy. Warm,80.0,26.7,10.0,Available,East-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/miami,-5.0
+Midland,USA,North America,Clear. Refreshingly coolClear. Refreshingly cool,55.0,12.8,7.0,Available,South,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/midland,-6.0
+Midway Atoll,US Minor Outlying Islands,Other / Territories,Partly sunny. MildPartly sunny. Mild,74.0,23.3,10.0,Available,East-northeast,Tue 5:42 pm,SST,Normal,https://www.timeanddate.com/weather/us-minor/midway,-11.0
+Milan,Italy,Europe,Ice fog. ChillyIce fog. Chilly,27.0,-2.8,1.0,Available,North,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/italy/milan,1.0
+Milwaukee,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,32.0,0.0,0.0,Available,,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/milwaukee,-6.0
+Minneapolis,USA,North America,Clear. ChillyClear. Chilly,40.0,4.4,16.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/minneapolis,-6.0
+Minsk,Belarus,Europe,Passing clouds. ColdPassing clouds. Cold,21.0,-6.1,3.0,Available,Southwest,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/belarus/minsk,3.0
+Mogadishu,Somalia,Africa,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,8.0,Available,East,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/somalia/mogadishu,3.0
+Monaco,Monaco,Europe,Clear. Quite coolClear. Quite cool,45.0,7.2,13.0,Available,North-northwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/monaco/monaco,1.0
+Monrovia,Liberia,Africa,Passing clouds. WarmPassing clouds. Warm,79.0,26.1,2.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/liberia/monrovia,0.0
+Montevideo,Uruguay,South America,Partly cloudy. MildPartly cloudy. Mild,70.0,21.1,16.0,Available,Southwest,Wed 1:42 am,UYT,Normal,https://www.timeanddate.com/weather/uruguay/montevideo,-3.0
+Montgomery,USA,North America,Fog. Quite coolFog. Quite cool,45.0,7.2,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/montgomery,-6.0
+Montpelier,USA,North America,Clear. ColdClear. Cold,21.0,-6.1,0.0,Available,,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/montpelier,-5.0
+Montréal,Canada,North America,Clear. ChillyClear. Chilly,27.0,-2.8,3.0,Available,West,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/montreal,-5.0
+Moroni,Comoros,Africa,Sunny. WarmSunny. Warm,84.0,28.9,5.0,Available,South-southeast,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/comoros/moroni,3.0
+Moscow,Russia,Europe,Light snow. OvercastLight snow. Overcast,25.0,-3.9,0.0,Available,,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/moscow,3.0
+Mumbai,India,Asia,Haze. MildHaze. Mild,76.0,24.4,4.0,Available,North-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/mumbai,5.5
+Murmansk,Russia,Europe,Sunny. ChillySunny. Chilly,30.0,-1.1,8.0,Available,South-southeast,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/murmansk,3.0
+Muscat,Oman,Asia,WarmWarm,77.0,25.0,4.0,Available,West,Wed 8:42 am,GST,Normal,https://www.timeanddate.com/weather/oman/muscat,4.0
+N'Djamena,Chad,Africa,Clear. MildClear. Mild,68.0,20.0,7.0,Available,North-northeast,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/chad/ndjamena,1.0
+Nagoya,Japan,Asia,Sunny. MildSunny. Mild,63.0,17.2,3.0,Available,West,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/nagoya,9.0
+Nairobi,Kenya,Africa,Broken clouds. MildBroken clouds. Mild,66.0,18.9,7.0,Available,East-northeast,Wed 7:42 am,EAT,Normal,https://www.timeanddate.com/weather/kenya/nairobi,3.0
+Nashville,USA,North America,Clear. CoolClear. Cool,47.0,8.3,5.0,Available,Southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/nashville,-6.0
+Nassau,Bahamas,North America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,9.0,Available,East-northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/bahamas/nassau,-5.0
+Naypyidaw,Myanmar,Asia,Passing clouds. WarmPassing clouds. Warm,77.0,25.0,0.0,Available,,Wed 11:12 am,MMT,Normal,https://www.timeanddate.com/weather/myanmar/naypyidaw,6.5
+New Delhi,India,Asia,Fog. CoolFog. Cool,54.0,12.2,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/new-delhi,5.5
+New Orleans,USA,North America,Clear. CoolClear. Cool,50.0,10.0,7.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/new-orleans,-6.0
+New York,USA,North America,Clear. Quite coolClear. Quite cool,42.0,5.6,6.0,Available,East-northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/new-york,-5.0
+Newark,USA,North America,Passing clouds. ChillyPassing clouds. Chilly,38.0,3.3,7.0,Available,North-northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/newark,-5.0
+Ngerulmud,Palau,Oceania,Light rain. OvercastLight rain. Overcast,84.0,28.9,29.0,Available,East-northeast,Wed 1:42 pm,UTC+09,High Wind Risk,https://www.timeanddate.com/weather/palau/ngerulmud,9.0
+Niamey,Niger,Africa,Clear. MildClear. Mild,73.0,22.8,5.0,Available,North,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/niger/niamey,1.0
+Nicosia,Cyprus,Europe,Partly cloudy. CoolPartly cloudy. Cool,59.0,15.0,3.0,Available,North-northeast,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/cyprus/nicosia,2.0
+Norilsk,Russia,Europe,Snow flurries. Passing cloudsSnow flurries. Passing clouds,-25.0,-31.7,4.0,Available,North,Wed 11:42 am,KRAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/norilsk,7.0
+Nouakchott,Mauritania,Africa,Clear. MildClear. Mild,66.0,18.9,2.0,Available,Northeast,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/mauritania/nouakchott,0.0
+Noumea,New Caledonia,Other / Territories,Partly sunny. WarmPartly sunny. Warm,77.0,25.0,20.0,Available,Southeast,Wed 3:42 pm,NCT,Normal,https://www.timeanddate.com/weather/new-caledonia/noumea,11.0
+Novgorod,Russia,Europe,Light snow. OvercastLight snow. Overcast,29.0,-1.7,7.0,Available,South,Wed 7:42 am,MSK,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/novgorod,3.0
+Novosibirsk,Russia,Europe,Snow flurries. OvercastSnow flurries. Overcast,12.0,-11.1,9.0,Available,Southwest,Wed 11:42 am,NOVT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/novosibirsk,7.0
+Nuku'alofa,Tonga,Oceania,Passing clouds. WarmPassing clouds. Warm,84.0,28.9,9.0,Available,East,Wed 5:42 pm,TOT,Normal,https://www.timeanddate.com/weather/tonga/nukualofa,13.0
+Nusantara,Indonesia,Asia,Scattered clouds. WarmScattered clouds. Warm,88.0,31.1,3.0,Available,West-southwest,Wed 12:42 pm,WITA,Normal,https://www.timeanddate.com/weather/indonesia/nusantara,8.0
+Nuuk,Greenland,North America,Clear. ColdClear. Cold,19.0,-7.2,17.0,Available,East-northeast,Wed 2:42 am,WGT,Freezing/Cold Risk,https://www.timeanddate.com/weather/greenland/nuuk,-2.0
+Oklahoma City,USA,North America,Passing clouds. CoolPassing clouds. Cool,47.0,8.3,9.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/oklahoma-city,-6.0
+Omsk,Russia,Europe,Snow flurries. OvercastSnow flurries. Overcast,1.0,-17.2,4.0,Available,North-northwest,Wed 10:42 am,OMST,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/omsk,6.0
+Oral,Kazakhstan,Asia,Overcast. ChillyOvercast. Chilly,27.0,-2.8,6.0,Available,West-southwest,Wed 9:42 am,ORAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/kazakhstan/oral,5.0
+Orlando,USA,North America,Mostly cloudy. MildMostly cloudy. Mild,67.0,19.4,6.0,Available,North-northeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/orlando,-5.0
+Osaka,Japan,Asia,Passing clouds. MildPassing clouds. Mild,68.0,20.0,3.0,Available,West-northwest,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/osaka,9.0
+Oslo,Norway,Europe,Light rain. Low cloudsLight rain. Low clouds,43.0,6.1,20.0,Available,South,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/norway/oslo,1.0
+Ottawa,Canada,North America,Passing clouds. ColdPassing clouds. Cold,25.0,-3.9,2.0,Available,South,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/ottawa,-5.0
+Ouagadougou,Burkina Faso,Africa,Passing clouds. Pleasantly warmPassing clouds. Pleasantly warm,81.0,27.2,13.0,Available,North,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/burkina-faso/ouagadougou,0.0
+Palikir,Micronesia,Oceania,Broken clouds. WarmBroken clouds. Warm,86.0,30.0,12.0,Available,East-northeast,Wed 3:42 pm,PONT,Normal,https://www.timeanddate.com/weather/micronesia/palikir,11.0
+Palma,Spain,Europe,Passing clouds. CoolPassing clouds. Cool,46.0,7.8,5.0,Available,North-northeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/spain/palma,1.0
+Panama,Panama,North America,Mostly cloudy. WarmMostly cloudy. Warm,79.0,26.1,8.0,Available,West-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/panama/panama,-5.0
+Papeete,French Polynesia,Other / Territories,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,6.0,Available,West-northwest,Tue 6:42 pm,TAHT,Normal,https://www.timeanddate.com/weather/french-polynesia/papeete,-10.0
+Paramaribo,Suriname,South America,Passing clouds. WarmPassing clouds. Warm,80.0,26.7,0.0,Available,,Wed 1:42 am,SRT,Normal,https://www.timeanddate.com/weather/suriname/paramaribo,-3.0
+Paris,France,Europe,Clear. Quite coolClear. Quite cool,43.0,6.1,7.0,Available,South,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/france/paris,1.0
+Patna,India,Asia,Haze. MildHaze. Mild,70.0,21.1,5.0,Available,North,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/patna,5.5
+Pensacola,USA,North America,Clear. CoolClear. Cool,52.0,11.1,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/pensacola,-6.0
+Perm,Russia,Europe,Snow. Passing cloudsSnow. Passing clouds,18.0,-7.8,8.0,Available,East,Wed 9:42 am,YEKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/perm,5.0
+Perth,Australia,Oceania,Sunny. Pleasantly warmSunny. Pleasantly warm,81.0,27.2,13.0,Available,South-southwest,Wed 12:42 pm,AWST,Normal,https://www.timeanddate.com/weather/australia/perth,8.0
+Petropavlovsk-Kamchatsky,Russia,Europe,Passing clouds. ChillyPassing clouds. Chilly,27.0,-2.8,17.0,Available,West-northwest,Wed 4:42 pm,PETT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/petropavlovsk-kamchatsky,12.0
+Pevek,Russia,Europe,Partly sunny. FrigidPartly sunny. Frigid,1.0,-17.2,9.0,Available,Northeast,Wed 4:42 pm,ANAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/pevek,12.0
+Philadelphia,USA,North America,Mostly cloudy. Quite coolMostly cloudy. Quite cool,42.0,5.6,3.0,Available,North-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/philadelphia,-5.0
+Phnom Penh,Cambodia,Asia,Sunny. WarmSunny. Warm,88.0,31.1,3.0,Available,North,Wed 11:42 am,ICT,Normal,https://www.timeanddate.com/weather/cambodia/phnom-penh,7.0
+Phoenix,USA,North America,Partly cloudy. MildPartly cloudy. Mild,74.0,23.3,22.0,Available,South-southeast,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/phoenix,-7.0
+Pituffik,Greenland,North America,Clear. FrigidClear. Frigid,-4.0,-20.0,9.0,Available,Southeast,Wed 12:42 am,AST,Freezing/Cold Risk,https://www.timeanddate.com/weather/greenland/pituffik,-4.0
+Podgorica,Montenegro,Europe,Clear. ChillyClear. Chilly,27.0,-2.8,6.0,Available,North,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/montenegro/podgorica,1.0
+Pond Inlet,Canada,North America,Overcast. FrigidOvercast. Frigid,-6.0,-21.1,0.0,Available,,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/pond-inlet,-5.0
+Ponta Delgada,Portugal,Europe,Passing clouds. CoolPassing clouds. Cool,57.0,13.9,8.0,Available,North,Wed 3:42 am,AZOT,Normal,https://www.timeanddate.com/weather/portugal/ponta-delgada-azores,-1.0
+Pontianak,Indonesia,Asia,Partly sunny. WarmPartly sunny. Warm,88.0,31.1,7.0,Available,West,Wed 11:42 am,WIB,Normal,https://www.timeanddate.com/weather/indonesia/pontianak,7.0
+Port Louis,Mauritius,Africa,Overcast. MildOvercast. Mild,76.0,24.4,0.0,Available,,Wed 8:42 am,MUT,Normal,https://www.timeanddate.com/weather/mauritius/port-louis,4.0
+Port Moresby,Papua New Guinea,Oceania,Scattered clouds. Extremely hotScattered clouds. Extremely hot,93.0,33.9,16.0,Available,South,Wed 2:42 pm,PGT,Extreme Heat Risk,https://www.timeanddate.com/weather/papua-new-guinea/port-moresby,10.0
+Port of Spain,Trinidad and Tobago,Other / Territories,Scattered showers. Passing cloudsScattered showers. Passing clouds,79.0,26.1,0.0,Available,,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/trinidad-and-tobago/port-of-spain,-4.0
+Port Vila,Vanuatu,Oceania,Scattered showers. Partly sunnyScattered showers. Partly sunny,84.0,28.9,12.0,Available,East,Wed 3:42 pm,VUT,Normal,https://www.timeanddate.com/weather/vanuatu/port-vila,11.0
+Port-au-Prince,Haiti,North America,Passing clouds. WarmPassing clouds. Warm,83.0,28.3,7.0,Available,East-southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/haiti/port-au-prince,-5.0
+Port-aux-Francais,French Southern Territories,Other / Territories,Quite coolQuite cool,41.0,5.0,16.0,Available,South-southwest,Wed 9:42 am,TFT,Normal,https://www.timeanddate.com/weather/french-southern-territories/port-aux-francais,5.0
+Portland,USA,North America,Partly cloudy. CoolPartly cloudy. Cool,46.0,7.8,0.0,Available,,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/portland-or,-8.0
+Porto Novo,Benin,Africa,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,3.0,Available,West-northwest,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/benin/porto-novo,1.0
+Prague,Czechia,Europe,Low clouds. ColdLow clouds. Cold,23.0,-5.0,6.0,Available,South-southwest,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/czech-republic/prague,1.0
+Praia,Cabo Verde,Africa,Passing clouds. WarmPassing clouds. Warm,77.0,25.0,22.0,Available,Northeast,Wed 3:42 am,CVT,Normal,https://www.timeanddate.com/weather/cape-verde/praia,-1.0
+Pretoria,South Africa,Africa,MildMild,72.0,22.2,3.0,Available,North,Wed 6:42 am,SAST,Normal,https://www.timeanddate.com/weather/south-africa/pretoria,2.0
+Pristina,Kosovo,Europe,ColdCold,18.0,-7.8,7.0,Available,East-northeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/kosovo/pristina,1.0
+Providence,USA,North America,Partly cloudy. ChillyPartly cloudy. Chilly,33.0,0.6,6.0,Available,West-northwest,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/providence,-5.0
+Pune,India,Asia,Scattered clouds. CoolScattered clouds. Cool,59.0,15.0,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/pune,5.5
+Punta Arenas,Chile,South America,Passing clouds. Quite coolPassing clouds. Quite cool,43.0,6.1,3.0,Available,West,Wed 1:42 am,CLST,Normal,https://www.timeanddate.com/weather/chile/punta-arenas,-3.0
+Pyongyang,North Korea,Asia,Overcast. ChillyOvercast. Chilly,39.0,3.9,2.0,Available,East,Wed 1:42 pm,KST,Normal,https://www.timeanddate.com/weather/north-korea/pyongyang,9.0
+Qaanaaq,Greenland,North America,Clear. FrigidClear. Frigid,-4.0,-20.0,9.0,Available,Southeast,Wed 2:42 am,WGT,Freezing/Cold Risk,https://www.timeanddate.com/weather/greenland/qaanaaq,-2.0
+Québec,Canada,North America,Clear. ColdClear. Cold,19.0,-7.2,6.0,Available,South-southwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/quebec,-5.0
+Quito,Ecuador,South America,Partly cloudy. CoolPartly cloudy. Cool,52.0,11.1,2.0,Available,North,Tue 11:42 pm,ECT,Normal,https://www.timeanddate.com/weather/ecuador/quito,-5.0
+Rabat,Morocco,Africa,Passing clouds. Quite coolPassing clouds. Quite cool,43.0,6.1,0.0,Available,,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/morocco/rabat,0.0
+Raleigh,USA,North America,Clear. ChillyClear. Chilly,38.0,3.3,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/raleigh,-5.0
+Rapid City,USA,North America,Passing clouds. CoolPassing clouds. Cool,46.0,7.8,7.0,Available,East-southeast,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/rapid-city,-7.0
+Rarotonga,Cook Islands,Other / Territories,Clear. MildClear. Mild,75.0,23.9,15.0,Available,East,Tue 6:42 pm,CKT,Normal,https://www.timeanddate.com/weather/cook-islands/rarotonga,-10.0
+Recife,Brazil,South America,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,12.0,Available,East-southeast,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/recife,-3.0
+Regina,Canada,North America,Clear. ChillyClear. Chilly,36.0,2.2,12.0,Available,Southwest,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/canada/regina,-6.0
+Resolute Bay,Canada,North America,Snow flurries. OvercastSnow flurries. Overcast,3.0,-16.1,2.0,Available,North,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/resolute,-6.0
+Reykjavik,Iceland,Europe,Snow flurries. Partly cloudySnow flurries. Partly cloudy,30.0,-1.1,6.0,Available,East,Wed 4:42 am,GMT,Freezing/Cold Risk,https://www.timeanddate.com/weather/iceland/reykjavik,0.0
+Richmond,USA,North America,Clear. ChillyClear. Chilly,35.0,1.7,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/richmond,-5.0
+Riga,Latvia,Europe,Fog. ChillyFog. Chilly,32.0,0.0,9.0,Available,South,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/latvia/riga,2.0
+Rio Branco,Brazil,South America,Passing clouds. WarmPassing clouds. Warm,77.0,25.0,3.0,Available,North,Tue 11:42 pm,ACT,Normal,https://www.timeanddate.com/weather/brazil/rio-branco,-5.0
+Rio de Janeiro,Brazil,South America,Partly cloudy. MildPartly cloudy. Mild,75.0,23.9,3.0,Available,Northwest,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/rio-de-janeiro,-3.0
+Riyadh,Saudi Arabia,Asia,Passing clouds. MildPassing clouds. Mild,66.0,18.9,2.0,Available,East-southeast,Wed 7:42 am,AST,Normal,https://www.timeanddate.com/weather/saudi-arabia/riyadh,3.0
+Rome,Italy,Europe,Clear. ChillyClear. Chilly,36.0,2.2,8.0,Available,Northeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/italy/rome,1.0
+Roseau,Dominica,Other / Territories,Partly sunny. WarmPartly sunny. Warm,81.0,27.2,9.0,Available,Southeast,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/dominica/roseau,-4.0
+Rovaniemi,Finland,Europe,Dense fog. ChillyDense fog. Chilly,32.0,0.0,8.0,Available,South-southeast,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/finland/rovaniemi,2.0
+Sacramento,USA,North America,Clear. CoolClear. Cool,54.0,12.2,6.0,Available,West-northwest,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/sacramento,-8.0
+Saint George's,Grenada,Other / Territories,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,14.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/grenada/saint-georges,-4.0
+Saint John (New Brunswick),Canada,North America,Clear. ChillyClear. Chilly,27.0,-2.8,15.0,Available,Northwest,Wed 12:42 am,AST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/saint-john,-4.0
+Saint John's (Antigua),Antigua and Barbuda,Other / Territories,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,14.0,Available,East,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/antigua-and-barbuda/saint-johns,-4.0
+Saint Paul,USA,North America,Clear. ChillyClear. Chilly,37.0,2.8,8.0,Available,South-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/st-paul,-6.0
+Saint Petersburg,Russia,Europe,Sprinkles. Mostly cloudySprinkles. Mostly cloudy,34.0,1.1,8.0,Available,Southwest,Wed 7:42 am,MSK,Normal,https://www.timeanddate.com/weather/russia/saint-peterburg,3.0
+Saint-Denis,Réunion (French),Other / Territories,More clouds than sun. WarmMore clouds than sun. Warm,86.0,30.0,5.0,Available,North,Wed 8:42 am,RET,Normal,https://www.timeanddate.com/weather/reunion/saint-denis,4.0
+Salem,USA,North America,Overcast. CoolOvercast. Cool,45.0,7.2,0.0,Available,,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/salem,-8.0
+Salt Lake City,USA,North America,Partly cloudy. CoolPartly cloudy. Cool,46.0,7.8,6.0,Available,Southwest,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/usa/salt-lake-city,-7.0
+Salvador,Brazil,South America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,8.0,Available,East,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/salvador,-3.0
+Samara,Russia,Europe,Passing clouds. ChillyPassing clouds. Chilly,27.0,-2.8,3.0,Available,South-southwest,Wed 8:42 am,SAMT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/samara,4.0
+San Diego,USA,North America,Light rain. Mostly cloudyLight rain. Mostly cloudy,57.0,13.9,18.0,Available,East-southeast,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/san-diego,-8.0
+San Francisco,USA,North America,Passing clouds. CoolPassing clouds. Cool,57.0,13.9,9.0,Available,West-northwest,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/san-francisco,-8.0
+San Jose (Costa Rica),Costa Rica,North America,Passing clouds. MildPassing clouds. Mild,73.0,22.8,13.0,Available,East-southeast,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/costa-rica/san-jose,-6.0
+San Jose (US-CA),USA,North America,Clear. CoolClear. Cool,56.0,13.3,7.0,Available,Northwest,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/san-jose,-8.0
+San Juan,Puerto Rico,North America,Light rain. Partly cloudyLight rain. Partly cloudy,80.0,26.7,5.0,Available,East-southeast,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/puerto-rico/san-juan,-4.0
+San Marino,San Marino,Europe,Overcast. ChillyOvercast. Chilly,39.0,3.9,7.0,Available,West,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/san-marino/san-marino,1.0
+San Salvador,El Salvador,North America,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,5.0,Available,North,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/el-salvador/san-salvador,-6.0
+Santiago,Chile,South America,Clear. MildClear. Mild,63.0,17.2,6.0,Available,Southeast,Wed 1:42 am,CLST,Normal,https://www.timeanddate.com/weather/chile/santiago,-3.0
+Santo Domingo,Dominican Republic,North America,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,4.0,Available,North-northwest,Wed 12:42 am,AST,Normal,https://www.timeanddate.com/weather/dominican-republic/santo-domingo,-4.0
+São Paulo,Brazil,South America,Clear. MildClear. Mild,72.0,22.2,3.0,Available,Northwest,Wed 1:42 am,BRT,Normal,https://www.timeanddate.com/weather/brazil/sao-paulo,-3.0
+São Tomé,Sao Tome and Principe,Africa,Passing clouds. WarmPassing clouds. Warm,82.0,27.8,9.0,Available,South-southwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/sao-tome-and-principe/sao-tome,0.0
+Sapporo,Japan,Asia,Quite coolQuite cool,41.0,5.0,18.0,Available,West-northwest,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/sapporo,9.0
+Sarajevo,Bosnia-Herzegovina,Europe,Passing clouds. ColdPassing clouds. Cold,21.0,-6.1,6.0,Available,Southeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/bosnia-herzegovina/sarajevo,1.0
+Seattle,USA,North America,Mostly cloudy. CoolMostly cloudy. Cool,48.0,8.9,6.0,Available,South,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/usa/seattle,-8.0
+Seoul,South Korea,Asia,Passing clouds. Refreshingly coolPassing clouds. Refreshingly cool,59.0,15.0,5.0,Available,East-southeast,Wed 1:42 pm,KST,Normal,https://www.timeanddate.com/weather/south-korea/seoul,9.0
+Shanghai,China,Asia,Passing clouds. MildPassing clouds. Mild,73.0,22.8,13.0,Available,South-southwest,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/shanghai,8.0
+Shenzhen,China,Asia,Sunny. WarmSunny. Warm,79.0,26.1,8.0,Available,West-northwest,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/shenzhen,8.0
+Singapore,Singapore,Asia,Broken clouds. Extremely hotBroken clouds. Extremely hot,93.0,33.9,7.0,Available,Northeast,Wed 12:42 pm,SGT,Extreme Heat Risk,https://www.timeanddate.com/weather/singapore/singapore,8.0
+Sioux Falls,USA,North America,Clear. ChillyClear. Chilly,30.0,-1.1,0.0,Available,,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/usa/sioux-falls,-6.0
+Skopje,North Macedonia,Europe,Clear. ColdClear. Cold,19.0,-7.2,6.0,Available,North-northeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/republic-of-macedonia/skopje,1.0
+Sofia,Bulgaria,Europe,Clear. FrigidClear. Frigid,9.0,-12.8,2.0,Available,East-northeast,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/bulgaria/sofia,2.0
+Srednekolymsk,Russia,Europe,Scattered clouds. Extremely coldScattered clouds. Extremely cold,-11.0,-23.9,9.0,Available,North,Wed 3:42 pm,SRET,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/srednekolymsk,11.0
+Sri Jayawardenepura Kotte,Sri Lanka,Asia,Passing clouds. WarmPassing clouds. Warm,80.0,26.7,2.0,Available,East-northeast,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/sri-lanka/sri-jayawardenapura-kotte,5.5
+St. John's (Newfoundland),Canada,North America,Passing clouds. ChillyPassing clouds. Chilly,36.0,2.2,35.0,Available,West,Wed 1:12 am,NST,High Wind Risk,https://www.timeanddate.com/weather/canada/st-johns,-3.5
+St. Louis,USA,North America,Passing clouds. CoolPassing clouds. Cool,47.0,8.3,7.0,Available,South,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/st-louis,-6.0
+Stanley,Falkland Islands,Other / Territories,Passing clouds. ChillyPassing clouds. Chilly,39.0,3.9,20.0,Available,South,Wed 1:42 am,FKST,Normal,https://www.timeanddate.com/weather/falkland/stanley,-3.0
+Stockholm,Sweden,Europe,Low clouds. Quite coolLow clouds. Quite cool,43.0,6.1,7.0,Available,South-southwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/sweden/stockholm,1.0
+Surabaya,Indonesia,Asia,Partly sunny. HotPartly sunny. Hot,91.0,32.8,11.0,Available,North-northwest,Wed 11:42 am,WIB,Extreme Heat Risk,https://www.timeanddate.com/weather/indonesia/surabaya,7.0
+Surat,India,Asia,Clear. MildClear. Mild,72.0,22.2,8.0,Available,East,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/surat,5.5
+Suva,Fiji,Oceania,Overcast. WarmOvercast. Warm,83.0,28.3,18.0,Available,East-northeast,Wed 4:42 pm,FJT,Normal,https://www.timeanddate.com/weather/fiji/suva,12.0
+Suzhou,China,Asia,Passing clouds. MildPassing clouds. Mild,73.0,22.8,13.0,Available,South-southwest,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/china/suzhou,8.0
+Sydney,Australia,Oceania,Sunny. WarmSunny. Warm,84.0,28.9,23.0,Available,Northeast,Wed 3:42 pm,AEDT,Normal,https://www.timeanddate.com/weather/australia/sydney,11.0
+Taipei,Taiwan,Asia,Partly sunny. WarmPartly sunny. Warm,86.0,30.0,3.0,Available,West,Wed 12:42 pm,CST,Normal,https://www.timeanddate.com/weather/taiwan/taipei,8.0
+Tallinn,Estonia,Europe,Low clouds. Quite coolLow clouds. Quite cool,43.0,6.1,14.0,Available,West-southwest,Wed 6:42 am,EET,Normal,https://www.timeanddate.com/weather/estonia/tallinn,2.0
+Tarawa,Kiribati,Oceania,Overcast. WarmOvercast. Warm,87.0,30.6,11.0,Available,North,Wed 4:42 pm,GILT,Normal,https://www.timeanddate.com/weather/kiribati/tarawa,12.0
+Tashkent,Uzbekistan,Asia,Fog. CoolFog. Cool,49.0,9.4,0.0,Available,,Wed 9:42 am,UZT,Normal,https://www.timeanddate.com/weather/uzbekistan/tashkent,5.0
+Tbilisi,Georgia,Asia,Overcast. ChillyOvercast. Chilly,38.0,3.3,11.0,Available,South-southeast,Wed 8:42 am,GET,Normal,https://www.timeanddate.com/weather/georgia/tbilisi,4.0
+Tegucigalpa,Honduras,North America,Passing clouds. MildPassing clouds. Mild,72.0,22.2,12.0,Available,North-northwest,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/honduras/tegucigalpa,-6.0
+Tel Aviv,Israel,Asia,Thunderstorms. Passing cloudsThunderstorms. Passing clouds,61.0,16.1,8.0,Available,South,Wed 6:42 am,IST,Normal,https://www.timeanddate.com/weather/israel/tel-aviv,2.0
+Thimphu,Bhutan,Asia,Passing clouds. CoolPassing clouds. Cool,55.0,12.8,0.0,Available,,Wed 10:42 am,BTT,Normal,https://www.timeanddate.com/weather/bhutan/thimphu,6.0
+Thiruvananthapuram,India,Asia,Scattered clouds. WarmScattered clouds. Warm,86.0,30.0,2.0,Available,North,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/thiruvananthapuram,5.5
+Tijuana,Mexico,North America,Drizzle. OvercastDrizzle. Overcast,55.0,12.8,12.0,Available,East,Tue 8:42 pm,PST,Normal,https://www.timeanddate.com/weather/mexico/tijuana,-8.0
+Tiksi,Russia,Europe,Overcast. FrigidOvercast. Frigid,-2.0,-18.9,2.0,Available,East,Wed 1:42 pm,YAKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/tiksi,9.0
+Timbuktu,Mali,Africa,Overcast. Pleasantly warmOvercast. Pleasantly warm,81.0,27.2,13.0,Available,North-northwest,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/mali/timbuktu,0.0
+Tirana,Albania,Europe,Clear. ColdClear. Cold,25.0,-3.9,2.0,Available,North,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/albania/tirana,1.0
+Tokyo,Japan,Asia,Partly sunny. MildPartly sunny. Mild,63.0,17.2,8.0,Available,Northeast,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/tokyo,9.0
+Topeka,USA,North America,Clear. ChillyClear. Chilly,39.0,3.9,0.0,Available,,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/usa/topeka,-6.0
+Toronto,Canada,North America,Passing clouds. ChillyPassing clouds. Chilly,39.0,3.9,3.0,Available,Southeast,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/canada/toronto,-5.0
+Tórshavn,Faroe Islands,Other / Territories,Passing clouds. Quite coolPassing clouds. Quite cool,41.0,5.0,16.0,Available,West,Wed 4:42 am,WET,Normal,https://www.timeanddate.com/weather/faroe/torshavn,0.0
+Tromsø,Norway,Europe,Light rain. Passing cloudsLight rain. Passing clouds,41.0,5.0,9.0,Available,West,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/norway/tromso,1.0
+Tunis,Tunisia,Africa,Passing clouds. CoolPassing clouds. Cool,55.0,12.8,8.0,Available,West-northwest,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/tunisia/tunis,1.0
+Ufa,Russia,Europe,Light snow. OvercastLight snow. Overcast,21.0,-6.1,3.0,Available,Southeast,Wed 9:42 am,YEKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/ufa,5.0
+Ulaanbaatar,Mongolia,Asia,Clear. FrigidClear. Frigid,-6.0,-21.1,0.0,Available,,Wed 12:42 pm,ULAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/mongolia/ulaanbaatar,8.0
+Unalaska,USA,North America,Partly cloudy. ChillyPartly cloudy. Chilly,40.0,4.4,14.0,Available,Southwest,Tue 7:42 pm,AKST,Normal,https://www.timeanddate.com/weather/usa/unalaska,-9.0
+Ürümqi,China,Asia,Ice fog. ChillyIce fog. Chilly,28.0,-2.2,3.0,Available,North-northwest,Wed 12:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/china/urumqi,8.0
+Vaduz,Liechtenstein,Europe,Clear. ChillyClear. Chilly,28.0,-2.2,3.0,Available,East,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/liechtenstein/vaduz,1.0
+Valletta,Malta,Europe,Passing clouds. CoolPassing clouds. Cool,55.0,12.8,6.0,Available,North-northeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/malta/valletta,1.0
+Vancouver,Canada,North America,Passing clouds. Quite coolPassing clouds. Quite cool,45.0,7.2,2.0,Available,North,Tue 9:42 pm,MST,Normal,https://www.timeanddate.com/weather/canada/vancouver,-7.0
+Varanasi,India,Asia,Fog. CoolFog. Cool,61.0,16.1,0.0,Available,,Wed 10:12 am,IST,Normal,https://www.timeanddate.com/weather/india/varanasi,5.5
+Vatican City,Vatican City State,Europe,Clear. ChillyClear. Chilly,36.0,2.2,8.0,Available,Northeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/vatican-city-state/vatican-city,1.0
+Veracruz,Mexico,North America,Clear. MildClear. Mild,70.0,21.1,5.0,Available,West,Tue 10:42 pm,CST,Normal,https://www.timeanddate.com/weather/mexico/veracruz,-6.0
+Verkhoyansk,Russia,Europe,Overcast. Extremely coldOvercast. Extremely cold,-28.0,-33.3,2.0,Available,West-southwest,Wed 2:42 pm,VLAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/verkhoyansk,10.0
+Victoria,Seychelles,Africa,Passing clouds. WarmPassing clouds. Warm,86.0,30.0,1.0,Available,North,Wed 8:42 am,SCT,Normal,https://www.timeanddate.com/weather/seychelles/victoria,4.0
+Vienna,Austria,Europe,ColdCold,18.0,-7.8,3.0,Available,South,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/austria/vienna,1.0
+Vientiane,Laos,Asia,Passing clouds. WarmPassing clouds. Warm,88.0,31.1,5.0,Available,South,Wed 11:42 am,ICT,Normal,https://www.timeanddate.com/weather/laos/vientiane,7.0
+Vilnius,Lithuania,Europe,Ice fog. ColdIce fog. Cold,25.0,-3.9,9.0,Available,South-southwest,Wed 6:42 am,EET,Freezing/Cold Risk,https://www.timeanddate.com/weather/lithuania/vilnius,2.0
+Vladivostok,Russia,Europe,Partly sunny. ChillyPartly sunny. Chilly,31.0,-0.6,2.0,Available,North,Wed 2:42 pm,VLAT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/vladivostok,10.0
+Wake Island,US Minor Outlying Islands,Other / Territories,Partly sunny. WarmPartly sunny. Warm,83.0,28.3,22.0,Available,Northeast,Wed 4:42 pm,WAKT,Normal,https://www.timeanddate.com/weather/us-minor/wake-island,12.0
+Warsaw,Poland,Europe,Clear. ColdClear. Cold,16.0,-8.9,5.0,Available,South-southeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/poland/warsaw,1.0
+Washington DC,USA,North America,Passing clouds. Quite coolPassing clouds. Quite cool,41.0,5.0,0.0,Available,,Tue 11:42 pm,EST,Normal,https://www.timeanddate.com/weather/usa/washington-dc,-5.0
+Wellington,New Zealand,Oceania,Clear. MildClear. Mild,66.0,18.9,24.0,Available,North,Wed 5:42 pm,NZDT,Normal,https://www.timeanddate.com/weather/new-zealand/wellington,13.0
+Whitehorse,Canada,North America,Passing clouds. ColdPassing clouds. Cold,21.0,-6.1,21.0,Available,South,Tue 9:42 pm,MST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/whitehorse,-7.0
+Windhoek,Namibia,Africa,MildMild,67.0,19.4,7.0,Available,North-northwest,Wed 6:42 am,CAT,Normal,https://www.timeanddate.com/weather/namibia/windhoek,2.0
+Winnipeg,Canada,North America,ChillyChilly,31.0,-0.6,2.0,Available,South-southwest,Tue 11:42 pm,EST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/winnipeg,-5.0
+Yakutsk,Russia,Europe,Sunny. Extremely coldSunny. Extremely cold,-20.0,-28.9,6.0,Available,Northwest,Wed 1:42 pm,YAKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/yakutsk,9.0
+Yamoussoukro,Cote d'Ivoire (Ivory Coast),Africa,Passing clouds. WarmPassing clouds. Warm,81.0,27.2,5.0,Available,West,Wed 4:42 am,GMT,Normal,https://www.timeanddate.com/weather/cote-divoire/yamoussoukro,0.0
+Yangon,Myanmar,Asia,Scattered clouds. WarmScattered clouds. Warm,82.0,27.8,6.0,Available,North-northwest,Wed 11:12 am,MMT,Normal,https://www.timeanddate.com/weather/myanmar/yangon,6.5
+Yaoundé,Cameroon,Africa,Passing clouds. MildPassing clouds. Mild,72.0,22.2,2.0,Available,North,Wed 5:42 am,WAT,Normal,https://www.timeanddate.com/weather/cameroon/yaounde,1.0
+Yaren,Nauru,Oceania,Overcast. WarmOvercast. Warm,87.0,30.6,11.0,Available,North,Wed 4:42 pm,NRT,Normal,https://www.timeanddate.com/weather/nauru/yaren,12.0
+Yekaterinburg,Russia,Europe,Passing clouds. Extremely coldPassing clouds. Extremely cold,-13.0,-25.0,1.0,Available,South,Wed 9:42 am,YEKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/yekaterinburg,5.0
+Yellowknife,Canada,North America,Light snow. Low cloudsLight snow. Low clouds,12.0,-11.1,15.0,Available,Southeast,Tue 10:42 pm,CST,Freezing/Cold Risk,https://www.timeanddate.com/weather/canada/yellowknife,-6.0
+Yerevan,Armenia,Asia,ChillyChilly,27.0,-2.8,4.0,Available,South,Wed 8:42 am,AMT,Freezing/Cold Risk,https://www.timeanddate.com/weather/armenia/yerevan,4.0
+Yokohama,Japan,Asia,Partly sunny. CoolPartly sunny. Cool,61.0,16.1,9.0,Available,Northeast,Wed 1:42 pm,JST,Normal,https://www.timeanddate.com/weather/japan/yokohama,9.0
+Yuzhno-Sakhalinsk,Russia,Europe,Scattered clouds. ChillyScattered clouds. Chilly,32.0,0.0,24.0,Available,West,Wed 3:42 pm,SAKT,Freezing/Cold Risk,https://www.timeanddate.com/weather/russia/yuzhno-sakhalinsk,11.0
+Zagreb,Croatia,Europe,Passing clouds. ColdPassing clouds. Cold,21.0,-6.1,3.0,Available,East-northeast,Wed 5:42 am,CET,Freezing/Cold Risk,https://www.timeanddate.com/weather/croatia/zagreb,1.0
+Zürich,Switzerland,Europe,Passing clouds. ChillyPassing clouds. Chilly,34.0,1.1,6.0,Available,South-southeast,Wed 5:42 am,CET,Normal,https://www.timeanddate.com/weather/switzerland/zurich,1.0
