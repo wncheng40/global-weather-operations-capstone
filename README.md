@@ -104,7 +104,7 @@ SELECT batch_id, loaded_at, output_rows, inserted_rows FROM pipeline_runs ORDER 
 
 python3 code/scrape_weather.py --headless            # scrape only
 python3 code/clean_weather.py                        # clean + load newest raw
-python3 code/clean_weather.py data/raw/raw_weather_2026-12-02_0501_estimated.csv --no-load
+python3 code/clean_weather.py data/raw/raw_weather_2026-12-02_0501.csv --no-load
 ```
 
 ## Scheduling
@@ -128,8 +128,10 @@ tail -f legacy/logs/weather.out.log
 - Time zone abbreviations are resolved with a fixed offset table plus country
   overrides; a few rare or renamed ones stay unmapped (the run prints the
   count).
-- One sample batch (`2026-12-02_0501_estimated`: raw + cleaned) is committed so
-  the repo shows real data; everything newer is gitignored.
+- One sample batch (`2026-12-02_0501`: raw + cleaned) is committed so the repo
+  shows real data; everything newer is gitignored. Its `2026-12-02 05:01 UTC`
+  stamp is the commit time of the original scrape, so treat it as an upper bound
+  rather than a measured capture time — it predates the `scraped_at` column.
 - Scraping is deliberately limited to one request per hour to stay polite to
   the source.
 
