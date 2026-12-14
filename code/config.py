@@ -52,16 +52,10 @@ def ensure_dirs():
 
 
 def latest_raw_csv(directory=RAW_DIR):
-    """Newest raw scrape file (by batch id in the name, not file mtime)."""
-    files = sorted(directory.glob("raw_weather_*.csv"))
-    return files[-1] if files else None
+    """Newest raw scrape with a batch id in its name.
 
-
-def latest_clean_csv(directory=CLEAN_DIR):
-    """Newest stage-1 cleaned file, ignoring the _v2 outputs."""
-    files = [
-        path
-        for path in directory.glob("cleaned_weather_*.csv")
-        if not path.name.startswith("cleaned_weather_v2_")
-    ]
+    Files without a batch id (e.g. a manually copied raw_weather.csv) are
+    ignored rather than guessed at, because their capture time is unknown.
+    """
+    files = [path for path in directory.glob("raw_weather_*.csv") if _BATCH_RE.search(path.name)]
     return sorted(files)[-1] if files else None

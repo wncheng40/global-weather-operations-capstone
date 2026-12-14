@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One run of the weather pipeline: scrape -> clean -> load.
+# One run of the weather pipeline: scrape -> clean (+ load).
 #
 #   ./run_pipeline.sh              # run once now
 #   ./run_pipeline.sh --check      # only report whether the cutoff passed
@@ -45,15 +45,11 @@ import config
 print(config.batch_id())
 ")
 raw_csv="data/raw/raw_weather_${batch}.csv"
-clean_csv="data/clean/cleaned_weather_${batch}.csv"
 
 log "Batch $batch: scraping"
 "$PYTHON_BIN" code/scrape_weather.py --batch "$batch" --headless
 
-log "Batch $batch: cleaning"
+log "Batch $batch: cleaning + loading"
 "$PYTHON_BIN" code/clean_weather.py "$raw_csv"
-
-log "Batch $batch: loading"
-"$PYTHON_BIN" code/clean_md_weather.py "$clean_csv"
 
 log "Batch $batch: done"

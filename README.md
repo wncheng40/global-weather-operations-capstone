@@ -2,9 +2,9 @@
 
 ## Overview
 
-A small batch pipeline that scrapes live global city weather, cleans it in two
-stages, and appends every run to a SQLite warehouse so the observations build
-up into a time series instead of being overwritten.
+A small batch pipeline that scrapes live global city weather, cleans it, and
+appends every run to a SQLite warehouse so observations build up into a time
+series instead of being overwritten.
 
 - **Source:** [Weather Around The World (timeanddate.com)](https://www.timeanddate.com/weather/?low=some)
 - **Captured fields:** city, country, condition, temperature (°F), wind speed
@@ -15,24 +15,24 @@ up into a time series instead of being overwritten.
 
 ```text
 weather-capstone/
-├── run_pipeline.sh                 # scrape -> clean -> load, one batch
+├── run_pipeline.sh                 # scrape -> clean (+ load), one batch
 ├── deploy/
 │   ├── install.sh                  # hourly launchd agent, with an end date
 │   └── uninstall.sh
 ├── code/
 │   ├── config.py                   # project paths, batch ids (UTC)
+│   ├── reference.py                # country -> region, timezone offset tables
 │   ├── scrape_weather.py           # Selenium -> data/raw/raw_weather_<batch>.csv
-│   ├── clean_weather.py            # raw -> data/clean/cleaned_weather_<batch>.csv
-│   └── clean_md_weather.py         # -> cleaned_weather_v2_<batch>.csv + weather.db
+│   └── clean_weather.py            # clean + load -> data/clean + weather.db
 ├── data/
 │   ├── weather.db                  # generated, not committed
 │   ├── raw/                        # one immutable CSV per scrape
-│   └── clean/                      # stage-1 and stage-2 CSVs per scrape
+│   └── clean/                      # exactly one cleaned CSV per scrape
 └── legacy/                         # pre-refactor database backup and logs
 ```
 
 `<batch>` is a UTC timestamp like `2026-12-14_0416`. The same value is reused
-for the raw file, both cleaned files, `captured_at` in the database, and the
+for the raw file, the cleaned file, `captured_at` in the database, and the
 `pipeline_runs` log row, so any observation can be traced back to its file.
 
 ## How the layers work
@@ -40,14 +40,14 @@ for the raw file, both cleaned files, `captured_at` in the database, and the
 | Layer | Path | Rule |
 |-------|------|------|
 | Raw | `data/raw/raw_weather_<batch>.csv` | Written once per scrape, never modified |
-| Cleaned | `data/clean/cleaned_weather{,_v2}_<batch>.csv` | Rebuilt from raw at any time |
+| Cleaned | `data/clean/cleaned_weather_<batch>.csv` | Rebuilt from raw at any time |
 | Warehouse | `data/weather.db` | Appended to, deduplicated, never dropped |
 
-The raw layer is immutable on purpose: if a cleaning bug is found later, every
-batch can be reprocessed. Appending scrapes into one CSV was rejected because a
-single schema change silently shifts columns and a partial write corrupts the
-whole history — and a batch boundary is lost, so a short scrape becomes
-indistinguishable from a small one.
+Two files per scrape, one per layer. The raw layer is immutable on purpose: if
+a cleaning bug is found later, every batch can be reprocessed. Appending
+scrapes into one CSV was rejected because a single schema change silently
+shifts columns, a partial write corrupts the whole history, and the batch
+boundary is lost — a short scrape then looks like a small city list.
 
 ## Pipeline stages
 
@@ -55,14 +55,18 @@ indistinguishable from a small one.
    zone column, and writes `data/raw/raw_weather_<batch>.csv`. It raises an
    error instead of writing an empty file, so a failed scrape fails the run.
    `--headless` (or `WEATHER_HEADLESS=1`) keeps scheduled runs windowless.
-2. **`clean_weather.py`** — trims whitespace, drops duplicate `(city, country)`
-   pairs, drops rows with no temperature/condition, parses `temp_f`/`temp_c`
-   and `wind_mph`, normalizes wind direction and time zone labels, maps
-   countries to operational regions, and flags `ops_alert`
-   (`Freezing/Cold Risk`, `Extreme Heat Risk`, `High Wind Risk`, `Normal`).
-3. **`clean_md_weather.py`** — re-validates, resolves country-aware time zone
-   abbreviations into `utc_offset_hours` (`CST` = `-6` in the USA, `+8` in
-   China), writes `cleaned_weather_v2_<batch>.csv`, and loads the database.
+2. **`clean_weather.py`** — everything else, in one pass:
+   - trims whitespace, drops duplicate `(city, country)` pairs and rows with no
+     temperature or an unavailable forecast;
+   - parses `temp_f` / `temp_c` / `wind_mph`, standardizes wind direction;
+   - normalizes timezone labels (`+09` → `UTC+09`, `UTC+5` → `UTC+05`) and
+     resolves them to `utc_offset_hours` with country-aware overrides
+     (`CST` = `-6` in the USA, `+8` in China; `IST` = `+5.5` in India, `+2` in
+     Israel);
+   - maps countries to operational regions and flags `ops_alert`
+     (`Freezing/Cold Risk`, `Extreme Heat Risk`, `High Wind Risk`, `Normal`);
+   - writes `data/clean/cleaned_weather_<batch>.csv` and appends the batch to
+     `weather.db` (`--no-load` skips the database step).
 
 ## Database
 
@@ -96,15 +100,11 @@ SELECT batch_id, loaded_at, output_rows, inserted_rows FROM pipeline_runs ORDER 
 ## Running it
 
 ```bash
-python3 code/scrape_weather.py --headless      # newest raw batch
-python3 code/clean_weather.py                  # newest raw -> clean
-python3 code/clean_md_weather.py               # newest clean -> db
-```
+./run_pipeline.sh                                    # scrape -> clean -> load
 
-Or all three with a shared batch id:
-
-```bash
-./run_pipeline.sh
+python3 code/scrape_weather.py --headless            # scrape only
+python3 code/clean_weather.py                        # clean + load newest raw
+python3 code/clean_weather.py data/raw/raw_weather_2026-12-02_0501_estimated.csv --no-load
 ```
 
 ## Scheduling
@@ -125,12 +125,11 @@ tail -f legacy/logs/weather.out.log
 - The scrape is a single page load, so all rows in one batch share one
   `scraped_at`. The per-row observation time is available as `local_time` plus
   `utc_offset_hours` if you need to derive `observed_at` later.
-- Time zone abbreviations are resolved with a fixed offset table plus
-  country overrides; a few political/rare ones stay unmapped (the run prints
-  the count).
-- Two legacy batches are committed on purpose (`2026-12-02_0501_estimated` and
-  `2026-12-08_2332`) so the repo shows real data; everything newer is
-  gitignored.
+- Time zone abbreviations are resolved with a fixed offset table plus country
+  overrides; a few rare or renamed ones stay unmapped (the run prints the
+  count).
+- One sample batch (`2026-12-02_0501_estimated`: raw + cleaned) is committed so
+  the repo shows real data; everything newer is gitignored.
 - Scraping is deliberately limited to one request per hour to stay polite to
   the source.
 
