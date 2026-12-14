@@ -1,78 +1,141 @@
 # Weather & Regional Operations Climate Monitor (Capstone)
 
 ## Overview
-This project scrapes live global city weather data using **Selenium** and cleans/transforms the dataset with **pandas** to support regional operations and logistics climate monitoring (e.g., identifying freezing conditions, extreme heat, high-wind risks, and observation gaps across global hubs).
 
-## Data Source
+A small batch pipeline that scrapes live global city weather, cleans it in two
+stages, and appends every run to a SQLite warehouse so the observations build
+up into a time series instead of being overwritten.
+
 - **Source:** [Weather Around The World (timeanddate.com)](https://www.timeanddate.com/weather/?low=some)
-- **Captured Fields:** City, Country, Weather Condition (including icon tooltips), Temperature (°F), Wind Speed (mph), Wind Direction, Local Time, and Time Zone (enabled via table settings toggle).
+- **Captured fields:** city, country, condition, temperature (°F), wind speed
+  (mph), wind direction, local time, time zone (enabled through the table
+  settings toggle), plus `scraped_at` (UTC) and `source_url`.
 
-## Project Structure
+## Layout
+
 ```text
 weather-capstone/
-├── README.md             # Project documentation, setup, and usage instructions
-├── requirements.txt      # Python dependencies
-├── scrape_weather.py     # Selenium scraper that outputs raw_weather.csv
-├── clean_weather.py      # Pandas cleaning & feature-engineering pipeline
-├── clean_md_weather.py   # Second-stage cleaning + SQLite loader
-├── raw_weather.csv       # Raw scraped weather dataset
-├── cleaned_weather.csv   # Cleaned and standardized dataset
-├── cleaned_weather_v2.csv# Cleaned dataset with utc_offset_hours
-└── weather.db            # SQLite database (generated, not committed)
-```
-## Data Cleaning & Feature Engineering Highlights
-- **Before/After Auditing:** Logs row counts, missing-value counts, and dropped cities before and after cleaning to verify pipeline integrity.
-- **Missing & Malformed Data Handling:**
-  - Drops rows where weather observations are completely unavailable (`Weather data unavailable`).
-  - Preserves cities with valid temperature/condition records when wind speed is missing (`? Not available`), converting missing wind speeds to `NaN` and tracking availability in `wind_status`.
-- **Standardization & Derived Features:**
-  - Deduplicates `(city, country)` pairs and trims leading/trailing whitespace.
-  - Parses numeric `temp_f` (°F) and `wind_mph` (mph) values and calculates `temp_c` (°C).
-  - Standardizes wind direction labels (e.g., `"From Northwest"` → `"Northwest"`) and time zone offsets (e.g., `"+09"` → `"UTC+09"`).
-  - Maps countries to operational regions (`region`) and flags logistics climate hazards in `ops_alert` (`Freezing/Cold Risk`, `Extreme Heat Risk`, `High Wind Risk`, or `Normal`).
-
-## Second-Stage Cleaning (`clean_md_weather.py`)
-
-Reads `cleaned_weather.csv`, re-validates it, resolves time zones, and loads `weather.db`:
-
-```bash
-python clean_md_weather.py
+├── run_pipeline.sh                 # scrape -> clean -> load, one batch
+├── deploy/
+│   ├── install.sh                  # hourly launchd agent, with an end date
+│   └── uninstall.sh
+├── code/
+│   ├── config.py                   # project paths, batch ids (UTC)
+│   ├── scrape_weather.py           # Selenium -> data/raw/raw_weather_<batch>.csv
+│   ├── clean_weather.py            # raw -> data/clean/cleaned_weather_<batch>.csv
+│   └── clean_md_weather.py         # -> cleaned_weather_v2_<batch>.csv + weather.db
+├── data/
+│   ├── weather.db                  # generated, not committed
+│   ├── raw/                        # one immutable CSV per scrape
+│   └── clean/                      # stage-1 and stage-2 CSVs per scrape
+└── legacy/                         # pre-refactor database backup and logs
 ```
 
-- Re-checks duplicate rows and `(city, country)` pairs.
-- Coerces numeric columns and turns malformed values into `NaN`.
-- Keeps missing wind speeds as `NaN` and recomputes `wind_status`.
-- Normalizes UTC labels (`UTC+5` → `UTC+05`).
-- Resolves country-aware time zone abbreviations into `utc_offset_hours`
-  (e.g., `CST` = `-6` in the USA, `+8` in China; `IST` = `+5.5` in India, `+2` in Israel).
-- Writes `cleaned_weather_v2.csv` and rebuilds `weather.db`.
-- Prints BEFORE / AFTER audits and a region-level summary.
+`<batch>` is a UTC timestamp like `2026-12-14_0416`. The same value is reused
+for the raw file, both cleaned files, `captured_at` in the database, and the
+`pipeline_runs` log row, so any observation can be traced back to its file.
 
-## SQLite Database
+## How the layers work
 
-`clean_md_weather.py` builds `weather.db` with a small star schema:
+| Layer | Path | Rule |
+|-------|------|------|
+| Raw | `data/raw/raw_weather_<batch>.csv` | Written once per scrape, never modified |
+| Cleaned | `data/clean/cleaned_weather{,_v2}_<batch>.csv` | Rebuilt from raw at any time |
+| Warehouse | `data/weather.db` | Appended to, deduplicated, never dropped |
 
-| Table | Rows | Purpose |
-|-------|------|---------|
-| `countries` | 219 | One row per country with its operational `region` |
-| `cities` | 464 | City attributes plus `country_id`, timezone, and `utc_offset_hours` |
-| `weather_observations` | 464 | Weather metrics linked to `cities` by `city_id` |
-| `region_summary` | 7 | Aggregated temperatures, wind speed, and alert counts per region |
-| `pipeline_runs` | 1 | Audit log of each load (timestamp, row counts, source file) |
+The raw layer is immutable on purpose: if a cleaning bug is found later, every
+batch can be reprocessed. Appending scrapes into one CSV was rejected because a
+single schema change silently shifts columns and a partial write corrupts the
+whole history — and a batch boundary is lost, so a short scrape becomes
+indistinguishable from a small one.
 
-Relationships: `countries 1—N cities 1—N weather_observations`.
-A `v_city_weather` view joins all three tables for convenient querying.
+## Pipeline stages
+
+1. **`scrape_weather.py`** — Selenium/Chrome loads the table, enables the time
+   zone column, and writes `data/raw/raw_weather_<batch>.csv`. It raises an
+   error instead of writing an empty file, so a failed scrape fails the run.
+   `--headless` (or `WEATHER_HEADLESS=1`) keeps scheduled runs windowless.
+2. **`clean_weather.py`** — trims whitespace, drops duplicate `(city, country)`
+   pairs, drops rows with no temperature/condition, parses `temp_f`/`temp_c`
+   and `wind_mph`, normalizes wind direction and time zone labels, maps
+   countries to operational regions, and flags `ops_alert`
+   (`Freezing/Cold Risk`, `Extreme Heat Risk`, `High Wind Risk`, `Normal`).
+3. **`clean_md_weather.py`** — re-validates, resolves country-aware time zone
+   abbreviations into `utc_offset_hours` (`CST` = `-6` in the USA, `+8` in
+   China), writes `cleaned_weather_v2_<batch>.csv`, and loads the database.
+
+## Database
+
+`countries 1—N cities 1—N weather_observations`, plus `region_summary` (one
+snapshot per batch) and `pipeline_runs` (one row per load attempt).
+
+Key behaviour:
+
+- `countries` and `cities` are **upserted** — a city whose timezone or URL
+  changes is updated in place, not duplicated.
+- `weather_observations` is **appended** with `UNIQUE (city_id, captured_at)`
+  and `INSERT OR IGNORE`, so re-loading the same batch adds 0 rows.
+- `region_summary` is keyed by `(snapshot_at, region)`, giving one aggregate
+  row per region per batch — history you can chart.
+- `pipeline_runs` records every attempt, including no-op reloads, with the
+  number of rows actually inserted.
+- Schema changes bump `PRAGMA user_version`; an outdated database is rebuilt
+  from the cleaned CSVs rather than migrated in place.
 
 ```sql
-SELECT co.region, ci.city, o.temp_c, o.wind_mph, o.ops_alert
-FROM weather_observations AS o
-JOIN cities AS ci    ON ci.city_id = o.city_id
-JOIN countries AS co ON co.country_id = ci.country_id
-ORDER BY co.region, ci.city
-LIMIT 10;
+-- one row per batch, newest first
+SELECT captured_at, COUNT(*) FROM weather_observations GROUP BY 1 ORDER BY 1 DESC;
+
+-- latest snapshot only
+SELECT * FROM v_city_weather_latest WHERE region = 'Europe' AND ops_alert <> 'Normal';
+
+-- did my run actually add anything?
+SELECT batch_id, loaded_at, output_rows, inserted_rows FROM pipeline_runs ORDER BY run_id DESC;
 ```
 
-## Future Roadmap
-- **CLI Query Tool:** Build a command-line interface to filter cities by region, temperature thresholds, wind speeds, or operational alerts.
-- **Interactive Dashboard (Streamlit):** Develop a Streamlit web app with interactive filters and visualizations to explore regional weather patterns and logistics risk hotspots.
-- **Historical Tracking:** Store repeated scrapes so `weather_observations` accumulates history per city over time.
+## Running it
+
+```bash
+python3 code/scrape_weather.py --headless      # newest raw batch
+python3 code/clean_weather.py                  # newest raw -> clean
+python3 code/clean_md_weather.py               # newest clean -> db
+```
+
+Or all three with a shared batch id:
+
+```bash
+./run_pipeline.sh
+```
+
+## Scheduling
+
+`deploy/install.sh` writes a per-user launchd agent (`com.weilin.weather`) that
+runs `run_pipeline.sh` every hour. launchd cannot express an end date, so the
+script checks `WEATHER_CUTOFF` on every run and unloads its own job once that
+local time is reached.
+
+```bash
+WEATHER_CUTOFF="2026-12-14 15:00" ./deploy/install.sh
+./deploy/uninstall.sh                     # stop early
+tail -f legacy/logs/weather.out.log
+```
+
+## Notes and limits
+
+- The scrape is a single page load, so all rows in one batch share one
+  `scraped_at`. The per-row observation time is available as `local_time` plus
+  `utc_offset_hours` if you need to derive `observed_at` later.
+- Time zone abbreviations are resolved with a fixed offset table plus
+  country overrides; a few political/rare ones stay unmapped (the run prints
+  the count).
+- Two legacy batches are committed on purpose (`2026-12-02_0501_estimated` and
+  `2026-12-08_2332`) so the repo shows real data; everything newer is
+  gitignored.
+- Scraping is deliberately limited to one request per hour to stay polite to
+  the source.
+
+## Roadmap
+
+- CLI query tool for filtering by region, threshold, or alert.
+- Streamlit dashboard over `v_city_weather` and `region_summary` history.
+- Derive `observed_at` from `local_time` + `utc_offset_hours`.

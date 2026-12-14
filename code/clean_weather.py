@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
 
+import config as cfg
+
 # (Countries not listed are automatically categorized as "Other / Island Territories")
 COUNTRY_TO_REGION = {
     # North America
@@ -224,7 +226,21 @@ def classify_ops_alert(row):
     return "; ".join(alerts) if alerts else "Normal"
 
 
-def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.csv"):
+def clean_weather_data(input_csv=None, output_csv=None):
+    """Clean one raw scrape and write data/clean/cleaned_weather_<batch>.csv.
+
+    Defaults to the newest file in data/raw/ and reuses that file's batch id,
+    so the raw and cleaned files of one scrape always share the same name.
+    """
+    cfg.ensure_dirs()
+    input_csv = cfg.latest_raw_csv() if input_csv is None else input_csv
+    if input_csv is None:
+        raise FileNotFoundError(f"No raw_weather_*.csv found in {cfg.RAW_DIR}")
+
+    batch = cfg.batch_id_from_path(input_csv) or cfg.batch_id()
+    if output_csv is None:
+        output_csv = cfg.CLEAN_DIR / f"cleaned_weather_{batch}.csv"
+
     df_raw = pd.read_csv(input_csv)
 
     print("=== BEFORE CLEANING ===")
@@ -232,6 +248,13 @@ def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.
     print("Missing values per column:\n", df_raw.isna().sum())
 
     df = df_raw.copy()
+
+    # Older scrapes (before scraped_at existed) fall back to the batch id in
+    # the file name, which is UTC to the minute.
+    if "scraped_at" not in df.columns:
+        df["scraped_at"] = cfg.batch_id_to_iso(batch)
+    if "source_url" not in df.columns:
+        df["source_url"] = cfg.SOURCE_URL
 
     # 1. Strip whitespace across string columns
     str_cols = [
@@ -244,6 +267,8 @@ def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.
         "local_time_raw",
         "timezone_raw",
         "city_url",
+        "scraped_at",
+        "source_url",
     ]
     for col in str_cols:
         if col in df.columns:
@@ -309,10 +334,13 @@ def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.
             "timezone",
             "ops_alert",
             "city_url",
+            "scraped_at",
+            "source_url",
         ]
     ].rename(columns={"condition_raw": "condition"})
 
     df_clean.to_csv(output_csv, index=False, encoding="utf-8-sig")
+    print(f"\nSaved cleaned data to {output_csv}")
 
     print("\n=== AFTER CLEANING ===")
     print(f"Cleaned shape: {df_clean.shape}")
@@ -326,4 +354,13 @@ def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.
 
 
 if __name__ == "__main__":
-    clean_weather_data()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "input_csv",
+        nargs="?",
+        help="raw scrape to clean (default: newest data/raw/raw_weather_*.csv)",
+    )
+    args = parser.parse_args()
+    clean_weather_data(input_csv=args.input_csv)

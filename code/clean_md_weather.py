@@ -1,22 +1,30 @@
-"""Clean cleaned_weather.csv and load the result into SQLite.
+"""Clean one stage-1 CSV and append it to the SQLite warehouse.
 
 Pipeline:
-    cleaned_weather.csv -> clean_md_weather.py -> cleaned_weather_v2.csv + weather.db
+    data/raw/raw_weather_<batch>.csv
+        -> clean_weather.py
+    data/clean/cleaned_weather_<batch>.csv
+        -> clean_md_weather.py
+    data/clean/cleaned_weather_v2_<batch>.csv + data/weather.db
+
+Each run appends to the warehouse. Nothing is dropped, and re-loading the
+same batch is a no-op because (city_id, captured_at) is unique.
 
 Usage:
-    python clean_md_weather.py
+    python clean_md_weather.py [cleaned_csv]
 """
 
 import re
 import sqlite3
-from datetime import datetime, timezone
+import warnings
 
 import numpy as np
 import pandas as pd
 
-INPUT_CSV = "cleaned_weather.csv"
-OUTPUT_CSV = "cleaned_weather_v2.csv"
-DB_PATH = "weather.db"
+import config as cfg
+
+DB_PATH = cfg.DB_PATH
+SCHEMA_VERSION = 2
 
 # Timezone abbreviation -> UTC offset in hours.
 TZ_OFFSETS = {
@@ -109,11 +117,15 @@ CREATE TABLE IF NOT EXISTS weather_observations (
     wind_direction TEXT,
     local_time     TEXT,
     ops_alert      TEXT,
-    captured_at    TEXT NOT NULL
+    captured_at    TEXT NOT NULL,
+    loaded_at      TEXT NOT NULL,
+    source_url     TEXT,
+    UNIQUE (city_id, captured_at)
 );
 
 CREATE TABLE IF NOT EXISTS region_summary (
-    region       TEXT PRIMARY KEY,
+    snapshot_at  TEXT NOT NULL,
+    region       TEXT NOT NULL,
     city_count   INTEGER NOT NULL,
     avg_temp_c   REAL,
     min_temp_c   REAL,
@@ -122,22 +134,27 @@ CREATE TABLE IF NOT EXISTS region_summary (
     cold_risk    INTEGER NOT NULL,
     heat_risk    INTEGER NOT NULL,
     wind_risk    INTEGER NOT NULL,
-    normal       INTEGER NOT NULL
+    normal       INTEGER NOT NULL,
+    PRIMARY KEY (snapshot_at, region)
 );
 
 CREATE TABLE IF NOT EXISTS pipeline_runs (
-    run_id      INTEGER PRIMARY KEY AUTOINCREMENT,
-    run_at      TEXT NOT NULL,
-    input_rows  INTEGER NOT NULL,
-    output_rows INTEGER NOT NULL,
-    source_file TEXT NOT NULL,
-    db_file     TEXT NOT NULL
+    run_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    batch_id      TEXT NOT NULL,
+    loaded_at     TEXT NOT NULL,
+    input_rows    INTEGER NOT NULL,
+    output_rows   INTEGER NOT NULL,
+    inserted_rows INTEGER NOT NULL,
+    source_file   TEXT NOT NULL,
+    db_file       TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_countries_region ON countries (region);
 CREATE INDEX IF NOT EXISTS idx_cities_country_id ON cities (country_id);
 CREATE INDEX IF NOT EXISTS idx_obs_city_id ON weather_observations (city_id);
 CREATE INDEX IF NOT EXISTS idx_obs_alert ON weather_observations (ops_alert);
+CREATE INDEX IF NOT EXISTS idx_obs_captured_at ON weather_observations (captured_at);
+CREATE INDEX IF NOT EXISTS idx_summary_snapshot ON region_summary (snapshot_at);
 
 CREATE VIEW IF NOT EXISTS v_city_weather AS
 SELECT
@@ -158,12 +175,61 @@ SELECT
 FROM weather_observations AS o
 JOIN cities AS ci ON ci.city_id = o.city_id
 JOIN countries AS co ON co.country_id = ci.country_id;
+
+CREATE VIEW IF NOT EXISTS v_city_weather_latest AS
+SELECT * FROM v_city_weather
+WHERE captured_at = (SELECT MAX(captured_at) FROM weather_observations);
+"""
+
+RESET_SQL = """
+DROP VIEW IF EXISTS v_city_weather_latest;
+DROP VIEW IF EXISTS v_city_weather;
+DROP TABLE IF EXISTS weather_observations;
+DROP TABLE IF EXISTS cities;
+DROP TABLE IF EXISTS countries;
+DROP TABLE IF EXISTS region_summary;
+DROP TABLE IF EXISTS pipeline_runs;
+"""
+
+UPSERT_COUNTRIES = """
+INSERT INTO countries (country, region)
+SELECT country, region FROM _stage_countries WHERE 1
+ON CONFLICT (country) DO UPDATE SET region = excluded.region;
+"""
+
+UPSERT_CITIES = """
+INSERT INTO cities (city, country_id, timezone, utc_offset_hours, city_url)
+SELECT city, country_id, timezone, utc_offset_hours, city_url
+FROM _stage_cities WHERE 1
+ON CONFLICT (city, country_id) DO UPDATE SET
+    timezone         = excluded.timezone,
+    utc_offset_hours = excluded.utc_offset_hours,
+    city_url         = excluded.city_url;
+"""
+
+INSERT_OBSERVATIONS = """
+INSERT OR IGNORE INTO weather_observations
+    (city_id, condition, temp_f, temp_c, wind_mph, wind_status,
+     wind_direction, local_time, ops_alert, captured_at, loaded_at, source_url)
+SELECT city_id, condition, temp_f, temp_c, wind_mph, wind_status,
+       wind_direction, local_time, ops_alert, captured_at, loaded_at, source_url
+FROM _stage_observations;
+"""
+
+INSERT_SUMMARY = """
+INSERT OR IGNORE INTO region_summary
+    (snapshot_at, region, city_count, avg_temp_c, min_temp_c, max_temp_c,
+     avg_wind_mph, cold_risk, heat_risk, wind_risk, normal)
+SELECT snapshot_at, region, city_count, avg_temp_c, min_temp_c, max_temp_c,
+       avg_wind_mph, cold_risk, heat_risk, wind_risk, normal
+FROM _stage_summary;
 """
 
 NUMERIC_COLUMNS = ["temp_f", "temp_c", "wind_mph"]
 TEXT_COLUMNS = [
     "city", "country", "region", "condition", "wind_status",
     "wind_direction", "local_time", "timezone", "ops_alert", "city_url",
+    "scraped_at", "source_url",
 ]
 
 ALERT_COLUMNS = {
@@ -211,7 +277,7 @@ def audit(df, label):
         print(malformed_tz.value_counts().to_string())
 
 
-def clean_data(df):
+def clean_data(df, batch=None):
     """Clean missing, duplicate, and malformed entries."""
     df = df.copy()
 
@@ -228,25 +294,38 @@ def clean_data(df):
     df = df.drop_duplicates()
     df = df.drop_duplicates(subset=["city", "country"], keep="first")
 
-    # 4. Coerce numeric columns; malformed values become NaN.
+    # 4. Resolve captured_at: the per-row scrape time when present, otherwise
+    #    the batch id from the file name (legacy files without scraped_at).
+    if "scraped_at" not in df.columns:
+        df["scraped_at"] = pd.NA
+    fallback = (
+        cfg.batch_id_to_iso(batch)
+        if batch
+        else cfg.utc_now().isoformat(timespec="seconds")
+    )
+    df["captured_at"] = df["scraped_at"].astype(object).where(
+        df["scraped_at"].notna(), fallback
+    )
+
+    # 5. Coerce numeric columns; malformed values become NaN.
     for col in NUMERIC_COLUMNS:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    # 5. Keep missing wind as NaN but make wind_status consistent.
+    # 6. Keep missing wind as NaN but make wind_status consistent.
     df["wind_status"] = np.where(df["wind_mph"].notna(), "Available", "Missing")
 
-    # 6. Normalize timezone labels and resolve numeric UTC offsets.
+    # 7. Normalize timezone labels and resolve numeric UTC offsets.
     df["timezone"] = df["timezone"].apply(normalize_timezone)
     df["utc_offset_hours"] = df.apply(
         lambda row: timezone_to_offset(row["country"], row["timezone"]), axis=1
     )
 
-    # 7. Fill missing categorical labels with sensible defaults.
+    # 8. Fill missing categorical labels with sensible defaults.
     df["region"] = df["region"].fillna("Other / Territories")
     df["ops_alert"] = df["ops_alert"].fillna("Normal")
 
-    # 8. Restore readable text dtypes.
-    for col in TEXT_COLUMNS:
+    # 9. Restore readable text dtypes.
+    for col in TEXT_COLUMNS + ["captured_at"]:
         if col in df.columns:
             df[col] = df[col].astype(object)
 
@@ -283,27 +362,45 @@ def build_region_summary(df):
     return summary.reset_index()
 
 
-def save_to_sqlite(df, summary, input_rows, db_path=DB_PATH):
-    """Load the cleaned data and region summary into SQLite."""
-    run_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    observation_columns = [
-        "city_id", "condition", "temp_f", "temp_c", "wind_mph",
-        "wind_status", "wind_direction", "local_time", "ops_alert", "captured_at",
-    ]
+def _stage(df, conn, name):
+    """Write a DataFrame into a throwaway table so upserts stay set-based."""
+    with warnings.catch_warnings():
+        # pandas warns when given a raw sqlite3 connection; harmless here.
+        warnings.simplefilter("ignore", UserWarning)
+        df.to_sql(name, conn, if_exists="replace", index=False)
+
+
+def ensure_schema(conn):
+    """Create the schema, rebuilding it when an older version is on disk."""
+    cursor = conn.cursor()
+    version = cursor.execute("PRAGMA user_version").fetchone()[0]
+    if version >= SCHEMA_VERSION:
+        # Idempotent: fills in any table or view added in the same version.
+        cursor.executescript(SCHEMA)
+        return
+    if version > 0:
+        print(f"Rebuilding database: schema v{version} -> v{SCHEMA_VERSION}")
+    cursor.executescript(RESET_SQL)
+    cursor.executescript(SCHEMA)
+    cursor.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+
+def save_to_sqlite(df, summary, input_rows, batch, source_file="", db_path=DB_PATH):
+    """Append one batch to the warehouse and report what happened.
+
+    Dimensions are upserted, observations are appended and deduplicated on
+    (city_id, captured_at), and every attempt is logged in pipeline_runs.
+    """
+    loaded_at = cfg.utc_now().isoformat(timespec="seconds")
+    cfg.ensure_dirs()
+    inserted = 0
+    total = 0
 
     conn = sqlite3.connect(db_path)
     try:
         cursor = conn.cursor()
-        # Rebuild from scratch so schema changes apply on every run.
-        cursor.executescript(
-            "DROP VIEW IF EXISTS v_city_weather;"
-            "DROP TABLE IF EXISTS weather_observations;"
-            "DROP TABLE IF EXISTS cities;"
-            "DROP TABLE IF EXISTS countries;"
-            "DROP TABLE IF EXISTS region_summary;"
-            "DROP TABLE IF EXISTS pipeline_runs;"
-        )
-        cursor.executescript(SCHEMA)
+        cursor.execute("PRAGMA foreign_keys = ON")
+        ensure_schema(conn)
 
         # One row per country; region is functionally dependent on country.
         region_per_country = df.groupby("country")["region"].nunique()
@@ -311,14 +408,18 @@ def save_to_sqlite(df, summary, input_rows, db_path=DB_PATH):
             bad = region_per_country[region_per_country > 1].index.tolist()
             raise ValueError(f"Countries mapped to multiple regions: {bad}")
 
-        df[["country", "region"]].drop_duplicates(subset=["country"]).sort_values(
-            "country"
-        ).to_sql("countries", conn, if_exists="append", index=False)
+        # --- dimensions: upsert so re-runs update attributes without duplicating
+        _stage(
+            df[["country", "region"]].drop_duplicates(subset=["country"]),
+            conn,
+            "_stage_countries",
+        )
+        cursor.execute(UPSERT_COUNTRIES)
 
         country_ids = {
             country: country_id
-            for country_id, country in cursor.execute(
-                "SELECT country_id, country FROM countries"
+            for country, country_id in cursor.execute(
+                "SELECT country, country_id FROM countries"
             )
         }
 
@@ -327,7 +428,8 @@ def save_to_sqlite(df, summary, input_rows, db_path=DB_PATH):
         cities = cities[
             ["city", "country_id", "timezone", "utc_offset_hours", "city_url"]
         ].drop_duplicates(subset=["city", "country_id"])
-        cities.to_sql("cities", conn, if_exists="append", index=False)
+        _stage(cities, conn, "_stage_cities")
+        cursor.execute(UPSERT_CITIES)
 
         city_ids = {
             (city, country_id): city_id
@@ -336,33 +438,62 @@ def save_to_sqlite(df, summary, input_rows, db_path=DB_PATH):
             )
         }
 
+        # --- facts: append, deduplicated on (city_id, captured_at)
         observations = df.copy()
         observations["country_id"] = observations["country"].map(country_ids)
         observations["city_id"] = [
             city_ids[(row.city, row.country_id)] for row in observations.itertuples()
         ]
-        observations["captured_at"] = run_at
-        observations[observation_columns].to_sql(
-            "weather_observations", conn, if_exists="append", index=False
-        )
+        observations["loaded_at"] = loaded_at
+        if "source_url" not in observations.columns:
+            observations["source_url"] = cfg.SOURCE_URL
+        observation_columns = [
+            "city_id", "condition", "temp_f", "temp_c", "wind_mph", "wind_status",
+            "wind_direction", "local_time", "ops_alert", "captured_at", "loaded_at",
+            "source_url",
+        ]
 
-        summary.to_sql("region_summary", conn, if_exists="append", index=False)
+        before = cursor.execute("SELECT COUNT(*) FROM weather_observations").fetchone()[0]
+        _stage(observations[observation_columns], conn, "_stage_observations")
+        cursor.execute(INSERT_OBSERVATIONS)
+        total = cursor.execute("SELECT COUNT(*) FROM weather_observations").fetchone()[0]
+        inserted = total - before
 
+        # --- per-batch region snapshot, keyed by the batch captured_at
+        summary = summary.copy()
+        summary["snapshot_at"] = observations["captured_at"].max()
+        _stage(summary, conn, "_stage_summary")
+        cursor.execute(INSERT_SUMMARY)
+
+        # --- run log: append every attempt, including no-op reloads
         cursor.execute(
             "INSERT INTO pipeline_runs "
-            "(run_at, input_rows, output_rows, source_file, db_file) "
-            "VALUES (?, ?, ?, ?, ?)",
-            (run_at, input_rows, len(df), INPUT_CSV, db_path),
+            "(batch_id, loaded_at, input_rows, output_rows, inserted_rows, "
+            "source_file, db_file) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                batch or "",
+                loaded_at,
+                input_rows,
+                len(df),
+                inserted,
+                str(source_file),
+                str(db_path),
+            ),
         )
+
+        for name in (
+            "_stage_countries", "_stage_cities", "_stage_observations", "_stage_summary"
+        ):
+            cursor.execute(f"DROP TABLE IF EXISTS {name}")
         conn.commit()
     finally:
         conn.close()
 
-    return run_at
+    return {"loaded_at": loaded_at, "inserted": inserted, "total": total}
 
 
 def verify_database(db_path=DB_PATH):
-    """Print row counts and the region summary from the loaded database."""
+    """Print row counts, batch history, and the latest region summary."""
     conn = sqlite3.connect(db_path)
     try:
         print("\n=== DATABASE VERIFICATION ===")
@@ -372,19 +503,29 @@ def verify_database(db_path=DB_PATH):
             count = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
             print(f"  {table:<22}{count:>5} rows")
 
-        print("\n  region_summary:")
+        batches = conn.execute(
+            "SELECT captured_at, COUNT(*) AS rows "
+            "FROM weather_observations GROUP BY captured_at "
+            "ORDER BY captured_at DESC"
+        ).fetchall()
+        print(f"\n  batches in weather_observations: {len(batches)}")
+        for captured_at, rows in batches[:10]:
+            print(f"    {captured_at}  {rows:>4} rows")
+
+        print("\n  region_summary (latest snapshot):")
         rows = conn.execute(
             "SELECT region, city_count, avg_temp_c, min_temp_c, max_temp_c, "
             "avg_wind_mph, cold_risk, heat_risk, wind_risk, normal "
-            "FROM region_summary ORDER BY city_count DESC"
+            "FROM region_summary WHERE snapshot_at = "
+            "(SELECT MAX(snapshot_at) FROM region_summary) ORDER BY city_count DESC"
         ).fetchall()
         for row in rows:
             print("   ", row)
 
-        print("\n  Sample joined rows:")
+        print("\n  Sample joined rows (latest batch):")
         for row in conn.execute(
             "SELECT city, country, region, utc_offset_hours, temp_c, wind_mph, ops_alert "
-            "FROM v_city_weather ORDER BY city LIMIT 3"
+            "FROM v_city_weather_latest ORDER BY city LIMIT 3"
         ):
             print("   ", row)
     finally:
@@ -392,14 +533,33 @@ def verify_database(db_path=DB_PATH):
 
 
 def main():
-    df_raw = pd.read_csv(INPUT_CSV)
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "input_csv",
+        nargs="?",
+        help="stage-1 file to load (default: newest data/clean/cleaned_weather_*.csv)",
+    )
+    parser.add_argument("--db", default=str(DB_PATH), help="SQLite file to write")
+    args = parser.parse_args()
+
+    cfg.ensure_dirs()
+    input_csv = cfg.latest_clean_csv() if args.input_csv is None else args.input_csv
+    if input_csv is None:
+        raise FileNotFoundError(f"No cleaned_weather_*.csv found in {cfg.CLEAN_DIR}")
+
+    batch = cfg.batch_id_from_path(input_csv) or cfg.batch_id()
+    output_csv = cfg.CLEAN_DIR / f"cleaned_weather_v2_{batch}.csv"
+
+    df_raw = pd.read_csv(input_csv)
     audit(df_raw, "BEFORE CLEANING")
 
-    df_clean = clean_data(df_raw)
+    df_clean = clean_data(df_raw, batch=batch)
     audit(df_clean, "AFTER CLEANING")
 
-    df_clean.to_csv(OUTPUT_CSV, index=False, encoding="utf-8-sig")
-    print(f"\nSaved cleaned data to {OUTPUT_CSV}")
+    df_clean.to_csv(output_csv, index=False, encoding="utf-8-sig")
+    print(f"\nSaved cleaned data to {output_csv}")
     print(f"Rows: {len(df_raw)} -> {len(df_clean)}")
     print(f"Unmapped timezone offsets: {df_clean['utc_offset_hours'].isna().sum()}")
 
@@ -407,10 +567,20 @@ def main():
     print("\n=== REGION SUMMARY ===")
     print(summary.to_string(index=False))
 
-    run_at = save_to_sqlite(df_clean, summary, input_rows=len(df_raw))
-    print(f"\nSaved to {DB_PATH} at {run_at}")
+    report = save_to_sqlite(
+        df_clean,
+        summary,
+        input_rows=len(df_raw),
+        batch=batch,
+        source_file=input_csv,
+        db_path=args.db,
+    )
+    print(
+        f"\nLoaded batch {batch} into {args.db} at {report['loaded_at']}: "
+        f"{report['inserted']} new rows ({report['total']} total)."
+    )
 
-    verify_database()
+    verify_database(args.db)
 
 
 if __name__ == "__main__":

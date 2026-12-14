@@ -1,4 +1,11 @@
 .venv/
 __pycache__/
 .DS_Store
-weather.db
+data/weather.db
+legacy/logs/
+legacy/*.bak
+
+# Generated batches stay out of git; the two legacy samples below are tracked
+# on purpose (added with `git add -f`) so the repo still shows real data.
+data/raw/*.csv
+data/clean/*.csv
