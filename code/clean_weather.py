@@ -128,29 +128,62 @@ DROP TABLE IF EXISTS region_summary;
 DROP TABLE IF EXISTS pipeline_runs;
 """
 
-UPSERT_COUNTRIES = """
+# Rows are filtered before insertion instead of relying on ON CONFLICT /
+# OR IGNORE. With AUTOINCREMENT an attempted insert reserves an id even when
+# the conflict branch throws the row away, so an upsert over all 467 cities
+# burned 467 ids per run (city_id reached 883 for 467 rows). Filtering first
+# means only genuinely new rows consume an id.
+
+INSERT_NEW_COUNTRIES = """
 INSERT INTO countries (country, region)
-SELECT country, region FROM _stage_countries WHERE 1
-ON CONFLICT (country) DO UPDATE SET region = excluded.region;
+SELECT s.country, s.region FROM _stage_countries AS s
+WHERE NOT EXISTS (SELECT 1 FROM countries AS c WHERE c.country = s.country);
 """
 
-UPSERT_CITIES = """
+UPDATE_COUNTRIES = """
+UPDATE countries SET region = s.region
+FROM _stage_countries AS s
+WHERE countries.country = s.country AND countries.region IS NOT s.region;
+"""
+
+INSERT_NEW_CITIES = """
 INSERT INTO cities (city, country_id, timezone, utc_offset_hours, city_url)
-SELECT city, country_id, timezone, utc_offset_hours, city_url
-FROM _stage_cities WHERE 1
-ON CONFLICT (city, country_id) DO UPDATE SET
-    timezone         = excluded.timezone,
-    utc_offset_hours = excluded.utc_offset_hours,
-    city_url         = excluded.city_url;
+SELECT s.city, s.country_id, s.timezone, s.utc_offset_hours, s.city_url
+FROM _stage_cities AS s
+WHERE NOT EXISTS (
+    SELECT 1 FROM cities AS c
+    WHERE c.city = s.city AND c.country_id = s.country_id
+);
+"""
+
+# Attribute changes (timezone renames, a new city URL) are rare, so only touch
+# rows that actually differ; an unconditional UPDATE would rewrite every city
+# on every run for nothing.
+UPDATE_CITIES = """
+UPDATE cities SET
+    timezone         = s.timezone,
+    utc_offset_hours = s.utc_offset_hours,
+    city_url         = s.city_url
+FROM _stage_cities AS s
+WHERE cities.city = s.city
+  AND cities.country_id = s.country_id
+  AND (cities.timezone IS NOT s.timezone
+       OR cities.utc_offset_hours IS NOT s.utc_offset_hours
+       OR cities.city_url IS NOT s.city_url);
 """
 
 INSERT_OBSERVATIONS = """
-INSERT OR IGNORE INTO weather_observations
+INSERT INTO weather_observations
     (city_id, condition, temp_f, temp_c, wind_mph, wind_status,
      wind_direction, local_time, ops_alert, captured_at, loaded_at, source_url)
-SELECT city_id, condition, temp_f, temp_c, wind_mph, wind_status,
-       wind_direction, local_time, ops_alert, captured_at, loaded_at, source_url
-FROM _stage_observations;
+SELECT s.city_id, s.condition, s.temp_f, s.temp_c, s.wind_mph, s.wind_status,
+       s.wind_direction, s.local_time, s.ops_alert, s.captured_at, s.loaded_at,
+       s.source_url
+FROM _stage_observations AS s
+WHERE NOT EXISTS (
+    SELECT 1 FROM weather_observations AS o
+    WHERE o.city_id = s.city_id AND o.captured_at = s.captured_at
+);
 """
 
 INSERT_SUMMARY = """
@@ -411,13 +444,14 @@ def save_to_sqlite(df, summary, input_rows, batch, source_file="", db_path=cfg.D
             bad = region_per_country[region_per_country > 1].index.tolist()
             raise ValueError(f"Countries mapped to multiple regions: {bad}")
 
-        # --- dimensions: upsert so re-runs update attributes without duplicating
+        # --- dimensions: insert only what is new, update what changed
         _stage(
             df[["country", "region"]].drop_duplicates(subset=["country"]),
             conn,
             "_stage_countries",
         )
-        cursor.execute(UPSERT_COUNTRIES)
+        cursor.execute(INSERT_NEW_COUNTRIES)
+        cursor.execute(UPDATE_COUNTRIES)
 
         country_ids = {
             country: country_id
@@ -432,7 +466,8 @@ def save_to_sqlite(df, summary, input_rows, batch, source_file="", db_path=cfg.D
             ["city", "country_id", "timezone", "utc_offset_hours", "city_url"]
         ].drop_duplicates(subset=["city", "country_id"])
         _stage(cities, conn, "_stage_cities")
-        cursor.execute(UPSERT_CITIES)
+        cursor.execute(INSERT_NEW_CITIES)
+        cursor.execute(UPDATE_CITIES)
 
         city_ids = {
             (city, country_id): city_id
