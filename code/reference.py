@@ -268,4 +268,7 @@ TZ_COUNTRY_OVERRIDES = {
     ("Trinidad and Tobago", "AST"): -4.0,
     ("Samoa", "WST"): 13.0,
     ("Greenland", "WGT"): -2.0,
+    # Paraguay dropped DST in 2024 and now stays on UTC-3 all year, but the
+    # site still labels the clock PYT (which used to mean -4).
+    ("Paraguay", "PYT"): -3.0,
 }
