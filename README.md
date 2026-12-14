@@ -76,15 +76,17 @@ snapshot per batch) and `pipeline_runs` (one row per load attempt).
 Key behaviour:
 
 - `countries` and `cities` are **upserted** — a city whose timezone or URL
-  changes is updated in place, not duplicated.
-- `weather_observations` is **appended** with `UNIQUE (city_id, captured_at)`
-  and `INSERT OR IGNORE`, so re-loading the same batch adds 0 rows.
+  changes is updated in place, not duplicated. Only rows that do not exist yet
+  are inserted, so ids stay dense (`city_id` 1–467, `country_id` 1–221) instead
+  of jumping whenever a batch is reloaded.
+- `weather_observations` is **appended** with `UNIQUE (city_id, captured_at)`,
+  so re-loading the same batch adds 0 rows.
 - `region_summary` is keyed by `(snapshot_at, region)`, giving one aggregate
   row per region per batch — history you can chart.
 - `pipeline_runs` records every attempt, including no-op reloads, with the
   number of rows actually inserted.
-- Schema changes bump `PRAGMA user_version`; an outdated database is rebuilt
-  from the cleaned CSVs rather than migrated in place.
+- Schema changes bump `PRAGMA user_version` (currently 3); an outdated database
+  is rebuilt from the raw files rather than migrated in place.
 
 ```sql
 -- one row per batch, newest first

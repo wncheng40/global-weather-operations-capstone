@@ -24,17 +24,20 @@ import pandas as pd
 import config as cfg
 from reference import COUNTRY_TO_REGION, TZ_COUNTRY_OVERRIDES, TZ_OFFSETS
 
-SCHEMA_VERSION = 2
+# 3: entity ids are plain INTEGER PRIMARY KEY (no AUTOINCREMENT), so ids stay
+#    dense. AUTOINCREMENT only matters for pipeline_runs, where a reused id
+#    after a delete would make the audit log lie.
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS countries (
-    country_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    country_id INTEGER PRIMARY KEY,
     country    TEXT NOT NULL UNIQUE,
     region     TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS cities (
-    city_id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    city_id          INTEGER PRIMARY KEY,
     city             TEXT NOT NULL,
     country_id       INTEGER NOT NULL REFERENCES countries (country_id),
     timezone         TEXT,
@@ -44,7 +47,7 @@ CREATE TABLE IF NOT EXISTS cities (
 );
 
 CREATE TABLE IF NOT EXISTS weather_observations (
-    obs_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    obs_id         INTEGER PRIMARY KEY,
     city_id        INTEGER NOT NULL REFERENCES cities (city_id),
     condition      TEXT,
     temp_f         REAL,
