@@ -1,7 +1,8 @@
-import numpy as np
-import pandas as pd
+"""Lookup tables shared by the cleaning step.
 
-# (Countries not listed are automatically categorized as "Other / Island Territories")
+Kept out of clean_weather.py so the pipeline logic stays readable.
+"""
+
 COUNTRY_TO_REGION = {
     # North America
     "USA": "North America",
@@ -203,127 +204,71 @@ COUNTRY_TO_REGION = {
 }
 
 
-def normalize_timezone(tz):
-    if not tz:
-        return np.nan
-    tz = tz.strip()
-    # 把純數字偏移如 "+09" 或 "+12" 統一補成 "UTC+09" / "UTC+12"，與 "UTC+5" 一致
-    if tz.startswith(("+", "-")):
-        return f"UTC{tz}"
-    return tz
+# Timezone abbreviation -> UTC offset in hours.
+TZ_OFFSETS = {
+    "ACDT": 10.5, "ACST": 9.5, "ACT": -5.0, "ACWST": 8.75, "AEDT": 11.0,
+    "AEST": 10.0, "AFT": 4.5, "AKST": -9.0, "ANAT": 12.0, "AQTT": 5.0,
+    "ART": -3.0, "AWST": 8.0, "AZOT": -1.0, "AZT": 4.0, "AoE": -12.0,
+    "BNT": 8.0, "BOT": -4.0, "BRT": -3.0, "BTT": 6.0, "CAT": 2.0,
+    "CET": 1.0, "CHADT": 13.75, "CKT": -10.0, "CLST": -3.0, "COT": -5.0,
+    "CST": -6.0, "CVT": -1.0, "ChST": 10.0, "EASST": -5.0, "EAT": 3.0,
+    "ECT": -5.0, "EEST": 3.0, "EET": 2.0, "EST": -5.0, "FJT": 12.0,
+    "FKST": -3.0, "GALT": -6.0, "GET": 4.0, "GFT": -3.0, "GILT": 12.0,
+    "GMT": 0.0, "GST": 4.0, "GYT": -4.0, "HKT": 8.0, "HOVT": 7.0,
+    "HST": -10.0, "ICT": 7.0, "IOT": 6.0, "IRKT": 8.0, "JST": 9.0,
+    "KGT": 6.0, "KRAT": 7.0, "KST": 9.0, "LINT": 14.0, "MAGT": 12.0,
+    "MMT": 6.5, "MSK": 3.0, "MST": -7.0, "MUT": 4.0, "MVT": 5.0,
+    "MYT": 8.0, "NCT": 11.0, "NOVT": 7.0, "NPT": 5.75, "NRT": 12.0,
+    "NST": -3.5, "NUT": -11.0, "NZDT": 13.0, "OMST": 6.0, "ORAT": 5.0,
+    "PET": -5.0, "PETT": 12.0, "PGT": 10.0, "PHST": 8.0, "PKT": 5.0,
+    "PONT": 11.0, "PST": -8.0, "PYT": -4.0, "RET": 4.0, "SAKT": 11.0,
+    "SAMT": 4.0, "SAST": 2.0, "SBT": 11.0, "SCT": 4.0, "SGT": 8.0,
+    "SRET": 11.0, "SRT": -3.0, "SST": -11.0, "TAHT": -10.0, "TFT": 5.0,
+    "TJT": 5.0, "TKT": 13.0, "TLT": 9.0, "TMT": 5.0, "TOT": 13.0,
+    "TRT": 3.0, "TVT": 12.0, "ULAT": 8.0, "UTC+05": 5.0, "UTC+09": 9.0,
+    "UTC+12": 12.0, "UYT": -3.0, "UZT": 5.0, "VET": -4.0, "VLAT": 10.0,
+    "VUT": 11.0, "WAKT": 12.0, "WAT": 1.0, "WET": 0.0, "WIB": 7.0,
+    "WIT": 9.0, "WITA": 8.0, "YAKT": 9.0, "YEKT": 5.0,
+}
 
 
-def classify_ops_alert(row):
-    alerts = []
-    if pd.notna(row["temp_f"]) and row["temp_f"] <= 32:
-        alerts.append("Freezing/Cold Risk")
-    if pd.notna(row["temp_f"]) and row["temp_f"] >= 90:
-        alerts.append("Extreme Heat Risk")
-    if pd.notna(row["wind_mph"]) and row["wind_mph"] >= 25:
-        alerts.append("High Wind Risk")
-    return "; ".join(alerts) if alerts else "Normal"
-
-
-def clean_weather_data(input_csv="raw_weather.csv", output_csv="cleaned_weather.csv"):
-    df_raw = pd.read_csv(input_csv)
-
-    print("=== BEFORE CLEANING ===")
-    print(f"Raw shape: {df_raw.shape}")
-    print("Missing values per column:\n", df_raw.isna().sum())
-
-    df = df_raw.copy()
-
-    # 1. Strip whitespace across string columns
-    str_cols = [
-        "city",
-        "country",
-        "condition_raw",
-        "temp_raw",
-        "wind_raw",
-        "wind_dir_raw",
-        "local_time_raw",
-        "timezone_raw",
-        "city_url",
-    ]
-    for col in str_cols:
-        if col in df.columns:
-            df[col] = df[col].fillna("").astype(str).str.strip()
-
-    # 2. Remove duplicate city-country entries
-    df = df.drop_duplicates(subset=["city", "country"], keep="first")
-
-    # 3. Drop rows with completely unavailable weather data (no temperature/condition)
-    unavailable_mask = (
-        df["condition_raw"].str.contains("Weather data unavailable", case=False, na=False)
-        | (df["temp_raw"] == "")
-        | df["temp_raw"].str.contains("Not available", case=False, na=False)
-    )
-    dropped_cities = df.loc[unavailable_mask, "city"].tolist()
-    df = df.loc[~unavailable_mask].copy()
-
-    # 4. Extract numeric temperature (°F) and convert to °C
-    df["temp_f"] = (
-        df["temp_raw"]
-        .str.extract(r"(-?\d+\.?\d*)")[0]
-        .astype(float)
-    )
-    df["temp_c"] = ((df["temp_f"] - 32) * 5.0 / 9.0).round(1)
-
-    # 5. Extract numeric wind speed (mph); keep row as NaN if missing or "? Not available"
-    df["wind_mph"] = (
-        df["wind_raw"]
-        .replace(r".*Not available.*", np.nan, regex=True)
-        .str.extract(r"(\d+\.?\d*)")[0]
-        .astype(float)
-    )
-    df["wind_status"] = np.where(df["wind_mph"].notna(), "Available", "Missing")
-
-    # 6. Standardize wind direction (e.g., "From Northwest" -> "Northwest", empty -> NaN)
-    df["wind_direction"] = (
-        df["wind_dir_raw"]
-        .str.replace(r"^From\s+", "", regex=True)
-        .replace("", np.nan)
-    )
-
-    # 7. Normalize timezone (e.g., "+09" -> "UTC+09") and map country to operational region
-    df["timezone"] = df["timezone_raw"].apply(normalize_timezone)
-    df["local_time"] = df["local_time_raw"].replace("", np.nan)
-    df["region"] = df["country"].map(COUNTRY_TO_REGION).fillna("Other / Territories")
-
-    # 8. Add operational & logistics climate risk flag
-    df["ops_alert"] = df.apply(classify_ops_alert, axis=1)
-
-    # 9. Select and reorder final columns
-    df_clean = df[
-        [
-            "city",
-            "country",
-            "region",
-            "condition_raw",
-            "temp_f",
-            "temp_c",
-            "wind_mph",
-            "wind_status",
-            "wind_direction",
-            "local_time",
-            "timezone",
-            "ops_alert",
-            "city_url",
-        ]
-    ].rename(columns={"condition_raw": "condition"})
-
-    df_clean.to_csv(output_csv, index=False, encoding="utf-8-sig")
-
-    print("\n=== AFTER CLEANING ===")
-    print(f"Cleaned shape: {df_clean.shape}")
-    print(f"Dropped {len(dropped_cities)} cities without weather data: {dropped_cities}")
-    print("Remaining missing values:\n", df_clean.isna().sum())
-    print("\nRegional Breakdown:\n", df_clean["region"].value_counts())
-    print("\nOperational Alert Summary:\n", df_clean["ops_alert"].value_counts())
-    print("\nSample cleaned rows:\n", df_clean.head(5))
-
-    return df_clean
-
-
-if __name__ == "__main__":
-    clean_weather_data()
+# Abbreviations reused by different countries with different offsets.
+TZ_COUNTRY_OVERRIDES = {
+    ("Armenia", "AMT"): 4.0,
+    ("Brazil", "AMT"): -4.0,
+    ("Bangladesh", "BST"): 6.0,
+    ("Cuba", "CDT"): -4.0,
+    ("China", "CST"): 8.0,
+    ("Taiwan", "CST"): 8.0,
+    ("South Georgia/Sandwich Is.", "GST"): -2.0,
+    ("India", "IST"): 5.5,
+    ("Sri Lanka", "IST"): 5.5,
+    ("Israel", "IST"): 2.0,
+    ("Bahrain", "AST"): 3.0,
+    ("Iraq", "AST"): 3.0,
+    ("Kuwait", "AST"): 3.0,
+    ("Qatar", "AST"): 3.0,
+    ("Saudi Arabia", "AST"): 3.0,
+    ("Yemen", "AST"): 3.0,
+    ("Iran", "IRST"): 3.5,
+    ("Canada", "AST"): -4.0,
+    ("Bermuda", "AST"): -4.0,
+    ("Greenland", "AST"): -4.0,
+    ("Puerto Rico", "AST"): -4.0,
+    ("Dominican Republic", "AST"): -4.0,
+    ("Antigua and Barbuda", "AST"): -4.0,
+    ("Barbados", "AST"): -4.0,
+    ("Dominica", "AST"): -4.0,
+    ("Grenada", "AST"): -4.0,
+    ("Guadeloupe", "AST"): -4.0,
+    ("Martinique", "AST"): -4.0,
+    ("Saint Kitts and Nevis", "AST"): -4.0,
+    ("Saint Lucia", "AST"): -4.0,
+    ("Saint Vincent and Grenadines", "AST"): -4.0,
+    ("Trinidad and Tobago", "AST"): -4.0,
+    ("Samoa", "WST"): 13.0,
+    ("Greenland", "WGT"): -2.0,
+    # Paraguay dropped DST in 2024 and now stays on UTC-3 all year, but the
+    # site still labels the clock PYT (which used to mean -4).
+    ("Paraguay", "PYT"): -3.0,
+}

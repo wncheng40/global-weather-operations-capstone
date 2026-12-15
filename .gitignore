@@ -1,3 +1,16 @@
 .venv/
 __pycache__/
 .DS_Store
+data/weather.db
+legacy/logs/
+legacy/*.bak
+.agents/
+
+# Local working notes for whoever picks the project up next; never pushed.
+HANDOFF.md
+assignment11_capstone_checklist.md
+DASHBOARD_PLAN.md
+# Generated batches stay out of git; the two legacy samples below are tracked
+# on purpose (added with `git add -f`) so the repo still shows real data.
+data/raw/*.csv
+data/clean/*.csv

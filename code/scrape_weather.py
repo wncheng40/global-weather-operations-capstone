@@ -1,4 +1,16 @@
+"""Scrape live world weather from timeanddate.com into data/raw/.
+
+One call = one immutable CSV named with a UTC batch id, so earlier scrapes
+are never overwritten.
+
+Usage:
+    python scrape_weather.py [--batch 2026-12-14_0416] [--headless]
+"""
+
+import os
 import time
+from pathlib import Path
+
 import pandas as pd
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
@@ -6,6 +18,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
+
+import config as cfg
 
 
 def get_first_text(row, selector, attr=None):
@@ -70,10 +84,33 @@ def enable_timezone_column(driver):
 
 
 def scrape_world_weather(
-    url="https://www.timeanddate.com/weather/?low=some",
-    output_csv="raw_weather.csv",
+    url=cfg.SOURCE_URL,
+    output_csv=None,
+    headless=None,
 ):
-    driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+    """Scrape the live table and drop one immutable CSV into data/raw/.
+
+    Each call writes a new file named with a UTC batch id, so previous scrapes
+    are never overwritten. Set WEATHER_HEADLESS=1 (or headless=True) to run
+    without opening a visible browser window, which scheduled runs need.
+    """
+    cfg.ensure_dirs()
+    if headless is None:
+        headless = os.environ.get("WEATHER_HEADLESS", "0") == "1"
+    scraped_at = cfg.utc_now()
+    if output_csv is None:
+        output_csv = cfg.RAW_DIR / f"raw_weather_{cfg.batch_id(scraped_at)}.csv"
+    output_csv = Path(output_csv)
+
+    options = webdriver.ChromeOptions()
+    if headless:
+        options.add_argument("--headless=new")
+        options.add_argument("--window-size=1600,2400")
+        options.add_argument("--disable-gpu")
+
+    driver = webdriver.Chrome(
+        service=ChromeService(ChromeDriverManager().install()), options=options
+    )
     raw_records = []
 
     try:
@@ -120,17 +157,39 @@ def scrape_world_weather(
                 "local_time_raw": local_time_raw or time_cell_raw,
                 "timezone_raw": timezone_raw,
                 "city_url": city_url,
+                "scraped_at": scraped_at.isoformat(timespec="seconds"),
+                "source_url": url,
             })
 
         df_raw = pd.DataFrame(raw_records)
+        if df_raw.empty:
+            raise RuntimeError(
+                f"No rows scraped from {url}. Leaving no file behind so the "
+                "pipeline fails loudly instead of loading an empty batch."
+            )
         df_raw.to_csv(output_csv, index=False, encoding="utf-8-sig")
         print(f"Scraped {len(df_raw)} rows into {output_csv}")
         print(df_raw[["city", "temp_raw", "wind_raw", "wind_dir_raw", "local_time_raw", "timezone_raw"]].head(5))
-        return df_raw
+        return output_csv
 
     finally:
         driver.quit()
 
 
 if __name__ == "__main__":
-    scrape_world_weather()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--batch",
+        help="UTC batch id for the output name, e.g. 2026-12-14_0416 (default: now)",
+    )
+    parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="run Chrome without a window (also via WEATHER_HEADLESS=1)",
+    )
+    args = parser.parse_args()
+
+    output = cfg.RAW_DIR / f"raw_weather_{args.batch or cfg.batch_id()}.csv"
+    scrape_world_weather(output_csv=output, headless=args.headless or None)
