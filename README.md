@@ -10,12 +10,17 @@ series instead of being overwritten.
 - **Captured fields:** city, country, condition, temperature (°F), wind speed
   (mph), wind direction, local time, time zone (enabled through the table
   settings toggle), plus `scraped_at` (UTC) and `source_url`.
+- **Dashboard:** `dashboard.py`, a Streamlit app that reads the same SQLite
+  warehouse. See [Dashboard](#dashboard).
 
 ## Layout
 
 ```text
 weather-capstone/
 ├── run_pipeline.sh                 # scrape -> clean (+ load), one batch
+├── dashboard.py                    # Streamlit dashboard over weather.db
+├── .streamlit/config.toml          # neutral theme for the dashboard
+├── docs/                           # dashboard screenshots used by this README
 ├── deploy/
 │   ├── install.sh                  # hourly launchd agent, with an end date
 │   └── uninstall.sh
@@ -25,7 +30,7 @@ weather-capstone/
 │   ├── scrape_weather.py           # Selenium -> data/raw/raw_weather_<batch>.csv
 │   └── clean_weather.py            # clean + load -> data/clean + weather.db
 ├── data/
-│   ├── weather.db                  # generated, not committed
+│   ├── weather.db                  # committed so the dashboard runs on a clone
 │   ├── raw/                        # one immutable CSV per scrape
 │   └── clean/                      # exactly one cleaned CSV per scrape
 └── legacy/                         # pre-refactor database backup and logs
@@ -101,6 +106,23 @@ SELECT batch_id, loaded_at, output_rows, inserted_rows FROM pipeline_runs ORDER 
 
 ## Running it
 
+One-time setup:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+The dashboard, from the project root (it reads `data/weather.db` and needs
+nothing else):
+
+```bash
+streamlit run dashboard.py
+```
+
+The pipeline:
+
 ```bash
 ./run_pipeline.sh                                    # scrape -> clean -> load
 
@@ -122,6 +144,55 @@ WEATHER_CUTOFF="2026-12-14 15:00" ./deploy/install.sh
 tail -f legacy/logs/weather.out.log
 ```
 
+## Dashboard
+
+`dashboard.py` turns the warehouse into two views, because the data supports
+two different questions. Both read `data/weather.db` through
+`pandas.read_sql_query`; no rows are hard-coded.
+
+**Risk snapshot** — one batch: where is the operational risk right now?
+
+![Risk snapshot tab](docs/dashboard-risk-snapshot.png)
+
+Four headline numbers (cities in view, cities with a risk flag, mean
+temperature, cities at or below freezing), then risk flags by region, a
+temperature-versus-wind scatter with the flag thresholds drawn in, and a
+downloadable table of every flagged city.
+
+**Local-time profile** — all batches: what does the same local hour look like
+around the world?
+
+![Local-time profile tab](docs/dashboard-local-time.png)
+
+Aligning every city to its own clock is the one question this dataset answers
+that a single-city weather feed cannot. `local_hour` is derived from the UTC
+capture time plus the resolved offset (`strftime('%H', captured_at)` +
+`utc_offset_hours`), not parsed out of `local_time`, and stays fractional so
+India's +5.5 offset does not round 1:40 am down to 1:00 am.
+
+Filters sit in the sidebar and every chart reacts to them: region and risk flag
+(live, applied to both tabs), the batch picker (risk snapshot only), and the
+local-hour slider (local-time profile only). A filter left empty means "no
+restriction".
+
+### What the data can and cannot support
+
+Stated plainly, because the charts would otherwise imply more than they know:
+
+- **16 hours of one day.** 19 hourly batches on 2026-12-14. No seasonality, no
+  trend, no forecast, and nothing here predicts anything.
+- **19 of 24 local hours per city.** A 16-hour UTC window shifts differently
+  per offset, so each city covers 19 local hours and the missing 5 differ by
+  city. Empty heat-map cells are unsampled hours, not missing data.
+- **Region is mapped per country**, and a country cannot span two regions.
+  Russia's 31 cities, Siberian ones included, therefore count as Europe and
+  pull its mean down.
+- **The 2026-12-02 sample batch is excluded from every chart.** It is 12 days
+  away from the hourly run; plotting it would draw a jump that never happened.
+- **`ops_alert` thresholds are chosen, not derived**: ≤32 °F cold, ≥90 °F heat,
+  ≥25 mph wind (`clean_weather.classify_ops_alert`). They approximate common
+  cold-chain and outdoor-work limits, not a statistical cut.
+
 ## Notes and limits
 
 - The scrape is a single page load, so all rows in one batch share one
@@ -130,15 +201,18 @@ tail -f legacy/logs/weather.out.log
 - Time zone abbreviations are resolved with a fixed offset table plus country
   overrides; a few rare or renamed ones stay unmapped (the run prints the
   count).
-- One sample batch (`2026-12-02_0501`: raw + cleaned) is committed so the repo
-  shows real data; everything newer is gitignored. Its `2026-12-02 05:01 UTC`
-  stamp is the commit time of the original scrape, so treat it as an upper bound
-  rather than a measured capture time — it predates the `scraped_at` column.
+- Data files are committed on purpose. `data/weather.db` and the 20 raw CSVs
+  behind it are tracked, so a clone is enough to run both the dashboard and a
+  rebuild; `.gitignore` still excludes any newer batch. The 2026-12-02 sample's
+  `05:01 UTC` stamp is the commit time of the original scrape, so treat it as
+  an upper bound rather than a measured capture time — it predates the
+  `scraped_at` column, which is also why every chart skips it.
 - Scraping is deliberately limited to one request per hour to stay polite to
   the source.
 
 ## Roadmap
 
 - CLI query tool for filtering by region, threshold, or alert.
-- Streamlit dashboard over `v_city_weather` and `region_summary` history.
 - Derive `observed_at` from `local_time` + `utc_offset_hours`.
+- Resume hourly collection for longer than one day, which is the only thing
+  that would make a trend or an anomaly detector honest.

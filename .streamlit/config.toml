@@ -1,0 +1,7 @@
+[theme]
+# Neutral, mostly-white palette: the page is a report, so the only colours
+# that carry meaning are the risk-flag colours drawn in dashboard.py.
+primaryColor = "#2E4F70"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F3"
+textColor = "#262626"
