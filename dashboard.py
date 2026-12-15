@@ -23,7 +23,7 @@ import sqlite3
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
+import plotly.graph_objects as go
 # Paths are derived from this file, matching code/config.py's PROJECT_ROOT
 # rule, so `streamlit run dashboard.py` works from any directory.
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -206,6 +206,7 @@ def kpi_row(
         prev_freeze = int((previous["temp_f"] <= COLD_LIMIT_F).sum())
         prev_mean = float(previous["temp_c"].mean())
 
+    
     col1, col2, col3, col4 = st.columns(4)
     col1.metric(
         "Cities in view",
@@ -219,15 +220,18 @@ def kpi_row(
         delta=diff(len(at_risk), prev_risk),
         delta_color="inverse",
     )
+    
+    if prev_mean is None:
+        mean_delta = None
+    else:
+        diff_c = round(mean_c - prev_mean, 1)
+        mean_delta = f"{diff_c:.1f} °C" if diff_c == 0 else f"{diff_c:+.1f} °C"
+
     col3.metric(
         "Mean temperature",
         fmt_temp(mean_c),
-        # Round before handing it over, so 0.04 °C lands on an unchanged 0
-        # instead of a red "0.0" arrow.
-        delta=None if prev_mean is None else round(mean_c - prev_mean, 1),
+        delta=mean_delta,
         delta_color="inverse",
-        format="%.1f",
-        delta_description="°C",
     )
     col4.metric(
         f"Cities at or below {COLD_LIMIT_F} °F",
@@ -270,7 +274,7 @@ def chart_risk_by_region(snapshot: pd.DataFrame) -> None:
         color_discrete_map=ALERT_COLORS,
         category_orders={"ops_alert": ALERT_ORDER},
         labels={"region": "Region", "cities": "Cities", "ops_alert": "Risk"},
-        title="Risk flags by region",
+        title="Risk Flags by Region",
     )
     fig.update_layout(legend_title_text="", margin=dict(t=48, b=0, l=0, r=0))
     st.plotly_chart(fig, alt=(
@@ -302,7 +306,7 @@ def chart_temp_vs_wind(snapshot: pd.DataFrame) -> None:
             "ops_alert": False,
         },
         labels={"temp_f": "Temperature (°F)", "wind_mph": "Wind (mph)", "ops_alert": "Risk"},
-        title="Temperature against wind speed",
+        title="Temperature vs Wind Speed",
     )
     # The three thresholds that raise a flag, so the quadrants explain
     # themselves instead of needing a legend lookup.
@@ -334,7 +338,7 @@ def chart_local_hour_heatmap(time_df: pd.DataFrame) -> None:
         aspect="auto",
         color_continuous_scale="RdYlBu_r",
         labels={"x": "Local hour", "y": "Region", "color": "Mean °C"},
-        title="Mean temperature by region and local hour",
+        title="Mean Temperature by Region and Local Hour",
     )
     fig.update_layout(margin=dict(t=48, b=0, l=0, r=0), coloraxis_colorbar_title="°C")
     st.plotly_chart(fig, alt=(
@@ -358,7 +362,6 @@ def chart_local_hour_heatmap(time_df: pd.DataFrame) -> None:
         )
     )
 
-
 def chart_hour_distribution(time_df: pd.DataFrame, hour: int) -> None:
     at_hour = time_df[time_df["local_hour_bin"] == hour]
     # One fixed ordering for every slider position: mean temperature across the
@@ -368,18 +371,115 @@ def chart_hour_distribution(time_df: pd.DataFrame, hour: int) -> None:
     order = time_df.groupby("region")["temp_c"].mean().sort_values().index.tolist()
     # No colour mapping: the x axis already names the region, so colour would
     # encode the same thing twice and add seven hues to read.
-    fig = px.box(
-        at_hour,
-        x="region",
-        y="temp_c",
-        points="outliers",
-        hover_name="city",
-        category_orders={"region": order},
-        labels={"region": "Region", "temp_c": "Temperature (°C)", "city": "City"},
-        title=f"Temperature spread at {hour:02d}:00 local time",
-        color_discrete_sequence=["#3D6E9E"],
+    fig = go.Figure()
+    # 1. Render pure box visuals while disabling native box hover (hoverinfo="skip")
+    # so hovering over a box does not trigger 5 overlapping statistical fence labels.
+    for region in order:
+        sub = at_hour[at_hour["region"] == region]
+        if sub.empty:
+            continue
+        fig.add_trace(
+            go.Box(
+                y=sub["temp_c"],
+                name=region,
+                x=[region] * len(sub),
+                boxpoints="outliers",
+                marker=dict(color="#3D6E9E", size=6),
+                line=dict(color="#3D6E9E", width=1.5),
+                fillcolor="rgba(61, 110, 158, 0.5)",
+                hoverinfo="skip",
+                showlegend=False,
+            )
+        )
+
+    # 2. Precompute summary stats per region and place an invisible hit-target
+    # at each median so hovering anywhere near a box yields a single unified card.
+    summary_rows = []
+    for region in order:
+        sub = at_hour[at_hour["region"] == region]
+        if sub.empty:
+            continue
+        q1 = sub["temp_c"].quantile(0.25)
+        med = sub["temp_c"].median()
+        q3 = sub["temp_c"].quantile(0.75)
+        iqr = q3 - q1
+        lower_fence = sub[sub["temp_c"] >= q1 - 1.5 * iqr]["temp_c"].min()
+        upper_fence = sub[sub["temp_c"] <= q3 + 1.5 * iqr]["temp_c"].max()
+        count = len(sub)
+        summary_rows.append({
+            "region": region,
+            "med": med,
+            "q1": q1,
+            "q3": q3,
+            "min": lower_fence,
+            "max": upper_fence,
+            "count": count
+        })
+
+    if summary_rows:
+        sum_df = pd.DataFrame(summary_rows)
+        fig.add_trace(
+            go.Scatter(
+                x=sum_df["region"],
+                y=sum_df["med"],
+                mode="markers",
+                marker=dict(size=28, color="rgba(0,0,0,0)"),
+                customdata=sum_df[["region", "count", "max", "q3", "med", "q1", "min"]].values,
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b> (n=%{customdata[1]})<br>"
+                    "Max: %{customdata[2]:.1f} °C<br>"
+                    "Q3: %{customdata[3]:.1f} °C<br>"
+                    "Median: %{customdata[4]:.1f} °C<br>"
+                    "Q1: %{customdata[5]:.1f} °C<br>"
+                    "Min: %{customdata[6]:.1f} °C"
+                    "<extra></extra>"
+                ),
+                showlegend=False,
+            )
+        )
+
+    # 3. Overlay invisible hover targets on outlier points to show city-specific tooltips.
+    outliers_list = []
+    for region, grp in at_hour.groupby("region"):
+        q1 = grp["temp_c"].quantile(0.25)
+        q3 = grp["temp_c"].quantile(0.75)
+        iqr = q3 - q1
+        out = grp[(grp["temp_c"] < q1 - 1.5 * iqr) | (grp["temp_c"] > q3 + 1.5 * iqr)]
+        if not out.empty:
+            outliers_list.append(out)
+
+    if outliers_list:
+        out_df = pd.concat(outliers_list)
+        fig.add_trace(
+            go.Scatter(
+                x=out_df["region"],
+                y=out_df["temp_c"],
+                mode="markers",
+                marker=dict(size=10, color="rgba(0,0,0,0)"),
+                customdata=out_df[["city", "region"]].values,
+                hovertemplate="<b>%{customdata[0]}</b> (%{customdata[1]})<br>Temp: %{y:.1f} °C<extra></extra>",
+                showlegend=False,
+            )
+        )
+
+    fig.update_layout(
+        title=f"Temperature Spread at {hour:02d}:00 Local Time",
+        xaxis=dict(title="Region", categoryorder="array", categoryarray=order),
+        yaxis=dict(title="Temperature (°C)"),
+        hovermode="closest",
+        hoverdistance=30,
+        showlegend=False,
+        margin=dict(t=48, b=0, l=0, r=0),
+        hoverlabel=dict(
+            bgcolor="white",
+            font_size=12,
+            font_family="Inter, sans-serif",
+            bordercolor="#dddddd",
+            font_color="#222222",
+            align="left"
+        )
     )
-    fig.update_layout(showlegend=False, margin=dict(t=48, b=0, l=0, r=0))
+
     st.plotly_chart(fig, alt=(
         f"Box plot of temperature in every region at {hour:02d}:00 local time. "
         "Spreads widen where a region spans several latitudes."
@@ -414,9 +514,20 @@ def chart_swing_ranking(time_df: pd.DataFrame, top_n: int = 15) -> None:
         color_discrete_sequence=px.colors.qualitative.Antique,
         hover_data={"country": True, "hours_observed": True, "swing_c": ":.1f"},
         labels={"swing_c": "Temperature swing (°C)", "city": "", "region": "Region"},
-        title=f"Largest temperature swing during the run (top {top_n})",
+        title=f"Largest Temperature Swing during the run (top {top_n})",
     )
-    fig.update_layout(margin=dict(t=48, b=0, l=0, r=0))
+    fig.update_traces(
+        hovertemplate=(
+            "<b>%{y}</b><br>"
+            "Country: %{customdata[0]}<br>"
+            "Temperature swing: <b>%{x:.1f} °C</b><br>"
+            "Hours observed: %{customdata[1]}"
+            "<extra></extra>" 
+        )
+    )
+    fig.update_layout(margin=dict(t=48, b=0, l=0, r=0),
+                      yaxis={'categoryorder': 'array', 'categoryarray': swing['city'].tolist()}
+    )
     st.plotly_chart(fig, alt=(
         f"Horizontal bar chart of the {top_n} cities with the largest "
         "temperature swing across the observed hours."
@@ -478,7 +589,7 @@ def tab_snapshot(regions: list[str], alerts: list[str]) -> None:
           "wind_mph", "local_time"]]
     )
     with st.container(border=True):
-        st.subheader("Cities with a risk flag")
+        st.subheader("Cities with a Risk Flag")
         st.dataframe(
             flagged,
             hide_index=True,
@@ -533,12 +644,12 @@ def tab_time(regions: list[str], alerts: list[str]) -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Global weather risk monitor",
+        page_title="Global Weather Risk Monitor",
         page_icon=":material/thermostat:",
         layout="wide",
     )
 
-    st.title("Global weather risk monitor")
+    st.title("Global Weather Risk Monitor")
 
     if not DB_PATH.exists():
         st.error(f"Database not found: {DB_PATH}. Run the pipeline first (see README).")
@@ -593,6 +704,14 @@ def main() -> None:
             "Region is mapped per country (code/reference.py), and a country "
             "cannot span two regions. Russia's 31 cities, including Siberian "
             "ones, therefore count as Europe and pull its mean down."
+        )
+        st.divider()
+        st.caption(
+            "**Operational risk thresholds** (from clean_weather.classify_ops_alert):\n"
+            "- **Freezing/Cold Risk**: ≤ 32 °F (0 °C) — water freezing point; road ice, pipe freeze, cold-chain integrity.\n"
+            "- **Extreme Heat Risk**: ≥ 90 °F (≈ 32.2 °C) — outdoor heat stress; cold-chain load spike.\n"
+            "- **High Wind Risk**: ≥ 25 mph (≈ 40 km/h, Beaufort 6) — high-sided vehicle stability, port crane limits, aviation ground ops.\n"
+            "These are common industry rule-of-thumb values, not statistical cuts."
         )
 
     tab_a, tab_b = st.tabs(["Risk snapshot", "Local-time profile"])
