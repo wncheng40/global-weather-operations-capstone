@@ -42,6 +42,8 @@ The pipeline classifies `ops_alert` using fixed thresholds (see [Operational Ris
 
 ## Dashboard
 
+🔗 **Live Demo:** https://global-weather-risk-monitor.streamlit.app
+
 `dashboard.py` provides two tabs, both reading `data/weather.db` live (re-read every 5 minutes):
 
 ### Tab A — Risk Snapshot
