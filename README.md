@@ -82,8 +82,8 @@ Key behaviour:
 
 - `countries` and `cities` are **upserted** — a city whose timezone or URL
   changes is updated in place, not duplicated. Only rows that do not exist yet
-  are inserted, so ids stay dense (`city_id` 1–467, `country_id` 1–221) instead
-  of jumping whenever a batch is reloaded.
+  are inserted, so ids stay dense instead of jumping whenever a batch is
+  reloaded.
 - `weather_observations` is **appended** with `UNIQUE (city_id, captured_at)`,
   so re-loading the same batch adds 0 rows.
 - `region_summary` is keyed by `(snapshot_at, region)`, giving one aggregate
@@ -139,7 +139,10 @@ script checks `WEATHER_CUTOFF` on every run and unloads its own job once that
 local time is reached.
 
 ```bash
-WEATHER_CUTOFF="2026-12-14 15:00" ./deploy/install.sh
+# activate the project venv first: install.sh resolves `python3` from PATH, and
+# a system interpreter without pandas would fail silently every hour.
+source .venv/bin/activate
+WEATHER_CUTOFF="2026-12-20 18:00" ./deploy/install.sh
 ./deploy/uninstall.sh                     # stop early
 tail -f legacy/logs/weather.out.log
 ```
@@ -148,19 +151,28 @@ tail -f legacy/logs/weather.out.log
 
 `dashboard.py` turns the warehouse into two views, because the data supports
 two different questions. Both read `data/weather.db` through
-`pandas.read_sql_query`; no rows are hard-coded.
+`pandas.read_sql_query`; no rows are hard-coded. Both re-read the warehouse on a
+five-minute timer, so a batch that lands while the page is open appears without
+a restart.
 
-**Risk snapshot** — one batch: where is the operational risk right now?
+**Risk snapshot** — one batch, compared with the one before it: where is the
+operational risk right now, and which way is it moving?
 
 ![Risk snapshot tab](docs/dashboard-risk-snapshot.png)
 
 Four headline numbers (cities in view, cities with a risk flag, mean
-temperature, cities at or below freezing), then risk flags by region, a
-temperature-versus-wind scatter with the flag thresholds drawn in, and a
-downloadable table of every flagged city.
+temperature, cities at or below freezing), each with a delta against the
+previous batch. The colour encodes direction only — red is up, green is down,
+grey is unchanged — not whether up is good, so the caption names the batch being
+compared with and how many hours earlier it was. The 2026-12-02 week-8 sample is
+selectable from the batch picker but is never a delta base: it sits 12 days
+earlier, so a difference against it would be two unrelated days.
 
-**Local-time profile** — all batches: what does the same local hour look like
-around the world?
+Below the metrics: risk flags by region, a temperature-versus-wind scatter with
+the flag thresholds drawn in, and a downloadable table of every flagged city.
+
+**Local-time profile** — the hourly run only: what does the same local hour look
+like around the world?
 
 ![Local-time profile tab](docs/dashboard-local-time.png)
 
@@ -168,7 +180,9 @@ Aligning every city to its own clock is the one question this dataset answers
 that a single-city weather feed cannot. `local_hour` is derived from the UTC
 capture time plus the resolved offset (`strftime('%H', captured_at)` +
 `utc_offset_hours`), not parsed out of `local_time`, and stays fractional so
-India's +5.5 offset does not round 1:40 am down to 1:00 am.
+India's +5.5 offset does not round 1:40 am down to 1:00 am. Regions keep one
+fixed order on the box plot, coldest first by mean temperature for the whole
+run, so dragging the slider moves boxes up and down instead of rearranging them.
 
 Filters sit in the sidebar and every chart reacts to them: region and risk flag
 (live, applied to both tabs), the batch picker (risk snapshot only), and the
@@ -179,19 +193,30 @@ restriction".
 
 Stated plainly, because the charts would otherwise imply more than they know:
 
-- **16 hours of one day.** 19 hourly batches on 2026-12-14. No seasonality, no
+- **About one day of data.** The hourly run covers roughly 24 hours of UTC in
+  about 24 batches; `SELECT COUNT(DISTINCT captured_at) FROM
+  weather_observations` gives the number actually loaded. No seasonality, no
   trend, no forecast, and nothing here predicts anything.
-- **19 of 24 local hours per city.** A 16-hour UTC window shifts differently
-  per offset, so each city covers 19 local hours and the missing 5 differ by
-  city. Empty heat-map cells are unsampled hours, not missing data.
+- **A partial local clock per city.** A UTC window shifts by a different amount
+  per offset, so each city covers only part of the 24 local hours, and the
+  missing ones differ by city. The median coverage is printed under the heat
+  map and rises as the run grows. Empty heat-map cells are unsampled hours, not
+  missing data.
 - **Region is mapped per country**, and a country cannot span two regions.
-  Russia's 31 cities, Siberian ones included, therefore count as Europe and
-  pull its mean down.
-- **The 2026-12-02 sample batch is excluded from every chart.** It is 12 days
-  away from the hourly run; plotting it would draw a jump that never happened.
+  Russia's cities, Siberian ones included, therefore count as Europe and pull
+  its mean down.
+- **The 2026-12-02 sample batch is excluded from every time-series chart.** It
+  is 12 days away from the hourly run; plotting it would draw a jump that never
+  happened. Its `captured_at` is the commit time of the original scrape, not a
+  measured capture, so even as a snapshot its clock is approximate — the app
+  labels it as such.
 - **`ops_alert` thresholds are chosen, not derived**: ≤32 °F cold, ≥90 °F heat,
   ≥25 mph wind (`clean_weather.classify_ops_alert`). They approximate common
   cold-chain and outdoor-work limits, not a statistical cut.
+- **"Live" here means hourly, and on your own machine.** The source updates
+  once an hour and the app reads a local SQLite file. A deployed copy reads
+  whatever database was pushed with it, so it is a frozen snapshot until you
+  push again. Calling that a real-time stream would be a lie.
 
 ## Notes and limits
 
@@ -201,12 +226,12 @@ Stated plainly, because the charts would otherwise imply more than they know:
 - Time zone abbreviations are resolved with a fixed offset table plus country
   overrides; a few rare or renamed ones stay unmapped (the run prints the
   count).
-- Data files are committed on purpose. `data/weather.db` and the 20 raw CSVs
-  behind it are tracked, so a clone is enough to run both the dashboard and a
-  rebuild; `.gitignore` still excludes any newer batch. The 2026-12-02 sample's
-  `05:01 UTC` stamp is the commit time of the original scrape, so treat it as
-  an upper bound rather than a measured capture time — it predates the
-  `scraped_at` column, which is also why every chart skips it.
+- Data files are committed on purpose. `data/weather.db` and the raw CSVs behind
+  it are tracked, so a clone is enough to run both the dashboard and a rebuild;
+  `.gitignore` still excludes any newer batch. The 2026-12-02 sample's `05:01
+  UTC` stamp is the commit time of the original scrape, so treat it as an upper
+  bound rather than a measured capture time — it predates the `scraped_at`
+  column, which is also why no time-series chart uses it.
 - Scraping is deliberately limited to one request per hour to stay polite to
   the source.
 
@@ -214,5 +239,5 @@ Stated plainly, because the charts would otherwise imply more than they know:
 
 - CLI query tool for filtering by region, threshold, or alert.
 - Derive `observed_at` from `local_time` + `utc_offset_hours`.
-- Resume hourly collection for longer than one day, which is the only thing
-  that would make a trend or an anomaly detector honest.
+- Collect across several days, which is the only thing that would make a trend,
+  a seasonality claim, or an anomaly detector honest.

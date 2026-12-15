@@ -8,9 +8,13 @@ database is missing the app stops with an error instead of drawing fake rows.
 
 Two views, because the data supports two different questions:
 
-    Tab A  snapshot  - latest (or chosen) batch: where is the risk right now?
-    Tab B  time      - all batches: what does the same local hour look like
-                       across the world, and which cities swing the most?
+    Tab A  snapshot  - latest (or chosen) batch, compared with the one before:
+                       where is the risk right now, and which way is it moving?
+    Tab B  time      - the hourly run only: what does the same local hour look
+                       like across the world, and which cities swing the most?
+
+Both tabs re-read the warehouse on a timer, so a newly scraped batch shows up
+without restarting the app.
 """
 
 from pathlib import Path
@@ -26,9 +30,21 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DB_PATH = PROJECT_ROOT / "data" / "weather.db"
 
 # 2026-12-02 is the one sample batch kept in git from week 8. It is 12 days
-# away from the hourly run on 2026-12-14, so including it would draw a jump
-# that never happened. Only the 12-14 run is treated as a time series.
+# away from the hourly run, so the time-series view skips it: plotting it would
+# draw a jump that never happened. The snapshot view may still pick it, framed
+# as its own case rather than as part of the run.
 SERIES_START = "2026-12-14"
+SAMPLE_DATE = "2026-12-02"
+
+# The 2026-12-02 sample is never a delta base: it sits 12 days before the
+# hourly run, so a difference against it is two unrelated days, not a change.
+# Every other gap is real and is printed as-is instead of being hidden.
+
+
+# The warehouse is written once an hour, so re-reading it more often than that
+# would be theatre. Five minutes keeps the "last updated" line moving without
+# pretending the source is a stream.
+REFRESH_INTERVAL = "5m"
 
 # Colours are ordered by severity difference, not by hue variety: grey is
 # "nothing to do", blue is cold, red is heat, green-teal is wind. The two
@@ -78,13 +94,12 @@ SELECT
 FROM weather_observations AS o
 JOIN cities    AS ci ON ci.city_id = o.city_id
 JOIN countries AS co ON co.country_id = ci.country_id
-WHERE o.captured_at >= :start
 """
 
 
 @st.cache_data(show_spinner=False)
-def load_observations(db_path: str, db_mtime: float, start: str) -> pd.DataFrame:
-    """Read the warehouse once per database version.
+def load_observations(db_path: str, db_mtime: float) -> pd.DataFrame:
+    """Read the whole warehouse once per database version.
 
     db_mtime is only a cache key: re-running the pipeline changes the file,
     which invalidates the cache without any manual clearing.
@@ -96,9 +111,9 @@ def load_observations(db_path: str, db_mtime: float, start: str) -> pd.DataFrame
             "  python3 code/clean_weather.py data/raw/<file>.csv"
         )
 
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, timeout=10)
     try:
-        df = pd.read_sql_query(QUERY, conn, params={"start": start})
+        df = pd.read_sql_query(QUERY, conn)
     finally:
         conn.close()
 
@@ -106,32 +121,139 @@ def load_observations(db_path: str, db_mtime: float, start: str) -> pd.DataFrame
     return df
 
 
+def read_db() -> pd.DataFrame:
+    """Re-read the warehouse. Cheap when nothing changed: the cache is on mtime."""
+    return load_observations(str(DB_PATH), DB_PATH.stat().st_mtime)
+
+
+def series_only(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop the week-8 sample, leaving the hourly run.
+
+    captured_at is ISO-8601 text, so comparing strings compares time.
+    """
+    return df[df["captured_at"] >= SERIES_START]
+
+
 def fmt_temp(value: float) -> str:
     return "n/a" if pd.isna(value) else f"{value:.1f} °C"
 
 
-def kpi_row(snapshot: pd.DataFrame) -> None:
-    """Four headline numbers for the selected batch.
+def batch_label(ts: str) -> str:
+    """Readable batch stamp, flagging the one batch whose time is approximate."""
+    stamp = f"{ts[:16].replace('T', ' ')} UTC"
+    if ts.startswith(SAMPLE_DATE):
+        return f"{stamp} · week-8 sample, time approximate"
+    return stamp
 
-    The coldest and hottest cities go in a caption instead of a metric: a
-    st.metric delta always draws a direction arrow, and a temperature is not
-    a change from anything.
+
+def previous_batch(df: pd.DataFrame, current: str) -> str | None:
+    """The batch these numbers should be compared with, if there is one.
+
+    The week-8 sample is skipped: it sits 12 days earlier, so a delta against it
+    would be two unrelated days rather than a change. Any other gap is real, so
+    it is reported in the caption rather than hidden behind a threshold.
+    """
+    batches = sorted(df["captured_at"].unique())
+    i = batches.index(current)
+    if i == 0:
+        return None
+    earlier = batches[i - 1]
+    return None if earlier.startswith(SAMPLE_DATE) else earlier
+
+
+def fmt_gap(hours: float) -> str:
+    return f"{hours:.1f} h" if hours < 24 else f"{hours / 24:.1f} days"
+
+
+def freshness(df: pd.DataFrame) -> None:
+    """Say how old the newest batch is, in both absolute and relative terms."""
+    latest = pd.Timestamp(df["captured_at"].max())
+    lag_h = (pd.Timestamp.now(tz="UTC") - latest) / pd.Timedelta(hours=1)
+    st.caption(
+        f"Newest batch in the warehouse: {latest.strftime('%Y-%m-%d %H:%M')} UTC "
+        f"({lag_h:.1f} h ago) · {df['captured_at'].nunique()} batches · "
+        f"{len(df):,} observations. This page re-reads the warehouse every five "
+        "minutes, so a new batch appears without a restart."
+    )
+
+
+def kpi_row(
+    snapshot: pd.DataFrame,
+    previous: pd.DataFrame | None,
+    compared_to: str | None,
+) -> None:
+    """Four headline numbers, each compared with the previous batch.
+
+    Colour encodes direction only: red is up, green is down, grey is unchanged
+    (Streamlit's neutral state; it has no black delta). That convention is easy
+    to scan but says nothing about whether a rise is bad, so the caption states
+    what is being compared instead of implying a verdict.
     """
     at_risk = snapshot[snapshot["ops_alert"] != "Normal"]
     freezing = snapshot[snapshot["temp_f"] <= COLD_LIMIT_F]
     coldest = snapshot.loc[snapshot["temp_c"].idxmin()]
     hottest = snapshot.loc[snapshot["temp_c"].idxmax()]
+    mean_c = snapshot["temp_c"].mean()
+
+    def diff(current: float, before: float | None) -> float | None:
+        return None if before is None else current - before
+
+    if previous is None:
+        prev_cities = prev_risk = prev_freeze = prev_mean = None
+    else:
+        prev_cities = len(previous)
+        prev_risk = int((previous["ops_alert"] != "Normal").sum())
+        prev_freeze = int((previous["temp_f"] <= COLD_LIMIT_F).sum())
+        prev_mean = float(previous["temp_c"].mean())
 
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Cities in view", f"{len(snapshot):,}")
-    col2.metric("Cities with a risk flag", f"{len(at_risk):,}")
-    col3.metric("Mean temperature", fmt_temp(snapshot["temp_c"].mean()))
-    col4.metric(f"Cities at or below {COLD_LIMIT_F} °F", f"{len(freezing):,}")
+    col1.metric(
+        "Cities in view",
+        f"{len(snapshot):,}",
+        delta=diff(len(snapshot), prev_cities),
+        delta_color="inverse",
+    )
+    col2.metric(
+        "Cities with a risk flag",
+        f"{len(at_risk):,}",
+        delta=diff(len(at_risk), prev_risk),
+        delta_color="inverse",
+    )
+    col3.metric(
+        "Mean temperature",
+        fmt_temp(mean_c),
+        # Round before handing it over, so 0.04 °C lands on an unchanged 0
+        # instead of a red "0.0" arrow.
+        delta=None if prev_mean is None else round(mean_c - prev_mean, 1),
+        delta_color="inverse",
+        format="%.1f",
+        delta_description="°C",
+    )
+    col4.metric(
+        f"Cities at or below {COLD_LIMIT_F} °F",
+        f"{len(freezing):,}",
+        delta=diff(len(freezing), prev_freeze),
+        delta_color="inverse",
+    )
 
-    st.caption(
+    extremes = (
         f"Coldest {coldest['city']} at {fmt_temp(coldest['temp_c'])} · "
         f"hottest {hottest['city']} at {fmt_temp(hottest['temp_c'])}"
     )
+    if compared_to is None or previous is None:
+        st.caption(
+            f"{extremes}. No delta: this is the first batch in the warehouse, or "
+            "the batch before it is the week-8 sample, which is not part of the run."
+        )
+    else:
+        gap_h = (
+            pd.Timestamp(snapshot["captured_at"].iloc[0]) - pd.Timestamp(compared_to)
+        ) / pd.Timedelta(hours=1)
+        st.caption(
+            f"{extremes}. Deltas compare with {batch_label(compared_to)}, "
+            f"{fmt_gap(gap_h)} earlier, under the same filters. Red means up, "
+            "green down, grey unchanged — direction only, not whether up is good."
+        )
 
 
 def chart_risk_by_region(snapshot: pd.DataFrame) -> None:
@@ -219,20 +341,31 @@ def chart_local_hour_heatmap(time_df: pd.DataFrame) -> None:
         "Heat map of mean temperature by region and local hour. Each region "
         "warms in the afternoon and cools overnight."
     ))
+    # Both numbers are read off the data, because both change as the run grows:
+    # early on each city covers 19 of 24 hours, and after a full day it covers
+    # all 24.
+    hours_seen = time_df.groupby("city")["local_hour_bin"].nunique()
+    empty_cells = int(pivot.isna().sum().sum())
     st.caption(
-        "Each city contributes 19 of the 24 local hours, because the hourly run "
-        "covers 16 hours of UTC and every offset shifts that window. Empty "
-        "cells are local hours this run never sampled, not missing data."
+        f"Each city has readings in a median of {int(hours_seen.median())} of the "
+        "24 local hours, since the UTC window shifts by a different amount per "
+        + (
+            f"offset, so {empty_cells} region-hour cells are unsampled — those are "
+            "hours this run never reached, not missing data."
+            if empty_cells
+            else "offset. Every region-hour cell is covered, and cells average "
+            "the batches that fall in that local hour."
+        )
     )
 
 
 def chart_hour_distribution(time_df: pd.DataFrame, hour: int) -> None:
     at_hour = time_df[time_df["local_hour_bin"] == hour]
-    # Ordered by median, coldest region first, so the eye reads a ranking
-    # instead of an arbitrary category order.
-    order = (
-        at_hour.groupby("region")["temp_c"].median().sort_values().index.tolist()
-    )
+    # One fixed ordering for every slider position: mean temperature across the
+    # whole run, coldest first. Ordering by the median at the selected hour
+    # would reshuffle the axis on every drag, which hides the change instead of
+    # showing it.
+    order = time_df.groupby("region")["temp_c"].mean().sort_values().index.tolist()
     # No colour mapping: the x axis already names the region, so colour would
     # encode the same thing twice and add seven hues to read.
     fig = px.box(
@@ -243,7 +376,7 @@ def chart_hour_distribution(time_df: pd.DataFrame, hour: int) -> None:
         hover_name="city",
         category_orders={"region": order},
         labels={"region": "Region", "temp_c": "Temperature (°C)", "city": "City"},
-        title=f"Temperature spread at {hour:02d}:00 local time, coldest region first",
+        title=f"Temperature spread at {hour:02d}:00 local time",
         color_discrete_sequence=["#3D6E9E"],
     )
     fig.update_layout(showlegend=False, margin=dict(t=48, b=0, l=0, r=0))
@@ -253,7 +386,9 @@ def chart_hour_distribution(time_df: pd.DataFrame, hour: int) -> None:
     ))
     st.caption(
         f"{len(at_hour)} cities have a reading in the {hour:02d}:00 local hour. "
-        "A thin spread means the region is climatically uniform at that time."
+        "Regions keep the same order at every hour — coldest on the left by mean "
+        "temperature for the whole run — so dragging the slider moves boxes up "
+        "and down instead of rearranging them."
     )
 
 
@@ -293,24 +428,39 @@ def chart_swing_ranking(time_df: pd.DataFrame, top_n: int = 15) -> None:
     )
 
 
-def tab_snapshot(df: pd.DataFrame, regions: list[str], alerts: list[str]) -> None:
+@st.fragment(run_every=REFRESH_INTERVAL)
+def tab_snapshot(regions: list[str], alerts: list[str]) -> None:
+    df = read_db()
+    freshness(df)
+
     batches = sorted(df["captured_at"].unique())
     choice = st.selectbox(
         "Snapshot (UTC)",
         options=batches,
         index=len(batches) - 1,
-        format_func=lambda ts: f"{ts[:16].replace('T', ' ')} UTC",
-        help="Tab A reads one batch. Tab B always uses every batch.",
+        format_func=batch_label,
+        help="Tab A reads one batch and compares it with the batch before it. "
+             "Tab B always uses the whole hourly run.",
     )
 
-    snapshot = df[(df["captured_at"] == choice)
-                  & (df["region"].isin(regions))
-                  & (df["ops_alert"].isin(alerts))]
+    def matching(batch: str) -> pd.DataFrame:
+        return df[
+            (df["captured_at"] == batch)
+            & df["region"].isin(regions)
+            & df["ops_alert"].isin(alerts)
+        ]
+
+    snapshot = matching(choice)
     if snapshot.empty:
         st.warning("No cities match the current filters.")
         return
 
-    kpi_row(snapshot)
+    compared_to = previous_batch(df, choice)
+    previous = matching(compared_to) if compared_to else None
+    if previous is not None and previous.empty:
+        previous = None
+
+    kpi_row(snapshot, previous, compared_to)
     st.divider()
 
     left, right = st.columns([1, 1])
@@ -348,17 +498,19 @@ def tab_snapshot(df: pd.DataFrame, regions: list[str], alerts: list[str]) -> Non
         )
 
 
-def tab_time(df: pd.DataFrame, regions: list[str], alerts: list[str]) -> None:
-    time_df = df[df["region"].isin(regions) & df["ops_alert"].isin(alerts)]
+@st.fragment(run_every=REFRESH_INTERVAL)
+def tab_time(regions: list[str], alerts: list[str]) -> None:
+    run = series_only(read_db())
+    time_df = run[run["region"].isin(regions) & run["ops_alert"].isin(alerts)]
     if time_df.empty:
         st.warning("No cities match the current filters.")
         return
 
     st.caption(
-        f"Uses all {df['captured_at'].nunique()} batches in the run "
-        f"(ignores the snapshot picker): {len(time_df):,} observations. "
-        "Aligning every city to its own local clock is the only question this "
-        "dataset can answer that a single-city weather feed cannot."
+        f"{run['captured_at'].nunique()} hourly batches, {len(time_df):,} "
+        "observations, every city aligned to its own clock. Ignores the snapshot "
+        "picker and leaves out the 2026-12-02 sample: it sits 12 days earlier, so "
+        "including it would stretch each city's swing from a day into a fortnight."
     )
 
     with st.container(border=True):
@@ -387,24 +539,28 @@ def main() -> None:
     )
 
     st.title("Global weather risk monitor")
-    st.caption(
-        "467 cities scraped hourly from timeanddate.com, cleaned and loaded "
-        "into SQLite. Every figure below is a query against data/weather.db."
-    )
 
     if not DB_PATH.exists():
         st.error(f"Database not found: {DB_PATH}. Run the pipeline first (see README).")
         st.stop()
 
-    df = load_observations(str(DB_PATH), DB_PATH.stat().st_mtime, SERIES_START)
-    if df.empty:
+    df = read_db()
+    run = series_only(df)
+    if run.empty:
         st.error("The warehouse has no observations after " + SERIES_START + ".")
         st.stop()
 
+    st.caption(
+        f"{run['city'].nunique()} cities in {run['country'].nunique()} countries, "
+        f"observed across {run['captured_at'].nunique()} hourly batches from "
+        "timeanddate.com, cleaned and loaded into SQLite. Every figure below is a "
+        "query against data/weather.db."
+    )
+
     with st.sidebar:
         st.header("Filters")
-        all_regions = sorted(df["region"].unique())
-        all_alerts = [a for a in ALERT_ORDER if a in set(df["ops_alert"])]
+        all_regions = sorted(run["region"].unique())
+        all_alerts = [a for a in ALERT_ORDER if a in set(run["ops_alert"])]
 
         # Empty means "no restriction". Defaulting to every value would fill
         # the sidebar with one pill per option and clip the list.
@@ -425,12 +581,13 @@ def main() -> None:
 
         st.divider()
         st.caption(
-            f"{df['city'].nunique()} cities · {df['country'].nunique()} countries · "
-            f"{df['captured_at'].nunique()} batches"
+            f"{run['city'].nunique()} cities · {run['country'].nunique()} countries · "
+            f"{run['captured_at'].nunique()} hourly batches"
         )
         st.caption(
-            "The 2026-12-02 sample batch is excluded: it is 12 days away from "
-            "the hourly run and would draw a jump that never happened."
+            "The 2026-12-02 week-8 sample can be picked in Risk snapshot, but no "
+            "time-series chart uses it: it is 12 days away from the hourly run, so "
+            "it would draw a jump that never happened."
         )
         st.caption(
             "Region is mapped per country (code/reference.py), and a country "
@@ -440,9 +597,9 @@ def main() -> None:
 
     tab_a, tab_b = st.tabs(["Risk snapshot", "Local-time profile"])
     with tab_a:
-        tab_snapshot(df, regions, alerts)
+        tab_snapshot(regions, alerts)
     with tab_b:
-        tab_time(df, regions, alerts)
+        tab_time(regions, alerts)
 
 
 main()
